@@ -1,0 +1,7212 @@
+/* eslint-disable */
+/* tslint:disable */
+/*
+ * ---------------------------------------------------------------
+ * ## THIS FILE WAS GENERATED VIA SWAGGER-TYPESCRIPT-API        ##
+ * ##                                                           ##
+ * ## AUTHOR: acacode                                           ##
+ * ## SOURCE: https://github.com/acacode/swagger-typescript-api ##
+ * ---------------------------------------------------------------
+ */
+
+export enum LoginMethod {
+  Email = "email",
+  Google = "google",
+}
+
+export enum UserRole {
+  Student = "Student",
+  Mentor = "Mentor",
+}
+
+export enum ContinentsEnum {
+  Africa = "Africa",
+  Antarctica = "Antarctica",
+  Asia = "Asia",
+  Europe = "Europe",
+  NorthAmerica = "North America",
+  Oceania = "Oceania",
+  SouthAmerica = "South America",
+}
+
+export interface LocationsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  address: string;
+  zipcode: string;
+  region: string;
+  country: string;
+  continent: ContinentsEnum;
+  coordinates: string[];
+  url: string;
+}
+
+export enum MediaEnum {
+  Image = "image",
+  Video = "video",
+  Gif = "gif",
+}
+
+export interface MediaSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  url: string;
+  type: MediaEnum;
+}
+
+export interface ProfilesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  role: UserRole;
+  /**
+   * Overall rating of the user (0-5)
+   * @min 0
+   * @max 5
+   */
+  overallRating: number;
+  contacts: object;
+  location: LocationsSchema;
+  /** Mentor Profile Images/Videos */
+  media: MediaSchema[];
+  profileComplete: boolean;
+}
+
+export enum RoleEnum {
+  Owner = "Owner",
+  Admin = "Admin",
+  ContentManager = "Content Manager",
+  User = "User",
+}
+
+export enum MentorProfileStatusEnum {
+  Pending = "pending",
+  Accepted = "accepted",
+  Rejected = "rejected",
+}
+
+export interface MentorProfilesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  title: string;
+  summary: string;
+  university: string;
+  selectedUniversities: string[];
+  major: string;
+  /** Languages that mentor can speak */
+  languages: string[] | null;
+  mentorshipValue: string;
+  mentoringExperience: string;
+  background?: string;
+  status: MentorProfileStatusEnum;
+  /** University start date in YYYY-MM format */
+  universityStartDate: string;
+  /** University end date in YYYY-MM format */
+  universityEndDate: string;
+}
+
+export interface ReviewsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  rating: number;
+  summary: string;
+  reviewer: object;
+  reviewee: object;
+  session: object;
+}
+
+export enum SessionTypeEnum {
+  OneOnOne = "OneOnOne",
+  Group = "Group",
+}
+
+export interface SessionCancelsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  reason: string;
+}
+
+export interface CalendarsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  status: string;
+  eventLink: string;
+  meetingLink: string;
+  summary: string;
+}
+
+export interface SessionsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  type: SessionTypeEnum;
+  /** @format date-time */
+  date: string;
+  maxParticipants: number;
+  cancelStatus: SessionCancelsSchema;
+  media: object;
+  mentor: object;
+  participants: string[];
+  reviews: ReviewsSchema;
+  calendarInfo: CalendarsSchema;
+}
+
+export interface ReportsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  comment: string;
+  reasons: string[];
+}
+
+export enum PaymentStatusEnum {
+  Pending = "pending",
+  Success = "success",
+  Rejected = "rejected",
+}
+
+export interface PaymentMethodsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  method: string;
+}
+
+export interface PaymentsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  totalPaid: number;
+  status: PaymentStatusEnum;
+  notes: string;
+  method: PaymentMethodsSchema;
+}
+
+export interface CurrenciesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  symbol: string;
+}
+
+export interface ApplicationFeesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  fee: number;
+  notes: string;
+  currency: CurrenciesSchema;
+  university: UniversitiesSchema;
+}
+
+export interface TuitionFeesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  fee: number;
+  notes: string;
+  currency: CurrenciesSchema;
+}
+
+export interface RankingsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  type: string;
+  rank: number;
+}
+
+export interface UniversityTypesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  notes: string;
+}
+
+export interface LinksSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  url: string;
+}
+
+export interface DegreesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  description: string;
+}
+
+export interface MajorsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  description: string;
+}
+
+export interface CertificationsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  max: number;
+}
+
+export interface ReqExamsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  description: string;
+  certification: CertificationsSchema;
+}
+
+export enum ScholarshipsTypesEnum {
+  Full = "full",
+  Partial = "partial",
+  None = "none",
+}
+
+export interface ScholarshipsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  type: ScholarshipsTypesEnum;
+  name: string;
+  url: string;
+}
+
+export interface DeadlinesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  /** @format date-time */
+  date: string;
+  name: string;
+}
+
+export interface SocialsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  instagram?: string | null;
+  facebook?: string | null;
+  twitter?: string | null;
+  whatsapp?: string | null;
+  telegram?: string | null;
+}
+
+export interface ContactsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  website: string;
+  emails: string[];
+  phoneNumbers: string[];
+  socials: SocialsSchema;
+}
+
+export interface UniversitiesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  name: string;
+  description: string;
+  summary: string;
+  notes: string;
+  establishedIn: string;
+  content: {
+    time?: string;
+    blocks?: {
+      id?: string;
+      type?: string;
+      data?: {
+        text?: string;
+        level?: number;
+        style?: string;
+        url?: string;
+        caption?: string;
+        alignment?: string;
+      };
+    };
+    version?: string;
+  };
+  applicationFees: ApplicationFeesSchema[];
+  tuitionFees: TuitionFeesSchema[];
+  rankings: RankingsSchema[];
+  acceptanceRates: any[][];
+  universityTypes: UniversityTypesSchema[];
+  links: LinksSchema[];
+  degrees: DegreesSchema[];
+  majors: MajorsSchema[];
+  media: MediaSchema[];
+  requiredExams: ReqExamsSchema[];
+  scholarships: ScholarshipsSchema[];
+  deadlines: DeadlinesSchema[];
+  location: LocationsSchema;
+  contacts: ContactsSchema;
+  users: string[];
+  selectedBy: string[];
+}
+
+export interface UsersSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  email: string;
+  loginMethod: LoginMethod;
+  phoneNumber: string;
+  profile: ProfilesSchema;
+  managementRole: RoleEnum;
+  mentorProfile: MentorProfilesSchema;
+  givenReviews: ReviewsSchema[];
+  receivedReviews: ReviewsSchema[];
+  /** This is the list of sessions mentor has, if user's a mentor */
+  sessions: SessionsSchema[];
+  /** User's joined sessions as a student */
+  joinedSessions: SessionsSchema[];
+  reports: ReportsSchema[];
+  receivedReports: ReportsSchema[];
+  payments: PaymentsSchema[];
+  applications: string[];
+  likedUniversities: UniversitiesSchema[];
+}
+
+export interface SessionStatsDto {
+  totalSessions: number;
+  totalCompletedSessions: number;
+  upcomingSessions: SessionsSchema[];
+  totalMunites: number;
+}
+
+export interface UserDetailsResponseDto {
+  email: string;
+  phoneNumber: string;
+  profile: ProfilesSchema;
+  mentorProfile: MentorProfilesSchema;
+  sessionStats: SessionStatsDto;
+}
+
+export interface UpdateUserDto {
+  phoneNumber?: string;
+  profile?: ProfilesSchema;
+  mentorProfile?: MentorProfilesSchema;
+}
+
+export interface UpdateProfileImageDto {
+  /** @format binary */
+  profileImage: File;
+}
+
+export interface UpdateProfileResDto {
+  message: string;
+  /** Array of uploaded media IDs */
+  media: {
+    /**
+     * @format uuid
+     * @example "123e4567-e89b-12d3-a456-426614174000"
+     */
+    id?: string;
+  }[];
+}
+
+export interface GetMeResDto {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  email: string;
+  loginMethod: LoginMethod;
+  phoneNumber: string;
+  profile: ProfilesSchema;
+  managementRole: RoleEnum;
+  mentorProfile: MentorProfilesSchema;
+  givenReviews: ReviewsSchema[];
+  receivedReviews: ReviewsSchema[];
+  /** This is the list of sessions mentor has, if user's a mentor */
+  sessions: SessionsSchema[];
+  /** User's joined sessions as a student */
+  joinedSessions: SessionsSchema[];
+  reports: ReportsSchema[];
+  receivedReports: ReportsSchema[];
+  payments: PaymentsSchema[];
+  applications: string[];
+  likedUniversities: UniversitiesSchema[];
+  hasGoogleCredentials: boolean;
+}
+
+export interface CheckEmailDto {
+  email: string;
+}
+
+export interface MentorsResponseDto {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  email: string;
+  phoneNumber: string;
+  profile: ProfilesSchema;
+  managementRole: RoleEnum;
+  mentorProfile: MentorProfilesSchema;
+  numberOfSessions: number;
+}
+
+export interface ReportUserDto {
+  subjectId: string;
+  reasons: string[];
+  comment?: string;
+}
+
+export interface LoginDto {
+  email: string;
+  password: string;
+}
+
+export interface UserTokens {
+  /**
+   * JWT access token
+   * @example "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+   */
+  access: string;
+  /**
+   * JWT refresh token
+   * @example "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+   */
+  refresh: string;
+}
+
+export interface LoginResponseDto {
+  message: string;
+  /** User tokens */
+  user: UserTokens;
+}
+
+export interface SocialsDto {
+  instagram?: string | null;
+  facebook?: string | null;
+  twitter?: string | null;
+  whatsapp?: string | null;
+  telegram?: string | null;
+}
+
+export interface MentorProfileBaseDto {
+  university: string;
+  major: string;
+  /** Languages that mentor can speak */
+  languages: string[] | null;
+  mentorshipValue: string;
+  mentoringExperience: string;
+  background?: string;
+  /** University start date in YYYY-MM format */
+  universityStartDate: string;
+  /** University end date in YYYY-MM format */
+  universityEndDate: string;
+}
+
+export interface RegisterMentorEmailDto {
+  email: string;
+  phoneNumber: string;
+  name: string;
+  password: string;
+  socials?: SocialsDto;
+  mentorProfile: MentorProfileBaseDto;
+  /** @format binary */
+  image: File;
+}
+
+export interface RegisterStudentEmailDto {
+  email: string;
+  phoneNumber: string;
+  name: string;
+  password: string;
+  socials?: SocialsDto;
+  /** @format binary */
+  image?: File;
+}
+
+export interface RegisterPhoneDto {
+  email: string;
+  phoneNumber: string;
+  name: string;
+  password: string;
+  socials?: SocialsDto;
+  mentorProfile: MentorProfileBaseDto;
+  /** @format binary */
+  image: File;
+}
+
+export interface ResendCodeDto {
+  phoneNumber: string;
+}
+
+export interface ResendEmailDto {
+  email: string;
+}
+
+export interface VerifyPhoneDto {
+  phoneNumber: string;
+  code: string;
+}
+
+export interface CalendarLinkDto {
+  /** Google Auth Code access token */
+  authCode: string;
+}
+
+export interface SMSCallbackDto {
+  request_id: string;
+  message_id: string;
+  user_sms_id: string;
+  country: string;
+  phone_number: string;
+  sms_count: string;
+  status: string;
+  status_date: string;
+}
+
+export interface ExchangeTokenDto {
+  code: string;
+}
+
+export interface ExchangeTokenResDto {
+  access: string;
+  refresh: string;
+}
+
+export enum SortOrderEnum {
+  ASC = "ASC",
+  DESC = "DESC",
+}
+
+export interface PartialTypeClass {
+  id?: string;
+  /** @format date-time */
+  createdAt?: string;
+  /** @format date-time */
+  updatedAt?: string;
+  /** @format date-time */
+  deletedAt?: string;
+}
+
+export interface AcceptanceRatesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  rate: number;
+  notes: string;
+}
+
+export interface AdditionalEventFormsResponsesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  value: string;
+  multipleValues: string[];
+}
+
+export interface AdditionalEventFormsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  label: string;
+  inputType: string;
+  options: string[];
+}
+
+export enum ApplicationStatusEnum {
+  Pending = "pending",
+  Rejected = "rejected",
+  Successful = "successful",
+}
+
+export interface ApplicationsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  fullName: string;
+  primaryPhoneNumber: string;
+  secondaryPhoneNumber: string;
+  /** @format date-time */
+  birthDate: string;
+  email: string;
+  /** @default "pending" */
+  status: ApplicationStatusEnum;
+  essays: string[];
+  additionalFormResponses: string[];
+}
+
+export interface UpdateCurrencyDto {
+  id?: string;
+  /** @format date-time */
+  createdAt?: string;
+  /** @format date-time */
+  updatedAt?: string;
+  /** @format date-time */
+  deletedAt?: string;
+  name?: string;
+  symbol?: string;
+}
+
+export interface EssaysSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  title: string;
+  maxWordLimit: number;
+}
+
+export interface EventFormsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+}
+
+export interface EventsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  title: string;
+  summary: string;
+  /** @format date-time */
+  startDate: string;
+  /** @format date-time */
+  endDate: string;
+  /** @format date-time */
+  deadline: string;
+  price: number;
+  /** @format date-time */
+  applicationStartDate: string;
+  content: {
+    time?: string;
+    blocks?: {
+      id?: string;
+      type?: string;
+      data?: {
+        text?: string;
+        level?: number;
+        style?: string;
+        url?: string;
+        caption?: string;
+        alignment?: string;
+      };
+    };
+    version?: string;
+  };
+  /** Locations list */
+  locations: any[][];
+  essays: EssaysSchema[];
+  form: EventFormsSchema;
+  applications: ApplicationsSchema[];
+}
+
+export interface ResetPasswordsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+}
+
+export interface SMSVerificationsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+}
+
+export interface UserEssaysSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  content: string;
+  aiReviewContent: string;
+}
+
+export interface UserTokensSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+}
+
+export interface UsersVerificationSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+}
+
+export interface UpdateUnivsDto {
+  id?: string;
+  /** @format date-time */
+  createdAt?: string;
+  /** @format date-time */
+  updatedAt?: string;
+  /** @format date-time */
+  deletedAt?: string;
+  name?: string;
+  description?: string;
+  summary?: string;
+  notes?: string;
+  establishedIn?: string;
+  content?: {
+    time?: string;
+    blocks?: {
+      id?: string;
+      type?: string;
+      data?: {
+        text?: string;
+        level?: number;
+        style?: string;
+        url?: string;
+        caption?: string;
+        alignment?: string;
+      };
+    };
+    version?: string;
+  };
+  applicationFees?: ApplicationFeesSchema[];
+  tuitionFees?: TuitionFeesSchema[];
+  rankings?: RankingsSchema[];
+  acceptanceRates?: any[][];
+  universityTypes?: UniversityTypesSchema[];
+  links?: LinksSchema[];
+  degrees?: DegreesSchema[];
+  majors?: MajorsSchema[];
+  media?: MediaSchema[];
+  requiredExams?: ReqExamsSchema[];
+  scholarships?: ScholarshipsSchema[];
+  deadlines?: DeadlinesSchema[];
+  location?: LocationsSchema;
+  contacts?: ContactsSchema;
+  users?: string[];
+  selectedBy?: string[];
+}
+
+export interface UpdateUsersDto {
+  id?: string;
+  /** @format date-time */
+  createdAt?: string;
+  /** @format date-time */
+  updatedAt?: string;
+  /** @format date-time */
+  deletedAt?: string;
+  email?: string;
+  loginMethod?: LoginMethod;
+  phoneNumber?: string;
+  profile?: ProfilesSchema;
+  managementRole?: RoleEnum;
+  mentorProfile?: MentorProfilesSchema;
+  givenReviews?: ReviewsSchema[];
+  receivedReviews?: ReviewsSchema[];
+  /** This is the list of sessions mentor has, if user's a mentor */
+  sessions?: SessionsSchema[];
+  /** User's joined sessions as a student */
+  joinedSessions?: SessionsSchema[];
+  reports?: ReportsSchema[];
+  receivedReports?: ReportsSchema[];
+  payments?: PaymentsSchema[];
+  applications?: string[];
+  likedUniversities?: UniversitiesSchema[];
+}
+
+export interface CreateSessionDto {
+  type: SessionTypeEnum;
+  /** @format date-time */
+  date: string;
+}
+
+export interface CancelSessionDto {
+  id: string;
+  reason: string;
+}
+
+export interface BookSessionDto {
+  id: string;
+}
+
+export interface RateSessionDto {
+  id: string;
+  rating: number;
+  comment: string;
+}
+
+export interface UniversitiesResponseDto {
+  /** Universities */
+  data: UniversitiesSchema[];
+  /** Total count */
+  total: number;
+}
+
+export interface BaseDto {
+  /** @format uuid */
+  id: string;
+  name: string;
+}
+
+export interface FiltersDto {
+  majors: BaseDto[];
+  degrees: BaseDto[];
+  certifications: BaseDto[];
+  scholarships: ScholarshipsTypesEnum[];
+  continents: ContinentsEnum[];
+}
+
+export interface AddToFavoritesResDto {
+  /** University added to favorite */
+  message: string;
+}
+
+export interface CreateApplicationDto {
+  fullName: string;
+  primaryPhoneNumber: string;
+  secondaryPhoneNumber: string;
+  email: string;
+  birthDate: string;
+  additionalResponses: string[];
+}
+
+export interface EventsResponseDto {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  title: string;
+  summary: string;
+  /** @format date-time */
+  startDate: string;
+  /** @format date-time */
+  endDate: string;
+  /** @format date-time */
+  deadline: string;
+  price: number;
+  /** @format date-time */
+  applicationStartDate: string;
+  content: {
+    time?: string;
+    blocks?: {
+      id?: string;
+      type?: string;
+      data?: {
+        text?: string;
+        level?: number;
+        style?: string;
+        url?: string;
+        caption?: string;
+        alignment?: string;
+      };
+    };
+    version?: string;
+  };
+  /** Locations list */
+  locations: any[][];
+  essays: EssaysSchema[];
+  form: EventFormsSchema;
+  applications: ApplicationsSchema[];
+}
+
+export interface EventSingleParamDto {
+  id: string;
+}
+
+import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, HeadersDefaults, ResponseType } from "axios";
+import axios from "axios";
+
+export type QueryParamsType = Record<string | number, any>;
+
+export interface FullRequestParams extends Omit<AxiosRequestConfig, "data" | "params" | "url" | "responseType"> {
+  /** set parameter to `true` for call `securityWorker` for this request */
+  secure?: boolean;
+  /** request path */
+  path: string;
+  /** content type of request body */
+  type?: ContentType;
+  /** query params */
+  query?: QueryParamsType;
+  /** format of response (i.e. response.json() -> format: "json") */
+  format?: ResponseType;
+  /** request body */
+  body?: unknown;
+}
+
+export type RequestParams = Omit<FullRequestParams, "body" | "method" | "query" | "path">;
+
+export interface ApiConfig<SecurityDataType = unknown> extends Omit<AxiosRequestConfig, "data" | "cancelToken"> {
+  securityWorker?: (
+    securityData: SecurityDataType | null,
+  ) => Promise<AxiosRequestConfig | void> | AxiosRequestConfig | void;
+  secure?: boolean;
+  format?: ResponseType;
+}
+
+export enum ContentType {
+  Json = "application/json",
+  FormData = "multipart/form-data",
+  UrlEncoded = "application/x-www-form-urlencoded",
+  Text = "text/plain",
+}
+
+export class HttpClient<SecurityDataType = unknown> {
+  public instance: AxiosInstance;
+  private securityData: SecurityDataType | null = null;
+  private securityWorker?: ApiConfig<SecurityDataType>["securityWorker"];
+  private secure?: boolean;
+  private format?: ResponseType;
+
+  constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
+    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost/api" });
+    this.secure = secure;
+    this.format = format;
+    this.securityWorker = securityWorker;
+  }
+
+  public setSecurityData = (data: SecurityDataType | null) => {
+    this.securityData = data;
+  };
+
+  protected mergeRequestParams(params1: AxiosRequestConfig, params2?: AxiosRequestConfig): AxiosRequestConfig {
+    const method = params1.method || (params2 && params2.method);
+
+    return {
+      ...this.instance.defaults,
+      ...params1,
+      ...(params2 || {}),
+      headers: {
+        ...((method && this.instance.defaults.headers[method.toLowerCase() as keyof HeadersDefaults]) || {}),
+        ...(params1.headers || {}),
+        ...((params2 && params2.headers) || {}),
+      },
+    };
+  }
+
+  protected stringifyFormItem(formItem: unknown) {
+    if (typeof formItem === "object" && formItem !== null) {
+      return JSON.stringify(formItem);
+    } else {
+      return `${formItem}`;
+    }
+  }
+
+  protected createFormData(input: Record<string, unknown>): FormData {
+    if (input instanceof FormData) {
+      return input;
+    }
+    return Object.keys(input || {}).reduce((formData, key) => {
+      const property = input[key];
+      const propertyContent: any[] = property instanceof Array ? property : [property];
+
+      for (const formItem of propertyContent) {
+        const isFileType = formItem instanceof Blob || formItem instanceof File;
+        formData.append(key, isFileType ? formItem : this.stringifyFormItem(formItem));
+      }
+
+      return formData;
+    }, new FormData());
+  }
+
+  public request = async <T = any, _E = any>({
+    secure,
+    path,
+    type,
+    query,
+    format,
+    body,
+    ...params
+  }: FullRequestParams): Promise<AxiosResponse<T>> => {
+    const secureParams =
+      ((typeof secure === "boolean" ? secure : this.secure) &&
+        this.securityWorker &&
+        (await this.securityWorker(this.securityData))) ||
+      {};
+    const requestParams = this.mergeRequestParams(params, secureParams);
+    const responseFormat = format || this.format || undefined;
+
+    if (type === ContentType.FormData && body && body !== null && typeof body === "object") {
+      body = this.createFormData(body as Record<string, unknown>);
+    }
+
+    if (type === ContentType.Text && body && body !== null && typeof body !== "string") {
+      body = JSON.stringify(body);
+    }
+
+    return this.instance.request({
+      ...requestParams,
+      headers: {
+        ...(requestParams.headers || {}),
+        ...(type ? { "Content-Type": type } : {}),
+      },
+      params: query,
+      responseType: responseFormat,
+      data: body,
+      url: path,
+    });
+  };
+}
+
+/**
+ * @title topcoach
+ * @version 0.0.1
+ * @baseUrl http://localhost/api
+ * @contact
+ *
+ * TopCoach backend API
+ */
+export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
+  health = {
+    /**
+ * No description
+ *
+ * @tags Health
+ * @name GetHealth
+ * @request GET:/health
+ * @secure
+ * @response `200` `{
+  \** @example "ok" *\
+    status?: string,
+  \** @example {"database":{"status":"up"}} *\
+    info?: Record<string,{
+    status: string,
+    [key: string]: any,
+
+}>,
+  \** @example {} *\
+    error?: Record<string,{
+    status: string,
+    [key: string]: any,
+
+}>,
+  \** @example {"database":{"status":"up"}} *\
+    details?: Record<string,{
+    status: string,
+    [key: string]: any,
+
+}>,
+
+}` The Health Check is successful
+ * @response `503` `{
+  \** @example "error" *\
+    status?: string,
+  \** @example {"database":{"status":"up"}} *\
+    info?: Record<string,{
+    status: string,
+    [key: string]: any,
+
+}>,
+  \** @example {"redis":{"status":"down","message":"Could not connect"}} *\
+    error?: Record<string,{
+    status: string,
+    [key: string]: any,
+
+}>,
+  \** @example {"database":{"status":"up"},"redis":{"status":"down","message":"Could not connect"}} *\
+    details?: Record<string,{
+    status: string,
+    [key: string]: any,
+
+}>,
+
+}` The Health Check is not successful
+ */
+    getHealth: (params: RequestParams = {}) =>
+      this.request<
+        {
+          /** @example "ok" */
+          status?: string;
+          /** @example {"database":{"status":"up"}} */
+          info?: Record<
+            string,
+            {
+              status: string;
+              [key: string]: any;
+            }
+          >;
+          /** @example {} */
+          error?: Record<
+            string,
+            {
+              status: string;
+              [key: string]: any;
+            }
+          >;
+          /** @example {"database":{"status":"up"}} */
+          details?: Record<
+            string,
+            {
+              status: string;
+              [key: string]: any;
+            }
+          >;
+        },
+        {
+          /** @example "error" */
+          status?: string;
+          /** @example {"database":{"status":"up"}} */
+          info?: Record<
+            string,
+            {
+              status: string;
+              [key: string]: any;
+            }
+          >;
+          /** @example {"redis":{"status":"down","message":"Could not connect"}} */
+          error?: Record<
+            string,
+            {
+              status: string;
+              [key: string]: any;
+            }
+          >;
+          /** @example {"database":{"status":"up"},"redis":{"status":"down","message":"Could not connect"}} */
+          details?: Record<
+            string,
+            {
+              status: string;
+              [key: string]: any;
+            }
+          >;
+        }
+      >({
+        path: `/health`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+  };
+  users = {
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name GetUsers
+     * @summary Get All Users
+     * @request GET:/users
+     * @secure
+     * @response `200` `(UsersSchema)[]` Users fetched successfully
+     */
+    getUsers: (params: RequestParams = {}) =>
+      this.request<UsersSchema[], any>({
+        path: `/users`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name UpdateProfile
+     * @summary Update Own Profile
+     * @request PUT:/users
+     * @secure
+     * @response `200` `UsersSchema` User profile updated successfully
+     */
+    updateProfile: (data: UpdateUserDto, params: RequestParams = {}) =>
+      this.request<UsersSchema, any>({
+        path: `/users`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name GetUserById
+     * @summary Get User By Id
+     * @request GET:/users/user/{id}
+     * @secure
+     * @response `200` `UserDetailsResponseDto` User Details Fetched
+     */
+    getUserById: (
+      id: string,
+      query: {
+        id: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<UserDetailsResponseDto, any>({
+        path: `/users/user/${id}`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name UpdateProfileImage
+     * @summary Update Profile Image
+     * @request POST:/users/update-profile-image
+     * @secure
+     * @response `200` `UpdateProfileResDto` Profile image updated successfully
+     */
+    updateProfileImage: (data: UpdateProfileImageDto, params: RequestParams = {}) =>
+      this.request<UpdateProfileResDto, any>({
+        path: `/users/update-profile-image`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name GetMe
+     * @summary Get Own Profile
+     * @request GET:/users/me
+     * @secure
+     * @response `200` `GetMeResDto`
+     */
+    getMe: (params: RequestParams = {}) =>
+      this.request<GetMeResDto, any>({
+        path: `/users/me`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name CheckEmail
+     * @summary Check Email
+     * @request POST:/users/check-email
+     * @secure
+     * @response `201` `void`
+     */
+    checkEmail: (data: CheckEmailDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/users/check-email`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name GetMentors
+     * @summary Get All Mentors
+     * @request GET:/users/mentors
+     * @secure
+     * @response `200` `(MentorsResponseDto)[]` Mentors Fetched
+     */
+    getMentors: (params: RequestParams = {}) =>
+      this.request<MentorsResponseDto[], any>({
+        path: `/users/mentors`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name ReportUser
+     * @summary Report User
+     * @request POST:/users/report
+     * @secure
+     * @response `201` `ReportsSchema` User Reported
+     */
+    reportUser: (data: ReportUserDto, params: RequestParams = {}) =>
+      this.request<ReportsSchema, any>({
+        path: `/users/report`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+  };
+  auth = {
+    /**
+     * @description Authenticates a user and returns tokens
+     *
+     * @tags Auth
+     * @name Login
+     * @summary Login with email and password
+     * @request POST:/auth/login
+     * @secure
+     * @response `200` `LoginResponseDto` User logged in successfully
+     * @response `201` `void` Authenticated
+     * @response `401` `void` Unauthenticated
+     * @response `500` `void` Internal server error
+     */
+    login: (data: LoginDto, params: RequestParams = {}) =>
+      this.request<LoginResponseDto, void>({
+        path: `/auth/login`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name RefreshToken
+     * @request POST:/auth/refresh
+     * @secure
+     * @response `201` `void` New Access & Refresh token created
+     * @response `401` `void` Unauthenticated
+     * @response `500` `void` Internal server error
+     */
+    refreshToken: (params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/refresh`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name Logout
+     * @request POST:/auth/logout
+     * @secure
+     * @response `201` `void` User logged out
+     * @response `401` `void` Unauthenticated
+     * @response `500` `void` Internal server error
+     */
+    logout: (params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/logout`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name RegisterMentorByEmail
+     * @request POST:/auth/mentor/register/email
+     * @secure
+     * @response `201` `void` User registered. Confirmation email sent.
+     * @response `500` `void` Internal server error
+     */
+    registerMentorByEmail: (data: RegisterMentorEmailDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/mentor/register/email`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name RegisterStudentByEmail
+     * @request POST:/auth/student/register/email
+     * @secure
+     * @response `201` `void` User registered. Confirmation email sent.
+     * @response `500` `void` Internal server error
+     */
+    registerStudentByEmail: (data: RegisterStudentEmailDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/student/register/email`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name RegisterByPhone
+     * @request POST:/auth/register/phone
+     * @secure
+     * @response `201` `void` User registered
+     * @response `500` `void` Internal server error
+     */
+    registerByPhone: (data: RegisterPhoneDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/register/phone`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name ResendCode
+     * @request POST:/auth/register/resend
+     * @secure
+     * @response `201` `void` Code sent
+     * @response `400` `void` User or user verification not found.
+     * @response `500` `void` Internal server error
+     */
+    resendCode: (data: ResendCodeDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/register/resend`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name ResendEmail
+     * @request POST:/auth/resend/email
+     * @secure
+     * @response `201` `void` Email sent
+     * @response `400` `void` User or user verification not found.
+     * @response `500` `void` Internal server error
+     */
+    resendEmail: (data: ResendEmailDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/resend/email`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name VerifyEmail
+     * @request GET:/auth/verify/email
+     * @secure
+     * @response `200` `LoginResponseDto` Email confirmed.
+     * @response `403` `void` Email link is expired or invalid
+     * @response `404` `void` User email not found
+     * @response `500` `void` Internal server error
+     */
+    verifyEmail: (
+      query: {
+        token: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<LoginResponseDto, void>({
+        path: `/auth/verify/email`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name VerifyPhone
+     * @request POST:/auth/verify/phone
+     * @secure
+     * @response `201` `void` Phone number confirmed
+     * @response `400` `void` Code Already Expired or Code Incorrect
+     * @response `401` `void` User not found
+     * @response `500` `void` Internal server error
+     */
+    verifyPhone: (data: VerifyPhoneDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/verify/phone`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name GoogleLogin
+     * @request GET:/auth/google
+     * @secure
+     * @response `200` `void`
+     */
+    googleLogin: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/auth/google`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name GoogleRedirect
+     * @request GET:/auth/google/callback
+     * @secure
+     * @response `200` `void`
+     */
+    googleRedirect: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/auth/google/callback`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name LinkCalendar
+     * @request POST:/auth/google/calendar/link
+     * @secure
+     * @response `200` `void` Calendar linked
+     */
+    linkCalendar: (data: CalendarLinkDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/auth/google/calendar/link`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name SmsWebhook
+     * @request POST:/auth/sms/callback
+     * @secure
+     * @response `201` `void` Successfully updated
+     * @response `404` `void` Request id not found
+     * @response `422` `void` Request Id not provided
+     * @response `500` `void` Internal server error
+     */
+    smsWebhook: (data: SMSCallbackDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/sms/callback`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name ExchangeTokens
+     * @request POST:/auth/exchange
+     * @secure
+     * @response `200` `ExchangeTokenResDto` Tokens exchanged
+     * @response `400` `void` Code incorrect or expired
+     * @response `500` `void` Internal server error
+     */
+    exchangeTokens: (data: ExchangeTokenDto, params: RequestParams = {}) =>
+      this.request<ExchangeTokenResDto, void>({
+        path: `/auth/exchange`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+  };
+  admin = {
+    /**
+     * No description
+     *
+     * @tags Admin
+     * @name Login
+     * @request POST:/admin/auth/login
+     * @secure
+     * @response `200` `LoginResponseDto` User logged in successfully
+     * @response `401` `void` Unauthenticated
+     * @response `500` `void` Internal server error
+     */
+    login: (data: LoginDto, params: RequestParams = {}) =>
+      this.request<LoginResponseDto, void>({
+        path: `/admin/auth/login`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-acceptance-rates
+     * @name Accrates
+     * @request GET:/admin/acceptance-rates
+     * @secure
+     * @response `200` `void`
+     */
+    accrates: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/acceptance-rates`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-acceptance-rates
+     * @name AccratesCreate
+     * @request POST:/admin/acceptance-rates
+     * @secure
+     * @response `201` `void`
+     */
+    accratesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/acceptance-rates`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-acceptance-rates
+     * @name AccratesBulkUpdate
+     * @request PUT:/admin/acceptance-rates
+     * @secure
+     * @response `200` `void`
+     */
+    accratesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/acceptance-rates`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-acceptance-rates
+     * @name AccRatesUpdate
+     * @request PUT:/admin/acceptance-rates/{id}
+     * @secure
+     * @response `default` `AcceptanceRatesSchema`
+     */
+    accRatesUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, AcceptanceRatesSchema>({
+        path: `/admin/acceptance-rates/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-acceptance-rates
+     * @name AccratesFindOne
+     * @request GET:/admin/acceptance-rates/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    accratesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/acceptance-rates/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-acceptance-rates
+     * @name AccratesRemove
+     * @request DELETE:/admin/acceptance-rates/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    accratesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/acceptance-rates/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addFormResponse
+     * @name Addresponses
+     * @request GET:/admin/form/additional/responses
+     * @secure
+     * @response `200` `void`
+     */
+    addresponses: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/form/additional/responses`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addFormResponse
+     * @name AddresponsesCreate
+     * @request POST:/admin/form/additional/responses
+     * @secure
+     * @response `201` `void`
+     */
+    addresponsesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/form/additional/responses`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addFormResponse
+     * @name AddresponsesBulkUpdate
+     * @request PUT:/admin/form/additional/responses
+     * @secure
+     * @response `200` `void`
+     */
+    addresponsesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/form/additional/responses`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addFormResponse
+     * @name AddResponsesUpdate
+     * @request PUT:/admin/form/additional/responses/{id}
+     * @secure
+     * @response `default` `AdditionalEventFormsResponsesSchema`
+     */
+    addResponsesUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, AdditionalEventFormsResponsesSchema>({
+        path: `/admin/form/additional/responses/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addFormResponse
+     * @name AddresponsesFindOne
+     * @request GET:/admin/form/additional/responses/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    addresponsesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/form/additional/responses/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addFormResponse
+     * @name AddresponsesRemove
+     * @request DELETE:/admin/form/additional/responses/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    addresponsesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/form/additional/responses/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addForms
+     * @name Additionalform
+     * @request GET:/admin/addForms
+     * @secure
+     * @response `200` `void`
+     */
+    additionalform: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/addForms`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addForms
+     * @name AdditionalformCreate
+     * @request POST:/admin/addForms
+     * @secure
+     * @response `201` `void`
+     */
+    additionalformCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/addForms`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addForms
+     * @name AdditionalformBulkUpdate
+     * @request PUT:/admin/addForms
+     * @secure
+     * @response `200` `void`
+     */
+    additionalformBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/addForms`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addForms
+     * @name AddFormsUpdate
+     * @request PUT:/admin/addForms/{id}
+     * @secure
+     * @response `default` `AdditionalEventFormsSchema`
+     */
+    addFormsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, AdditionalEventFormsSchema>({
+        path: `/admin/addForms/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addForms
+     * @name AdditionalformFindOne
+     * @request GET:/admin/addForms/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    additionalformFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/addForms/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addForms
+     * @name AdditionalformRemove
+     * @request DELETE:/admin/addForms/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    additionalformRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/addForms/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-app-fees
+     * @name Appfees
+     * @request GET:/admin/application-fees
+     * @secure
+     * @response `200` `void`
+     */
+    appfees: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/application-fees`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-app-fees
+     * @name AppfeesCreate
+     * @request POST:/admin/application-fees
+     * @secure
+     * @response `201` `void`
+     */
+    appfeesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/application-fees`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-app-fees
+     * @name AppfeesBulkUpdate
+     * @request PUT:/admin/application-fees
+     * @secure
+     * @response `200` `void`
+     */
+    appfeesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/application-fees`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-app-fees
+     * @name AppFeesUpdate
+     * @request PUT:/admin/application-fees/{id}
+     * @secure
+     * @response `default` `ApplicationFeesSchema`
+     */
+    appFeesUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ApplicationFeesSchema>({
+        path: `/admin/application-fees/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-app-fees
+     * @name AppfeesFindOne
+     * @request GET:/admin/application-fees/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    appfeesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/application-fees/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-app-fees
+     * @name AppfeesRemove
+     * @request DELETE:/admin/application-fees/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    appfeesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/application-fees/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
+     * @name Applications
+     * @request GET:/admin/applications
+     * @secure
+     * @response `200` `void`
+     */
+    applications: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/applications`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
+     * @name ApplicationsCreate
+     * @request POST:/admin/applications
+     * @secure
+     * @response `201` `void`
+     */
+    applicationsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/applications`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
+     * @name ApplicationsBulkUpdate
+     * @request PUT:/admin/applications
+     * @secure
+     * @response `200` `void`
+     */
+    applicationsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/applications`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
+     * @name ApplicationsUpdate
+     * @request PUT:/admin/applications/{id}
+     * @secure
+     * @response `default` `ApplicationsSchema`
+     */
+    applicationsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ApplicationsSchema>({
+        path: `/admin/applications/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
+     * @name ApplicationsFindOne
+     * @request GET:/admin/applications/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    applicationsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/applications/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
+     * @name ApplicationsRemove
+     * @request DELETE:/admin/applications/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    applicationsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/applications/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-calendar
+     * @name Calendars
+     * @request GET:/admin/calendar
+     * @secure
+     * @response `200` `void`
+     */
+    calendars: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/calendar`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-calendar
+     * @name CalendarsCreate
+     * @request POST:/admin/calendar
+     * @secure
+     * @response `201` `void`
+     */
+    calendarsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/calendar`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-calendar
+     * @name CalendarsBulkUpdate
+     * @request PUT:/admin/calendar
+     * @secure
+     * @response `200` `void`
+     */
+    calendarsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/calendar`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-calendar
+     * @name CalendarUpdate
+     * @request PUT:/admin/calendar/{id}
+     * @secure
+     * @response `default` `CalendarsSchema`
+     */
+    calendarUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, CalendarsSchema>({
+        path: `/admin/calendar/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-calendar
+     * @name CalendarsFindOne
+     * @request GET:/admin/calendar/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    calendarsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/calendar/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-calendar
+     * @name CalendarsRemove
+     * @request DELETE:/admin/calendar/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    calendarsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/calendar/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-certs
+     * @name Certs
+     * @request GET:/admin/certifications
+     * @secure
+     * @response `200` `void`
+     */
+    certs: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/certifications`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-certs
+     * @name CertsCreate
+     * @request POST:/admin/certifications
+     * @secure
+     * @response `201` `void`
+     */
+    certsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/certifications`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-certs
+     * @name CertsBulkUpdate
+     * @request PUT:/admin/certifications
+     * @secure
+     * @response `200` `void`
+     */
+    certsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/certifications`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-certs
+     * @name CertsUpdate
+     * @request PUT:/admin/certifications/{id}
+     * @secure
+     * @response `default` `CertificationsSchema`
+     */
+    certsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, CertificationsSchema>({
+        path: `/admin/certifications/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-certs
+     * @name CertsFindOne
+     * @request GET:/admin/certifications/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    certsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/certifications/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-certs
+     * @name CertsRemove
+     * @request DELETE:/admin/certifications/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    certsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/certifications/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-contacts
+     * @name Contacts
+     * @request GET:/admin/contacts
+     * @secure
+     * @response `200` `void`
+     */
+    contacts: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/contacts`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-contacts
+     * @name ContactsCreate
+     * @request POST:/admin/contacts
+     * @secure
+     * @response `201` `void`
+     */
+    contactsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/contacts`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-contacts
+     * @name ContactsBulkUpdate
+     * @request PUT:/admin/contacts
+     * @secure
+     * @response `200` `void`
+     */
+    contactsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/contacts`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-contacts
+     * @name ContactsUpdate
+     * @request PUT:/admin/contacts/{id}
+     * @secure
+     * @response `default` `ContactsSchema`
+     */
+    contactsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ContactsSchema>({
+        path: `/admin/contacts/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-contacts
+     * @name ContactsFindOne
+     * @request GET:/admin/contacts/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    contactsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/contacts/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-contacts
+     * @name ContactsRemove
+     * @request DELETE:/admin/contacts/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    contactsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/contacts/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-currencies
+     * @name Currency
+     * @request GET:/admin/currencies
+     * @secure
+     * @response `200` `void`
+     */
+    currency: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/currencies`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-currencies
+     * @name CurrencyCreate
+     * @request POST:/admin/currencies
+     * @secure
+     * @response `201` `void`
+     */
+    currencyCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/currencies`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-currencies
+     * @name CurrencyBulkUpdate
+     * @request PUT:/admin/currencies
+     * @secure
+     * @response `200` `void`
+     */
+    currencyBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/currencies`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-currencies
+     * @name CurrenciesUpdate
+     * @request PUT:/admin/currencies/{id}
+     * @secure
+     * @response `default` `CurrenciesSchema`
+     */
+    currenciesUpdate: (id: string, data: UpdateCurrencyDto, params: RequestParams = {}) =>
+      this.request<any, CurrenciesSchema>({
+        path: `/admin/currencies/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-currencies
+     * @name CurrencyFindOne
+     * @request GET:/admin/currencies/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    currencyFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/currencies/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-currencies
+     * @name CurrencyRemove
+     * @request DELETE:/admin/currencies/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    currencyRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/currencies/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-deadlines
+     * @name Deadlines
+     * @request GET:/admin/deadlines
+     * @secure
+     * @response `200` `void`
+     */
+    deadlines: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/deadlines`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-deadlines
+     * @name DeadlinesCreate
+     * @request POST:/admin/deadlines
+     * @secure
+     * @response `201` `void`
+     */
+    deadlinesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/deadlines`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-deadlines
+     * @name DeadlinesBulkUpdate
+     * @request PUT:/admin/deadlines
+     * @secure
+     * @response `200` `void`
+     */
+    deadlinesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/deadlines`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-deadlines
+     * @name DeadlinesUpdate
+     * @request PUT:/admin/deadlines/{id}
+     * @secure
+     * @response `default` `DeadlinesSchema`
+     */
+    deadlinesUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, DeadlinesSchema>({
+        path: `/admin/deadlines/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-deadlines
+     * @name DeadlinesFindOne
+     * @request GET:/admin/deadlines/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    deadlinesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/deadlines/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-deadlines
+     * @name DeadlinesRemove
+     * @request DELETE:/admin/deadlines/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    deadlinesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/deadlines/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-degrees
+     * @name Degrees
+     * @request GET:/admin/degrees
+     * @secure
+     * @response `200` `void`
+     */
+    degrees: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/degrees`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-degrees
+     * @name DegreesCreate
+     * @request POST:/admin/degrees
+     * @secure
+     * @response `201` `void`
+     */
+    degreesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/degrees`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-degrees
+     * @name DegreesBulkUpdate
+     * @request PUT:/admin/degrees
+     * @secure
+     * @response `200` `void`
+     */
+    degreesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/degrees`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-degrees
+     * @name DegreesUpdate
+     * @request PUT:/admin/degrees/{id}
+     * @secure
+     * @response `default` `DegreesSchema`
+     */
+    degreesUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, DegreesSchema>({
+        path: `/admin/degrees/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-degrees
+     * @name DegreesFindOne
+     * @request GET:/admin/degrees/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    degreesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/degrees/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-degrees
+     * @name DegreesRemove
+     * @request DELETE:/admin/degrees/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    degreesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/degrees/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-essays
+     * @name Essays
+     * @request GET:/admin/essays
+     * @secure
+     * @response `200` `void`
+     */
+    essays: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/essays`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-essays
+     * @name EssaysCreate
+     * @request POST:/admin/essays
+     * @secure
+     * @response `201` `void`
+     */
+    essaysCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/essays`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-essays
+     * @name EssaysBulkUpdate
+     * @request PUT:/admin/essays
+     * @secure
+     * @response `200` `void`
+     */
+    essaysBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/essays`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-essays
+     * @name EssaysUpdate
+     * @request PUT:/admin/essays/{id}
+     * @secure
+     * @response `default` `EssaysSchema`
+     */
+    essaysUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EssaysSchema>({
+        path: `/admin/essays/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-essays
+     * @name EssaysFindOne
+     * @request GET:/admin/essays/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    essaysFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/essays/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-essays
+     * @name EssaysRemove
+     * @request DELETE:/admin/essays/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    essaysRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/essays/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name Events
+     * @request GET:/admin/events
+     * @secure
+     * @response `200` `void`
+     */
+    events: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/events`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name EventsCreate
+     * @request POST:/admin/events
+     * @secure
+     * @response `201` `void`
+     */
+    eventsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/events`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name EventsBulkUpdate
+     * @request PUT:/admin/events
+     * @secure
+     * @response `200` `void`
+     */
+    eventsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/events`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name EventsUpdate
+     * @request PUT:/admin/events/{id}
+     * @secure
+     * @response `default` `EventsSchema`
+     */
+    eventsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EventsSchema>({
+        path: `/admin/events/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name EventsFindOne
+     * @request GET:/admin/events/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    eventsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/events/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name EventsRemove
+     * @request DELETE:/admin/events/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    eventsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/events/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-forms
+     * @name Forms
+     * @request GET:/admin/forms
+     * @secure
+     * @response `200` `void`
+     */
+    forms: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/forms`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-forms
+     * @name FormsCreate
+     * @request POST:/admin/forms
+     * @secure
+     * @response `201` `void`
+     */
+    formsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/forms`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-forms
+     * @name FormsBulkUpdate
+     * @request PUT:/admin/forms
+     * @secure
+     * @response `200` `void`
+     */
+    formsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/forms`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-forms
+     * @name FormsUpdate
+     * @request PUT:/admin/forms/{id}
+     * @secure
+     * @response `default` `EventFormsSchema`
+     */
+    formsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EventFormsSchema>({
+        path: `/admin/forms/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-forms
+     * @name FormsFindOne
+     * @request GET:/admin/forms/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    formsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/forms/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-forms
+     * @name FormsRemove
+     * @request DELETE:/admin/forms/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    formsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/forms/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-links
+     * @name Links
+     * @request GET:/admin/links
+     * @secure
+     * @response `200` `void`
+     */
+    links: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/links`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-links
+     * @name LinksCreate
+     * @request POST:/admin/links
+     * @secure
+     * @response `201` `void`
+     */
+    linksCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/links`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-links
+     * @name LinksBulkUpdate
+     * @request PUT:/admin/links
+     * @secure
+     * @response `200` `void`
+     */
+    linksBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/links`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-links
+     * @name LinksUpdate
+     * @request PUT:/admin/links/{id}
+     * @secure
+     * @response `default` `LinksSchema`
+     */
+    linksUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, LinksSchema>({
+        path: `/admin/links/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-links
+     * @name LinksFindOne
+     * @request GET:/admin/links/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    linksFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/links/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-links
+     * @name LinksRemove
+     * @request DELETE:/admin/links/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    linksRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/links/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-locations
+     * @name Locations
+     * @request GET:/admin/locations
+     * @secure
+     * @response `200` `void`
+     */
+    locations: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/locations`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-locations
+     * @name LocationsCreate
+     * @request POST:/admin/locations
+     * @secure
+     * @response `201` `void`
+     */
+    locationsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/locations`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-locations
+     * @name LocationsBulkUpdate
+     * @request PUT:/admin/locations
+     * @secure
+     * @response `200` `void`
+     */
+    locationsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/locations`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-locations
+     * @name LocationsUpdate
+     * @request PUT:/admin/locations/{id}
+     * @secure
+     * @response `default` `LocationsSchema`
+     */
+    locationsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, LocationsSchema>({
+        path: `/admin/locations/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-locations
+     * @name LocationsFindOne
+     * @request GET:/admin/locations/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    locationsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/locations/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-locations
+     * @name LocationsRemove
+     * @request DELETE:/admin/locations/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    locationsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/locations/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-majors
+     * @name Majors
+     * @request GET:/admin/majors
+     * @secure
+     * @response `200` `void`
+     */
+    majors: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/majors`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-majors
+     * @name MajorsCreate
+     * @request POST:/admin/majors
+     * @secure
+     * @response `201` `void`
+     */
+    majorsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/majors`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-majors
+     * @name MajorsBulkUpdate
+     * @request PUT:/admin/majors
+     * @secure
+     * @response `200` `void`
+     */
+    majorsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/majors`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-majors
+     * @name MajorsUpdate
+     * @request PUT:/admin/majors/{id}
+     * @secure
+     * @response `default` `MajorsSchema`
+     */
+    majorsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, MajorsSchema>({
+        path: `/admin/majors/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-majors
+     * @name MajorsFindOne
+     * @request GET:/admin/majors/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    majorsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/majors/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-majors
+     * @name MajorsRemove
+     * @request DELETE:/admin/majors/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    majorsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/majors/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-media
+     * @name Media
+     * @request GET:/admin/media
+     * @secure
+     * @response `200` `void`
+     */
+    media: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/media`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-media
+     * @name MediaCreate
+     * @request POST:/admin/media
+     * @secure
+     * @response `201` `void`
+     */
+    mediaCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/media`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-media
+     * @name MediaBulkUpdate
+     * @request PUT:/admin/media
+     * @secure
+     * @response `200` `void`
+     */
+    mediaBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/media`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-media
+     * @name MediaUpdate
+     * @request PUT:/admin/media/{id}
+     * @secure
+     * @response `default` `MediaSchema`
+     */
+    mediaUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, MediaSchema>({
+        path: `/admin/media/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-media
+     * @name MediaFindOne
+     * @request GET:/admin/media/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    mediaFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/media/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-media
+     * @name MediaRemove
+     * @request DELETE:/admin/media/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    mediaRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/media/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-mentors
+     * @name Mentorprofiles
+     * @request GET:/admin/mentors
+     * @secure
+     * @response `200` `void`
+     */
+    mentorprofiles: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/mentors`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-mentors
+     * @name MentorprofilesCreate
+     * @request POST:/admin/mentors
+     * @secure
+     * @response `201` `void`
+     */
+    mentorprofilesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/mentors`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-mentors
+     * @name MentorprofilesBulkUpdate
+     * @request PUT:/admin/mentors
+     * @secure
+     * @response `200` `void`
+     */
+    mentorprofilesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/mentors`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-mentors
+     * @name MentorsUpdate
+     * @request PUT:/admin/mentors/{id}
+     * @secure
+     * @response `default` `MentorProfilesSchema`
+     */
+    mentorsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, MentorProfilesSchema>({
+        path: `/admin/mentors/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-mentors
+     * @name MentorprofilesFindOne
+     * @request GET:/admin/mentors/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    mentorprofilesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/mentors/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-mentors
+     * @name MentorprofilesRemove
+     * @request DELETE:/admin/mentors/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    mentorprofilesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/mentors/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-profiles
+     * @name Profiles
+     * @request GET:/admin/profiles
+     * @secure
+     * @response `200` `void`
+     */
+    profiles: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/profiles`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-profiles
+     * @name ProfilesCreate
+     * @request POST:/admin/profiles
+     * @secure
+     * @response `201` `void`
+     */
+    profilesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/profiles`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-profiles
+     * @name ProfilesBulkUpdate
+     * @request PUT:/admin/profiles
+     * @secure
+     * @response `200` `void`
+     */
+    profilesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/profiles`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-profiles
+     * @name ProfilesUpdate
+     * @request PUT:/admin/profiles/{id}
+     * @secure
+     * @response `default` `ProfilesSchema`
+     */
+    profilesUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ProfilesSchema>({
+        path: `/admin/profiles/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-profiles
+     * @name ProfilesFindOne
+     * @request GET:/admin/profiles/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    profilesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/profiles/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-profiles
+     * @name ProfilesRemove
+     * @request DELETE:/admin/profiles/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    profilesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/profiles/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-rankings
+     * @name Rankings
+     * @request GET:/admin/rankings
+     * @secure
+     * @response `200` `void`
+     */
+    rankings: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/rankings`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-rankings
+     * @name RankingsCreate
+     * @request POST:/admin/rankings
+     * @secure
+     * @response `201` `void`
+     */
+    rankingsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/rankings`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-rankings
+     * @name RankingsBulkUpdate
+     * @request PUT:/admin/rankings
+     * @secure
+     * @response `200` `void`
+     */
+    rankingsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/rankings`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-rankings
+     * @name RankingsUpdate
+     * @request PUT:/admin/rankings/{id}
+     * @secure
+     * @response `default` `RankingsSchema`
+     */
+    rankingsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, RankingsSchema>({
+        path: `/admin/rankings/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-rankings
+     * @name RankingsFindOne
+     * @request GET:/admin/rankings/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    rankingsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/rankings/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-rankings
+     * @name RankingsRemove
+     * @request DELETE:/admin/rankings/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    rankingsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/rankings/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reports
+     * @name Reports
+     * @request GET:/admin/reports
+     * @secure
+     * @response `200` `void`
+     */
+    reports: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reports`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reports
+     * @name ReportsCreate
+     * @request POST:/admin/reports
+     * @secure
+     * @response `201` `void`
+     */
+    reportsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reports`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reports
+     * @name ReportsBulkUpdate
+     * @request PUT:/admin/reports
+     * @secure
+     * @response `200` `void`
+     */
+    reportsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reports`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reports
+     * @name ReportsUpdate
+     * @request PUT:/admin/reports/{id}
+     * @secure
+     * @response `default` `ReportsSchema`
+     */
+    reportsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ReportsSchema>({
+        path: `/admin/reports/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reports
+     * @name ReportsFindOne
+     * @request GET:/admin/reports/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    reportsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reports/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reports
+     * @name ReportsRemove
+     * @request DELETE:/admin/reports/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    reportsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reports/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reviews
+     * @name Reviews
+     * @request GET:/admin/reviews
+     * @secure
+     * @response `200` `void`
+     */
+    reviews: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reviews`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reviews
+     * @name ReviewsCreate
+     * @request POST:/admin/reviews
+     * @secure
+     * @response `201` `void`
+     */
+    reviewsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reviews`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reviews
+     * @name ReviewsBulkUpdate
+     * @request PUT:/admin/reviews
+     * @secure
+     * @response `200` `void`
+     */
+    reviewsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reviews`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reviews
+     * @name ReviewsUpdate
+     * @request PUT:/admin/reviews/{id}
+     * @secure
+     * @response `default` `ReviewsSchema`
+     */
+    reviewsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ReviewsSchema>({
+        path: `/admin/reviews/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reviews
+     * @name ReviewsFindOne
+     * @request GET:/admin/reviews/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    reviewsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reviews/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reviews
+     * @name ReviewsRemove
+     * @request DELETE:/admin/reviews/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    reviewsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reviews/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reqExams
+     * @name Reqexams
+     * @request GET:/admin/reqExams
+     * @secure
+     * @response `200` `void`
+     */
+    reqexams: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reqExams`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reqExams
+     * @name ReqexamsCreate
+     * @request POST:/admin/reqExams
+     * @secure
+     * @response `201` `void`
+     */
+    reqexamsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reqExams`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reqExams
+     * @name ReqexamsBulkUpdate
+     * @request PUT:/admin/reqExams
+     * @secure
+     * @response `200` `void`
+     */
+    reqexamsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reqExams`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reqExams
+     * @name ReqExamsUpdate
+     * @request PUT:/admin/reqExams/{id}
+     * @secure
+     * @response `default` `ReqExamsSchema`
+     */
+    reqExamsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ReqExamsSchema>({
+        path: `/admin/reqExams/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reqExams
+     * @name ReqexamsFindOne
+     * @request GET:/admin/reqExams/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    reqexamsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reqExams/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reqExams
+     * @name ReqexamsRemove
+     * @request DELETE:/admin/reqExams/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    reqexamsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reqExams/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reset-pw
+     * @name Resetpasswords
+     * @request GET:/admin/reset/pw
+     * @secure
+     * @response `200` `void`
+     */
+    resetpasswords: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reset/pw`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reset-pw
+     * @name ResetpasswordsCreate
+     * @request POST:/admin/reset/pw
+     * @secure
+     * @response `201` `void`
+     */
+    resetpasswordsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reset/pw`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reset-pw
+     * @name ResetpasswordsBulkUpdate
+     * @request PUT:/admin/reset/pw
+     * @secure
+     * @response `200` `void`
+     */
+    resetpasswordsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reset/pw`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reset-pw
+     * @name ResetPwUpdate
+     * @request PUT:/admin/reset/pw/{id}
+     * @secure
+     * @response `default` `ResetPasswordsSchema`
+     */
+    resetPwUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ResetPasswordsSchema>({
+        path: `/admin/reset/pw/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reset-pw
+     * @name ResetpasswordsFindOne
+     * @request GET:/admin/reset/pw/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    resetpasswordsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reset/pw/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reset-pw
+     * @name ResetpasswordsRemove
+     * @request DELETE:/admin/reset/pw/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    resetpasswordsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/reset/pw/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-scholarships
+     * @name Scholarships
+     * @request GET:/admin/scholarships
+     * @secure
+     * @response `200` `void`
+     */
+    scholarships: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/scholarships`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-scholarships
+     * @name ScholarshipsCreate
+     * @request POST:/admin/scholarships
+     * @secure
+     * @response `201` `void`
+     */
+    scholarshipsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/scholarships`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-scholarships
+     * @name ScholarshipsBulkUpdate
+     * @request PUT:/admin/scholarships
+     * @secure
+     * @response `200` `void`
+     */
+    scholarshipsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/scholarships`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-scholarships
+     * @name ScholarshipsUpdate
+     * @request PUT:/admin/scholarships/{id}
+     * @secure
+     * @response `default` `ScholarshipsSchema`
+     */
+    scholarshipsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ScholarshipsSchema>({
+        path: `/admin/scholarships/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-scholarships
+     * @name ScholarshipsFindOne
+     * @request GET:/admin/scholarships/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    scholarshipsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/scholarships/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-scholarships
+     * @name ScholarshipsRemove
+     * @request DELETE:/admin/scholarships/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    scholarshipsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/scholarships/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessionCancels
+     * @name Sessioncancels
+     * @request GET:/admin/sessions/cancels
+     * @secure
+     * @response `200` `void`
+     */
+    sessioncancels: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/sessions/cancels`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessionCancels
+     * @name SessioncancelsCreate
+     * @request POST:/admin/sessions/cancels
+     * @secure
+     * @response `201` `void`
+     */
+    sessioncancelsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/sessions/cancels`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessionCancels
+     * @name SessioncancelsBulkUpdate
+     * @request PUT:/admin/sessions/cancels
+     * @secure
+     * @response `200` `void`
+     */
+    sessioncancelsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/sessions/cancels`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessionCancels
+     * @name SessionCancelsUpdate
+     * @request PUT:/admin/sessions/cancels/{id}
+     * @secure
+     * @response `default` `SessionCancelsSchema`
+     */
+    sessionCancelsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, SessionCancelsSchema>({
+        path: `/admin/sessions/cancels/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessionCancels
+     * @name SessioncancelsFindOne
+     * @request GET:/admin/sessions/cancels/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    sessioncancelsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/sessions/cancels/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessionCancels
+     * @name SessioncancelsRemove
+     * @request DELETE:/admin/sessions/cancels/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    sessioncancelsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/sessions/cancels/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessions
+     * @name Sessions
+     * @request GET:/admin/sessions
+     * @secure
+     * @response `200` `void`
+     */
+    sessions: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/sessions`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessions
+     * @name SessionsCreate
+     * @request POST:/admin/sessions
+     * @secure
+     * @response `201` `void`
+     */
+    sessionsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/sessions`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessions
+     * @name SessionsBulkUpdate
+     * @request PUT:/admin/sessions
+     * @secure
+     * @response `200` `void`
+     */
+    sessionsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/sessions`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessions
+     * @name SessionsUpdate
+     * @request PUT:/admin/sessions/{id}
+     * @secure
+     * @response `default` `SessionsSchema`
+     */
+    sessionsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, SessionsSchema>({
+        path: `/admin/sessions/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessions
+     * @name SessionsFindOne
+     * @request GET:/admin/sessions/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    sessionsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/sessions/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessions
+     * @name SessionsRemove
+     * @request DELETE:/admin/sessions/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    sessionsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/sessions/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-smsVerifications
+     * @name Smsverify
+     * @request GET:/admin/verifications/sms
+     * @secure
+     * @response `200` `void`
+     */
+    smsverify: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/verifications/sms`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-smsVerifications
+     * @name SmsverifyCreate
+     * @request POST:/admin/verifications/sms
+     * @secure
+     * @response `201` `void`
+     */
+    smsverifyCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/verifications/sms`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-smsVerifications
+     * @name SmsverifyBulkUpdate
+     * @request PUT:/admin/verifications/sms
+     * @secure
+     * @response `200` `void`
+     */
+    smsverifyBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/verifications/sms`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-smsVerifications
+     * @name SmsVerifsUpdate
+     * @request PUT:/admin/verifications/sms/{id}
+     * @secure
+     * @response `default` `SMSVerificationsSchema`
+     */
+    smsVerifsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, SMSVerificationsSchema>({
+        path: `/admin/verifications/sms/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-smsVerifications
+     * @name SmsverifyFindOne
+     * @request GET:/admin/verifications/sms/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    smsverifyFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/verifications/sms/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-smsVerifications
+     * @name SmsverifyRemove
+     * @request DELETE:/admin/verifications/sms/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    smsverifyRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/verifications/sms/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-socials
+     * @name Socials
+     * @request GET:/admin/socials
+     * @secure
+     * @response `200` `void`
+     */
+    socials: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/socials`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-socials
+     * @name SocialsCreate
+     * @request POST:/admin/socials
+     * @secure
+     * @response `201` `void`
+     */
+    socialsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/socials`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-socials
+     * @name SocialsBulkUpdate
+     * @request PUT:/admin/socials
+     * @secure
+     * @response `200` `void`
+     */
+    socialsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/socials`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-socials
+     * @name SocialsUpdate
+     * @request PUT:/admin/socials/{id}
+     * @secure
+     * @response `default` `SocialsSchema`
+     */
+    socialsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, SocialsSchema>({
+        path: `/admin/socials/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-socials
+     * @name SocialsFindOne
+     * @request GET:/admin/socials/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    socialsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/socials/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-socials
+     * @name SocialsRemove
+     * @request DELETE:/admin/socials/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    socialsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/socials/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tuitionFees
+     * @name Tuitionfees
+     * @request GET:/admin/tuitionFees
+     * @secure
+     * @response `200` `void`
+     */
+    tuitionfees: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/tuitionFees`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tuitionFees
+     * @name TuitionfeesCreate
+     * @request POST:/admin/tuitionFees
+     * @secure
+     * @response `201` `void`
+     */
+    tuitionfeesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/tuitionFees`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tuitionFees
+     * @name TuitionfeesBulkUpdate
+     * @request PUT:/admin/tuitionFees
+     * @secure
+     * @response `200` `void`
+     */
+    tuitionfeesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/tuitionFees`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tuitionFees
+     * @name TuitionFeesUpdate
+     * @request PUT:/admin/tuitionFees/{id}
+     * @secure
+     * @response `default` `TuitionFeesSchema`
+     */
+    tuitionFeesUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, TuitionFeesSchema>({
+        path: `/admin/tuitionFees/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tuitionFees
+     * @name TuitionfeesFindOne
+     * @request GET:/admin/tuitionFees/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    tuitionfeesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/tuitionFees/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tuitionFees
+     * @name TuitionfeesRemove
+     * @request DELETE:/admin/tuitionFees/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    tuitionfeesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/tuitionFees/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univTypes
+     * @name Univtypes
+     * @request GET:/admin/univs/types
+     * @secure
+     * @response `200` `void`
+     */
+    univtypes: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/univs/types`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univTypes
+     * @name UnivtypesCreate
+     * @request POST:/admin/univs/types
+     * @secure
+     * @response `201` `void`
+     */
+    univtypesCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/univs/types`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univTypes
+     * @name UnivtypesBulkUpdate
+     * @request PUT:/admin/univs/types
+     * @secure
+     * @response `200` `void`
+     */
+    univtypesBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/univs/types`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univTypes
+     * @name UnivTypesUpdate
+     * @request PUT:/admin/univs/types/{id}
+     * @secure
+     * @response `default` `UniversityTypesSchema`
+     */
+    univTypesUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, UniversityTypesSchema>({
+        path: `/admin/univs/types/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univTypes
+     * @name UnivtypesFindOne
+     * @request GET:/admin/univs/types/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    univtypesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/univs/types/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univTypes
+     * @name UnivtypesRemove
+     * @request DELETE:/admin/univs/types/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    univtypesRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/univs/types/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-userEssays
+     * @name Useressays
+     * @request GET:/admin/userEssays
+     * @secure
+     * @response `200` `void`
+     */
+    useressays: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/userEssays`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-userEssays
+     * @name UseressaysCreate
+     * @request POST:/admin/userEssays
+     * @secure
+     * @response `201` `void`
+     */
+    useressaysCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/userEssays`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-userEssays
+     * @name UseressaysBulkUpdate
+     * @request PUT:/admin/userEssays
+     * @secure
+     * @response `200` `void`
+     */
+    useressaysBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/userEssays`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-userEssays
+     * @name UserEssaysUpdate
+     * @request PUT:/admin/userEssays/{id}
+     * @secure
+     * @response `default` `UserEssaysSchema`
+     */
+    userEssaysUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, UserEssaysSchema>({
+        path: `/admin/userEssays/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-userEssays
+     * @name UseressaysFindOne
+     * @request GET:/admin/userEssays/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    useressaysFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/userEssays/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-userEssays
+     * @name UseressaysRemove
+     * @request DELETE:/admin/userEssays/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    useressaysRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/userEssays/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tokens
+     * @name Usertokens
+     * @request GET:/admin/tokens
+     * @secure
+     * @response `200` `void`
+     */
+    usertokens: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/tokens`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tokens
+     * @name UsertokensCreate
+     * @request POST:/admin/tokens
+     * @secure
+     * @response `201` `void`
+     */
+    usertokensCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/tokens`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tokens
+     * @name UsertokensBulkUpdate
+     * @request PUT:/admin/tokens
+     * @secure
+     * @response `200` `void`
+     */
+    usertokensBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/tokens`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tokens
+     * @name TokensUpdate
+     * @request PUT:/admin/tokens/{id}
+     * @secure
+     * @response `default` `UserTokensSchema`
+     */
+    tokensUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, UserTokensSchema>({
+        path: `/admin/tokens/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tokens
+     * @name UsertokensFindOne
+     * @request GET:/admin/tokens/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    usertokensFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/tokens/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tokens
+     * @name UsertokensRemove
+     * @request DELETE:/admin/tokens/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    usertokensRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/tokens/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-verifications
+     * @name Verifications
+     * @request GET:/admin/verifications
+     * @secure
+     * @response `200` `void`
+     */
+    verifications: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/verifications`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-verifications
+     * @name VerificationsCreate
+     * @request POST:/admin/verifications
+     * @secure
+     * @response `201` `void`
+     */
+    verificationsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/verifications`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-verifications
+     * @name VerificationsBulkUpdate
+     * @request PUT:/admin/verifications
+     * @secure
+     * @response `200` `void`
+     */
+    verificationsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/verifications`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-verifications
+     * @name VerificationsUpdate
+     * @request PUT:/admin/verifications/{id}
+     * @secure
+     * @response `default` `UsersVerificationSchema`
+     */
+    verificationsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, UsersVerificationSchema>({
+        path: `/admin/verifications/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-verifications
+     * @name VerificationsFindOne
+     * @request GET:/admin/verifications/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    verificationsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/verifications/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-verifications
+     * @name VerificationsRemove
+     * @request DELETE:/admin/verifications/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    verificationsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/verifications/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name Univs
+     * @request GET:/admin/universities
+     * @secure
+     * @response `200` `void`
+     */
+    univs: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/universities`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsCreate
+     * @request POST:/admin/universities
+     * @secure
+     * @response `201` `void`
+     */
+    univsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/universities`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsBulkUpdate
+     * @request PUT:/admin/universities
+     * @secure
+     * @response `200` `void`
+     */
+    univsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/universities`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsUpdate
+     * @request PUT:/admin/universities/{id}
+     * @secure
+     * @response `default` `UniversitiesSchema`
+     */
+    univsUpdate: (id: string, data: UpdateUnivsDto, params: RequestParams = {}) =>
+      this.request<any, UniversitiesSchema>({
+        path: `/admin/universities/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsFindOne
+     * @request GET:/admin/universities/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    univsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/universities/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsRemove
+     * @request DELETE:/admin/universities/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    univsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/universities/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UsersDeleteGoogleTokens
+     * @request DELETE:/admin/users/google/tokens
+     * @secure
+     * @response `200` `void`
+     */
+    usersDeleteGoogleTokens: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/users/google/tokens`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name Users
+     * @request GET:/admin/users
+     * @secure
+     * @response `200` `void`
+     */
+    users: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/users`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UsersCreate
+     * @request POST:/admin/users
+     * @secure
+     * @response `201` `void`
+     */
+    usersCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/users`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UsersBulkUpdate
+     * @request PUT:/admin/users
+     * @secure
+     * @response `200` `void`
+     */
+    usersBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/users`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UsersUpdate
+     * @request PUT:/admin/users/{id}
+     * @secure
+     * @response `default` `UsersSchema`
+     */
+    usersUpdate: (id: string, data: UpdateUsersDto, params: RequestParams = {}) =>
+      this.request<any, UsersSchema>({
+        path: `/admin/users/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UsersFindOne
+     * @request GET:/admin/users/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    usersFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/users/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UsersRemove
+     * @request DELETE:/admin/users/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    usersRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/users/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+  };
+  sessions = {
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name GetMySessions
+     * @request GET:/sessions/me
+     * @secure
+     * @response `200` `(SessionsSchema)[]` Success
+     * @response `500` `void` Internal server error
+     */
+    getMySessions: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<SessionsSchema[], void>({
+        path: `/sessions/me`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name CreateSession
+     * @request POST:/sessions
+     * @secure
+     * @response `201` `void` New Session created
+     * @response `500` `void` Internal server error
+     */
+    createSession: (data: CreateSessionDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/sessions`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name SessionsList
+     * @request GET:/sessions
+     * @secure
+     * @response `200` `(SessionsSchema)[]` Success
+     * @response `500` `void` Internal server error
+     */
+    sessionsList: (params: RequestParams = {}) =>
+      this.request<SessionsSchema[], void>({
+        path: `/sessions`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name BulkUpdate
+     * @request PUT:/sessions
+     * @secure
+     * @response `200` `void`
+     * @response `500` `void` Internal server error
+     */
+    bulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, void>({
+        path: `/sessions`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name CancelSession
+     * @request POST:/sessions/cancel
+     * @secure
+     * @response `200` `void` Session cancelled
+     * @response `500` `void` Internal server error
+     */
+    cancelSession: (data: CancelSessionDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/sessions/cancel`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name BookSession
+     * @request POST:/sessions/book
+     * @secure
+     * @response `200` `void` Session booked
+     * @response `500` `void` Internal server error
+     */
+    bookSession: (data: BookSessionDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/sessions/book`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name WithdrawFromSession
+     * @request POST:/sessions/withdraw
+     * @secure
+     * @response `200` `void` Session withdrawn
+     * @response `500` `void` Internal server error
+     */
+    withdrawFromSession: (data: BookSessionDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/sessions/withdraw`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name RateSession
+     * @request POST:/sessions/rate
+     * @secure
+     * @response `200` `(SessionsSchema)[]` Success
+     * @response `500` `void` Internal server error
+     */
+    rateSession: (data: RateSessionDto, params: RequestParams = {}) =>
+      this.request<SessionsSchema[], void>({
+        path: `/sessions/rate`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name FindOne
+     * @request GET:/sessions/{id}
+     * @secure
+     * @response `200` `void`
+     * @response `500` `void` Internal server error
+     */
+    findOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/sessions/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name Update
+     * @request PUT:/sessions/{id}
+     * @secure
+     * @response `200` `void`
+     * @response `500` `void` Internal server error
+     */
+    update: (id: string, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/sessions/${id}`,
+        method: "PUT",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name Remove
+     * @request DELETE:/sessions/{id}
+     * @secure
+     * @response `200` `void`
+     * @response `500` `void` Internal server error
+     */
+    remove: (id: string, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/sessions/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+  };
+  university = {
+    /**
+     * No description
+     *
+     * @tags University
+     * @name FindAll
+     * @request GET:/university
+     * @secure
+     * @response `200` `UniversitiesResponseDto` Success
+     * @response `500` `void` Internal server error
+     */
+    findAll: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+        id?: string;
+        /** @format date-time */
+        createdAt?: string;
+        /** @format date-time */
+        updatedAt?: string;
+        /** @format date-time */
+        deletedAt?: string;
+        name?: string;
+        description?: string;
+        summary?: string;
+        notes?: string;
+        establishedIn?: string;
+        content?: {
+          time?: string;
+          blocks?: {
+            id?: string;
+            type?: string;
+            data?: {
+              text?: string;
+              level?: number;
+              style?: string;
+              url?: string;
+              caption?: string;
+              alignment?: string;
+            };
+          };
+          version?: string;
+        };
+        tuitionFees?: TuitionFeesSchema[];
+        users?: string[];
+        selectedBy?: string[];
+        /** Ids */
+        degrees?: string[] | null;
+        majors?: string[] | null;
+        /** continent names */
+        continents?: ContinentsEnum[];
+        scholarships?: ScholarshipsTypesEnum[];
+        requiredCertificates?: string[] | null;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<UniversitiesResponseDto, void>({
+        path: `/university`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags University
+     * @name GetFilters
+     * @request GET:/university/filters
+     * @secure
+     * @response `200` `FiltersDto` Success
+     * @response `500` `void` Internal server error
+     */
+    getFilters: (params: RequestParams = {}) =>
+      this.request<FiltersDto, void>({
+        path: `/university/filters`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags University
+     * @name GetUnisByPrompt
+     * @request GET:/university/query/ai
+     * @secure
+     * @response `200` `void`
+     * @response `500` `void` Internal server error
+     */
+    getUnisByPrompt: (
+      query: {
+        /** User ai query */
+        query: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, void>({
+        path: `/university/query/ai`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags University
+     * @name AddToFavorite
+     * @request GET:/university/add-to-favorite
+     * @secure
+     * @response `200` `AddToFavoritesResDto` Success
+     * @response `500` `void` Internal server error
+     */
+    addToFavorite: (
+      query: {
+        id: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<AddToFavoritesResDto, void>({
+        path: `/university/add-to-favorite`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags University
+     * @name UniversityDetail
+     * @request GET:/university/{id}
+     * @secure
+     * @response `200` `UniversitiesSchema` University
+     * @response `404` `void` Not Found
+     * @response `500` `void` Internal server error
+     */
+    universityDetail: (id: any, params: RequestParams = {}) =>
+      this.request<UniversitiesSchema, void>({
+        path: `/university/${id}`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+  };
+  camps = {
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name Apply
+     * @request POST:/camps/{id}/apply
+     * @secure
+     * @response `201` `void`
+     */
+    apply: (id: string, data: CreateApplicationDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/camps/${id}/apply`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name GetMyEvents
+     * @request GET:/camps/me
+     * @secure
+     * @response `200` `void`
+     */
+    getMyEvents: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/camps/me`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name CampsList
+     * @request GET:/camps
+     * @secure
+     * @response `default` `(EventsResponseDto)[]` List of events
+     */
+    campsList: (params: RequestParams = {}) =>
+      this.request<any, EventsResponseDto[]>({
+        path: `/camps`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name CampsDetail
+     * @request GET:/camps/{id}
+     * @secure
+     * @response `default` `EventsResponseDto` Event
+     */
+    campsDetail: (id: EventSingleParamDto, params: RequestParams = {}) =>
+      this.request<any, EventsResponseDto>({
+        path: `/camps/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+  };
+  reviews = {
+    /**
+     * No description
+     *
+     * @tags Reviews
+     * @name FindAll
+     * @request GET:/reviews
+     * @secure
+     * @response `200` `void`
+     */
+    findAll: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/reviews`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Reviews
+     * @name Create
+     * @request POST:/reviews
+     * @secure
+     * @response `201` `void`
+     */
+    create: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/reviews`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Reviews
+     * @name BulkUpdate
+     * @request PUT:/reviews
+     * @secure
+     * @response `200` `void`
+     */
+    bulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/reviews`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Reviews
+     * @name FindOne
+     * @request GET:/reviews/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    findOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/reviews/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Reviews
+     * @name Update
+     * @request PUT:/reviews/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    update: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/reviews/${id}`,
+        method: "PUT",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Reviews
+     * @name Remove
+     * @request DELETE:/reviews/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    remove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/reviews/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+  };
+  blogs = {
+    /**
+     * No description
+     *
+     * @name FindAll
+     * @request GET:/blogs
+     * @secure
+     * @response `200` `void`
+     */
+    findAll: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/blogs`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name Create
+     * @request POST:/blogs
+     * @secure
+     * @response `201` `void`
+     */
+    create: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/blogs`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name BulkUpdate
+     * @request PUT:/blogs
+     * @secure
+     * @response `200` `void`
+     */
+    bulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/blogs`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name FindOne
+     * @request GET:/blogs/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    findOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/blogs/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name Update
+     * @request PUT:/blogs/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    update: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/blogs/${id}`,
+        method: "PUT",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name Remove
+     * @request DELETE:/blogs/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    remove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/blogs/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+  };
+}
