@@ -10,6 +10,12 @@ yarn
 
 ## Development
 
+Fetch API types and methods by running:
+
+```sh
+yarn api
+```
+
 Start the application in development mode by running:
 
 ```sh
@@ -23,4 +29,3 @@ Build the application in production mode by running:
 ```sh
 yarn build
 ```
-
