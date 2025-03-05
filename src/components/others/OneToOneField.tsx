@@ -1,5 +1,5 @@
 import { PropsWithChildren } from "react";
-import { Datagrid, EditButton, WrapperField } from "react-admin";
+import { Datagrid, EditButton } from "react-admin";
 import { ResourceValue } from "../../constants";
 
 interface FieldProps extends PropsWithChildren {

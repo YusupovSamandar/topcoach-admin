@@ -8,6 +8,7 @@
     "serve": "vite preview",
     "type-check": "tsc --noEmit",
     "api": "swagger-typescript-api -p http://localhost/api/docs-json -o src/api --responses --axios",
+    "api:windows": "swagger-typescript-api -p http://localhost:3000/api/docs-json -o src/api --responses --axios",
     "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx ./src",
     "format": "prettier --write ./src"
   },

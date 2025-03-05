@@ -475,7 +475,7 @@ export interface UsersSchema {
   deletedAt: string;
   email: string;
   loginMethod: LoginMethod;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -501,14 +501,14 @@ export interface SessionStatsDto {
 
 export interface UserDetailsResponseDto {
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   mentorProfile: MentorProfilesSchema;
   sessionStats: SessionStatsDto;
 }
 
 export interface UpdateUserDto {
-  phoneNumber?: string;
+  phoneNumber?: string | null;
   profile?: ProfilesSchema;
   mentorProfile?: MentorProfilesSchema;
 }
@@ -540,7 +540,7 @@ export interface GetMeResDto {
   deletedAt: string;
   email: string;
   loginMethod: LoginMethod;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -571,7 +571,7 @@ export interface MentorsResponseDto {
   /** @format date-time */
   deletedAt: string;
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -632,7 +632,7 @@ export interface MentorProfileBaseDto {
 
 export interface RegisterMentorEmailDto {
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   name: string;
   password: string;
   socials?: SocialsDto;
@@ -643,7 +643,7 @@ export interface RegisterMentorEmailDto {
 
 export interface RegisterStudentEmailDto {
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   name: string;
   password: string;
   socials?: SocialsDto;
@@ -653,7 +653,7 @@ export interface RegisterStudentEmailDto {
 
 export interface RegisterPhoneDto {
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   name: string;
   password: string;
   socials?: SocialsDto;
@@ -698,6 +698,15 @@ export interface ExchangeTokenDto {
 export interface ExchangeTokenResDto {
   access: string;
   refresh: string;
+}
+
+export interface ResetPasswordDto {
+  email: string;
+}
+
+export interface ResetPasswordConfirmDto {
+  token: string;
+  password: string;
 }
 
 export enum SortOrderEnum {
@@ -753,6 +762,7 @@ export interface AdditionalEventFormsSchema {
 }
 
 export enum ApplicationStatusEnum {
+  Draft = "draft",
   Pending = "pending",
   Rejected = "rejected",
   Successful = "successful",
@@ -862,6 +872,7 @@ export interface ResetPasswordsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
+  token: string;
 }
 
 export interface SMSVerificationsSchema {
@@ -963,7 +974,7 @@ export interface UpdateUsersDto {
   deletedAt?: string;
   email?: string;
   loginMethod?: LoginMethod;
-  phoneNumber?: string;
+  phoneNumber?: string | null;
   profile?: ProfilesSchema;
   managementRole?: RoleEnum;
   mentorProfile?: MentorProfilesSchema;
@@ -1034,6 +1045,7 @@ export interface CreateApplicationDto {
   email: string;
   birthDate: string;
   additionalResponses: string[];
+  isDraft: boolean;
 }
 
 export interface EventsResponseDto {
@@ -1127,7 +1139,7 @@ export class HttpClient<SecurityDataType = unknown> {
   private format?: ResponseType;
 
   constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
-    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost/api" });
+    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost:3000/api" });
     this.secure = secure;
     this.format = format;
     this.securityWorker = securityWorker;
@@ -1219,7 +1231,7 @@ export class HttpClient<SecurityDataType = unknown> {
 /**
  * @title topcoach
  * @version 0.0.1
- * @baseUrl http://localhost/api
+ * @baseUrl http://localhost:3000/api
  * @contact
  *
  * TopCoach backend API
@@ -1821,6 +1833,49 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         secure: true,
         type: ContentType.Json,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name ResetPassword
+     * @request POST:/auth/reset/password
+     * @secure
+     * @response `201` `void` Password reset link sent
+     * @response `404` `void` User not found
+     * @response `500` `void` Internal server error
+     */
+    resetPassword: (data: ResetPasswordDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/reset/password`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name ResetPasswordConfirm
+     * @request POST:/auth/reset/password/confirm
+     * @secure
+     * @response `201` `void` Password reset!
+     * @response `400` `void` Token expired or invalid
+     * @response `404` `void` User not found
+     * @response `500` `void` Internal server error
+     */
+    resetPasswordConfirm: (data: ResetPasswordConfirmDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/reset/password/confirm`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
         ...params,
       }),
   };

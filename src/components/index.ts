@@ -1,15 +1,3 @@
-export * from "./currency/detail";
-export * from "./currency/edit";
-export * from "./currency/list";
-
-export * from "./univs/univDetail";
-export * from "./univs/univEdit";
-export * from "./univs/univList";
-
-export * from "./app-fee/detail";
-export * from "./app-fee/list";
-export * from "./app-fee/edit";
-
 export * from "./users/contacts/detail";
 export * from "./users/contacts/list";
 export * from "./users/contacts/edit";

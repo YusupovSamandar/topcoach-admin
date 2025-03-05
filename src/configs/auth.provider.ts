@@ -8,7 +8,6 @@ export const getAuthProvider = (): AuthProvider => {
         email: params.username,
         password: params.password,
       });
-      console.log("response", response);
       const data = response.data;
       saveTokens(data.user.access, data.user.refresh);
     },
@@ -32,7 +31,6 @@ export const getAuthProvider = (): AuthProvider => {
 
     async getIdentity() {
       const user = (await ApiClient.users.getMe()).data;
-      console.log("user", user);
       return {
         ...user,
         fullName: user.profile.name,

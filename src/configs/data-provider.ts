@@ -7,7 +7,6 @@ export const getDataProvider = () => {
     getList: async (resource, params) => {
       const page = params.pagination?.page ?? 1;
       const perPage = params.pagination?.perPage ?? 25;
-      console.log("params", params);
       const res = await resourceToMethod[resource].getList({
         _start: (page - 1) * perPage,
         _end: page * perPage,
@@ -15,12 +14,10 @@ export const getDataProvider = () => {
         _order: params.sort?.order,
         ...params.filter,
       });
-      console.log("get list res.data", res.data);
       return res.data as any;
     },
 
     async getOne(resource, params) {
-      console.log("params", params);
       const res = await resourceToMethod[resource].getOne(
         params?.id?.toString(),
       );
@@ -33,7 +30,6 @@ export const getDataProvider = () => {
     },
 
     async create(resource, params) {
-      console.log("params", params);
       const res = await resourceToMethod[resource].create(params.data);
       console.log("create res.data", res.data);
       return { data: res.data } as any;

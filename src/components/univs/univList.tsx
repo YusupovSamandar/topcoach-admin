@@ -8,7 +8,7 @@ export const UnivList = () => (
       <TextField source="description" />
       <TextField source="summary" />
       <TextField source="notes" />
-      <NumberField source="establishedIn" />
+      <TextField source="establishedIn" />
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
       <DateField source="deletedAt" />
