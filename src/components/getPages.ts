@@ -66,6 +66,7 @@ import {
   ReviewList,
   ReviewShow,
   ReviewEdit,
+  MediaList,
 } from "./misc";
 import {
   SessionList,

@@ -15,7 +15,6 @@ export const AcceptanceRateEdit = () => (
       <TextInput source="deletedAt" />
       <NumberInput source="rate" />
       <TextInput source="notes" />
-      <TextInput source="university.id" />
     </SimpleForm>
   </Edit>
 );

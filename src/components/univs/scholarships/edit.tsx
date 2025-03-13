@@ -10,7 +10,6 @@ export const ScholarshipEdit = () => (
       <TextInput source="type" />
       <TextInput source="name" />
       <TextInput source="url" />
-      <TextInput source="university.id" />
     </SimpleForm>
   </Edit>
 );

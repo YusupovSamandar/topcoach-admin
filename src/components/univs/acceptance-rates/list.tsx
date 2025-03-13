@@ -1,4 +1,4 @@
-import { DateField, NumberField, TextField } from "react-admin";
+import { DateField, FunctionField, TextField } from "react-admin";
 import { ListWrapper } from "../../others/ListWrapper";
 
 export const AcceptanceRateList = () => (
@@ -7,7 +7,7 @@ export const AcceptanceRateList = () => (
     <DateField source="createdAt" />
     <DateField source="updatedAt" />
     <TextField source="deletedAt" />
-    <NumberField source="rate" />
+    <FunctionField source="rate" render={(record) => `${record.rate} %`} />
     <TextField source="notes" />
   </ListWrapper>
 );

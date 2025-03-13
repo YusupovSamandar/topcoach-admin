@@ -1,15 +1,17 @@
-import { Datagrid, DateField, List, NumberField, TextField } from "react-admin";
+import { DateField, FunctionField, TextField } from "react-admin";
+import { ListWrapper } from "../../others/ListWrapper";
 
 export const TuitionFeeList = () => (
-  <List>
-    <Datagrid>
-      <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <TextField source="deletedAt" />
-      <NumberField source="fee" />
-      <TextField source="notes" />
-      <TextField source="currency.id" />
-    </Datagrid>
-  </List>
+  <ListWrapper>
+    <TextField source="id" />
+    <DateField source="createdAt" />
+    <DateField source="updatedAt" />
+    <TextField source="deletedAt" />
+    <FunctionField
+      source="fee"
+      label="Cost"
+      render={(record) => `${record?.currency?.symbol ?? ""} ${record.fee}`}
+    />
+    <TextField source="notes" />
+  </ListWrapper>
 );

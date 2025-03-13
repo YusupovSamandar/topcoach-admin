@@ -9,7 +9,6 @@ export const DeadlineEdit = () => (
       <TextInput source="deletedAt" />
       <DateInput source="date" />
       <TextInput source="name" />
-      <TextInput source="university.id" />
     </SimpleForm>
   </Edit>
 );

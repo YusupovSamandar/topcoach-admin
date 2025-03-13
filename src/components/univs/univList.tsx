@@ -1,17 +1,17 @@
-import { Datagrid, DateField, List, NumberField, TextField } from "react-admin";
+import { TextField } from "react-admin";
+import { ListWrapper } from "../others/ListWrapper";
+import { DateFieldFormatted } from "../others/fields/DateField";
 
 export const UnivList = () => (
-  <List>
-    <Datagrid>
-      <TextField source="id" aria-readonly />
-      <TextField source="name" />
-      <TextField source="description" />
-      <TextField source="summary" />
-      <TextField source="notes" />
-      <TextField source="establishedIn" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <DateField source="deletedAt" />
-    </Datagrid>
-  </List>
+  <ListWrapper>
+    <TextField source="id" aria-readonly />
+    <TextField source="name" />
+    <TextField source="description" />
+    <TextField source="summary" />
+    <TextField source="notes" />
+    <TextField source="establishedIn" />
+    <DateFieldFormatted source="createdAt" />
+    <DateFieldFormatted source="updatedAt" />
+    <DateFieldFormatted source="deletedAt" />
+  </ListWrapper>
 );

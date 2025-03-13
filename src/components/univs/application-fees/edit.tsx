@@ -16,7 +16,6 @@ export const ApplicationFeeEdit = () => (
       <NumberInput source="fee" />
       <TextInput source="notes" />
       <TextInput source="currency.id" />
-      <TextInput source="university.id" />
     </SimpleForm>
   </Edit>
 );

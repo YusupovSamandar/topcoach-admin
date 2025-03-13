@@ -9,8 +9,6 @@ export const RequiredExamEdit = () => (
       <TextInput source="deletedAt" />
       <TextInput source="name" />
       <TextInput source="description" />
-      <TextInput source="certification.id" />
-      <TextInput source="university.id" />
     </SimpleForm>
   </Edit>
 );

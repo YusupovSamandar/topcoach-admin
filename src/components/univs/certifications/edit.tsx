@@ -15,7 +15,6 @@ export const CertificationEdit = () => (
       <TextInput source="deletedAt" />
       <TextInput source="name" />
       <NumberInput source="max" />
-      <TextInput source="requiredExams" />
     </SimpleForm>
   </Edit>
 );

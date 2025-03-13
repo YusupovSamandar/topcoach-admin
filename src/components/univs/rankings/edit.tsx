@@ -15,7 +15,6 @@ export const RankingEdit = () => (
       <TextInput source="deletedAt" />
       <TextInput source="type" />
       <NumberInput source="rank" />
-      <TextInput source="university.id" />
     </SimpleForm>
   </Edit>
 );

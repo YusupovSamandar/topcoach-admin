@@ -1,14 +1,13 @@
-import { Datagrid, DateField, List, NumberField, TextField } from "react-admin";
+import { DateField, TextField } from "react-admin";
+import { ListWrapper } from "../../others/ListWrapper";
 
 export const CertificationList = () => (
-  <List>
-    <Datagrid>
-      <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <TextField source="deletedAt" />
-      <TextField source="name" />
-      <NumberField source="max" />
-    </Datagrid>
-  </List>
+  <ListWrapper>
+    <TextField source="id" />
+    <DateField source="createdAt" />
+    <DateField source="updatedAt" />
+    <TextField source="deletedAt" />
+    <TextField source="name" />
+    <TextField source="max" />
+  </ListWrapper>
 );
