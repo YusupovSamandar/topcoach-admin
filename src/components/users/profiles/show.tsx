@@ -1,25 +1,30 @@
 import {
   BooleanField,
-  DateField,
+  SelectField,
   Show,
   SimpleShowLayout,
   TextField,
+  useGetOne,
+  useGetRecordId,
 } from "react-admin";
+import { ResourceNames } from "../../../constants";
+import { ProfileRoleSelect } from "../constants";
 
-export const ProfileShow = () => (
-  <Show>
-    <SimpleShowLayout>
-      <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <TextField source="deletedAt" />
-      <TextField source="name" />
-      <TextField source="role" />
-      <TextField source="overallRating" />
-      <BooleanField source="profileComplete" />
-      <TextField source="contacts" />
-      <TextField source="location" />
-      <TextField source="media" />
-    </SimpleShowLayout>
-  </Show>
-);
+export const ProfileShow = () => {
+  const dataId = useGetRecordId();
+  const { data, isPending, error } = useGetOne(ResourceNames.profiles, {
+    id: dataId as string,
+  });
+  if (isPending || error) return null;
+
+  return (
+    <Show>
+      <SimpleShowLayout>
+        <TextField source="name" />
+        <SelectField source="role" choices={ProfileRoleSelect} />
+        <TextField source="overallRating" />
+        <BooleanField source="profileComplete" />
+      </SimpleShowLayout>
+    </Show>
+  );
+};

@@ -1,25 +1,30 @@
-import { DateInput, Edit, SimpleForm, TextInput } from "react-admin";
+import {
+  BooleanInput,
+  DateInput,
+  Edit,
+  SelectInput,
+  SimpleForm,
+  TextArrayInput,
+  TextInput,
+} from "react-admin";
+import { MentorLevelSelect, MentorStatusSelect } from "../constants";
 
 export const MentorEdit = () => (
   <Edit>
     <SimpleForm>
-      <TextInput source="id" />
-      <DateInput source="createdAt" />
-      <DateInput source="updatedAt" />
-      <TextInput source="deletedAt" />
       <TextInput source="title" />
+      <SelectInput source="status" choices={MentorStatusSelect} />
+      <SelectInput source="level" choices={MentorLevelSelect} />
+      <BooleanInput source="force" label={"Static Level"} />
       <TextInput source="summary" />
       <TextInput source="university" />
       <TextInput source="major" />
-      <TextInput source="languages" />
+      <TextArrayInput source="languages" />
       <TextInput source="mentorshipValue" />
       <TextInput source="mentoringExperience" />
       <TextInput source="background" />
-      <TextInput source="status" />
       <DateInput source="universityStartDate" />
       <DateInput source="universityEndDate" />
-      <TextInput source="selectedUniversities" />
-      <TextInput source="user.id" />
     </SimpleForm>
   </Edit>
 );

@@ -1,14 +1,15 @@
 import {
-  ArrayInput,
-  DateInput,
+  BooleanInput,
   Edit,
   SelectInput,
-  // NumberInput,
-  SimpleFormIterator,
   TabbedForm,
   TextInput,
 } from "react-admin";
-import { LoginMethodSelect, RoleEnumSelect } from "./constants";
+import {
+  LoginMethodSelect,
+  ProfileRoleSelect,
+  RoleEnumSelect,
+} from "./constants";
 
 export const UserEdit = () => (
   <Edit>
@@ -24,10 +25,9 @@ export const UserEdit = () => (
         <SelectInput source="managementRole" choices={RoleEnumSelect} />
         {/* <TextInput source="profile.id" readOnly /> */}
         <TextInput source="profile.name" />
-        <TextInput source="profile.role" />
-        <TextInput source="profile.profileComplete" />
-        <TextInput source="verification.id" />
-        <ArrayInput source="resetPassword">
+        <SelectInput source="profile.role" choices={ProfileRoleSelect} />
+        <BooleanInput source="profile.profileComplete" />
+        {/* <ArrayInput source="resetPassword">
           <SimpleFormIterator>
             <TextInput source="id" />
             <DateInput source="createdAt" />
@@ -35,8 +35,8 @@ export const UserEdit = () => (
             <TextInput source="deletedAt" />
             <TextInput source="token" />
           </SimpleFormIterator>
-        </ArrayInput>
-        <TextInput source="mentorProfile.id" />
+        </ArrayInput> */}
+        {/* <TextInput source="mentorProfile.id" /> */}
       </TabbedForm.Tab>
       {/* <TabbedForm.Tab label="Reviews">
         <ArrayInput source="givenReviews">

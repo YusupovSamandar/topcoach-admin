@@ -4,6 +4,7 @@ import {
   EmailField,
   FunctionField,
   NumberField,
+  SelectField,
   Show,
   TabbedShowLayout,
   TextField,
@@ -13,6 +14,14 @@ import {
 import { ResourceNames } from "../../constants";
 import { ManyToOneList } from "../others/ManyToOneList";
 import { OneToOneField } from "../others/OneToOneField";
+import {
+  ApplicationStatusSelect,
+  LoginMethodSelect,
+  MentorStatusSelect,
+  ProfileRoleSelect,
+  RoleEnumSelect,
+  SessionTypeSelect,
+} from "./constants";
 
 export const UserShow = () => {
   const userId = useGetRecordId();
@@ -27,18 +36,18 @@ export const UserShow = () => {
     <Show>
       <TabbedShowLayout syncWithLocation={false}>
         <TabbedShowLayout.Tab label="Info">
-          <TextField source="id" />
+          {/* <TextField source="id" /> */}
           <EmailField source="email" />
-          <TextField source="loginMethod" />
+          <SelectField source="loginMethod" choices={LoginMethodSelect} />
           <TextField source="phoneNumber" />
-          <TextField source="managementRole" />
+          <SelectField source="managementRole" choices={RoleEnumSelect} />
           <OneToOneField
             label="Profile"
             resource={ResourceNames.profiles}
             data={user.profile}
           >
             <TextField source="name" />
-            <TextField source="role" />
+            <SelectField source="role" choices={ProfileRoleSelect} />
             <BooleanField source="profileComplete" />
             <NumberField source="overallRating" />
           </OneToOneField>
@@ -47,7 +56,7 @@ export const UserShow = () => {
             resource={ResourceNames.mentorprofiles}
             data={user.mentorProfile}
           >
-            <TextField source="status" />
+            <SelectField source="status" choices={MentorStatusSelect} />
             <TextField source="title" />
             <TextField source="university" />
             <TextField source="major" />
@@ -60,13 +69,10 @@ export const UserShow = () => {
             <BooleanField source="emailVerified" />
             <BooleanField source="phoneNumberVerified" />
           </OneToOneField>
-          <DateField source="createdAt" record={user} />
-          <DateField source="updatedAt" record={user} />
-          <DateField source="deletedAt" record={user} />
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Reviews">
           <ManyToOneList source="givenReviews" resource={ResourceNames.reviews}>
-            <TextField source="id" />
+            {/* <TextField source="id" /> */}
             <NumberField source="rating" />
             <TextField source="summary" />
           </ManyToOneList>
@@ -74,15 +80,15 @@ export const UserShow = () => {
             source="receivedReviews"
             resource={ResourceNames.reviews}
           >
-            <TextField source="id" />
+            {/* <TextField source="id" /> */}
             <NumberField source="rating" />
             <TextField source="summary" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Sessions">
           <ManyToOneList source="sessions" resource={ResourceNames.sessions}>
-            <TextField source="id" />
-            <TextField source="type" />
+            {/* <TextField source="id" /> */}
+            <SelectField source="type" choices={SessionTypeSelect} />
             <DateField source="date" />
             <NumberField source="maxParticipants" />
             <FunctionField
@@ -99,8 +105,8 @@ export const UserShow = () => {
             source="joinedSessions"
             resource={ResourceNames.sessions}
           >
-            <TextField source="id" />
-            <TextField source="type" />
+            {/* <TextField source="id" /> */}
+            <SelectField source="type" choices={SessionTypeSelect} />
             <DateField source="date" />
             <NumberField source="maxParticipants" />
             <FunctionField
@@ -120,8 +126,8 @@ export const UserShow = () => {
             source="applications"
             resource={ResourceNames.applications}
           >
-            <TextField source="id" />
-            <TextField source="status" />
+            {/* <TextField source="id" /> */}
+            <SelectField source="status" choices={ApplicationStatusSelect} />
             <TextField source="fullName" />
             <EmailField source="email" />
             {/* <TextField source="primaryPhoneNumber" />
@@ -142,7 +148,7 @@ export const UserShow = () => {
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Reports">
           <ManyToOneList source="reports" resource={ResourceNames.reports}>
-            <TextField source="id" />
+            {/* <TextField source="id" /> */}
             <TextField source="comment" />
             <TextField source="reasons" />
           </ManyToOneList>
@@ -150,7 +156,7 @@ export const UserShow = () => {
             source="receivedReports"
             resource={ResourceNames.reports}
           >
-            <TextField source="id" />
+            {/* <TextField source="id" /> */}
             <TextField source="comment" />
             <TextField source="reasons" />
           </ManyToOneList>

@@ -9,10 +9,6 @@ import {
 export const VerificationShow = () => (
   <Show>
     <SimpleShowLayout>
-      <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <TextField source="deletedAt" />
       <BooleanField source="emailVerified" />
       <BooleanField source="phoneNumberVerified" />
       <TextField source="phoneVerificationCode" />

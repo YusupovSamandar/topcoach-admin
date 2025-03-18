@@ -1,4 +1,12 @@
-import { LoginMethod, RoleEnum } from "../../api/Api";
+import {
+  ApplicationStatusEnum,
+  LoginMethod,
+  MentorExperienceLevel,
+  MentorProfileStatusEnum,
+  RoleEnum,
+  SessionTypeEnum,
+  UserRole,
+} from "../../api/Api";
 
 export const transformToEnumSelect = (enumObj: Record<string, any>) =>
   Object.entries(enumObj)
@@ -9,5 +17,17 @@ export const transformToEnumSelect = (enumObj: Record<string, any>) =>
     }));
 
 export const RoleEnumSelect = transformToEnumSelect(RoleEnum);
-
 export const LoginMethodSelect = transformToEnumSelect(LoginMethod);
+export const ProfileRoleSelect = transformToEnumSelect(UserRole);
+export const MentorStatusSelect = transformToEnumSelect(
+  MentorProfileStatusEnum,
+);
+export const MentorLevelSelect = transformToEnumSelect(MentorExperienceLevel);
+
+// Sessions
+export const SessionTypeSelect = transformToEnumSelect(SessionTypeEnum);
+
+// Applications
+export const ApplicationStatusSelect = transformToEnumSelect(
+  ApplicationStatusEnum,
+);

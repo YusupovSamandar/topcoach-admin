@@ -62,6 +62,7 @@ export interface MediaSchema {
   deletedAt: string;
   url: string;
   type: MediaEnum;
+  tags: string[];
 }
 
 export interface ProfilesSchema {
@@ -100,6 +101,12 @@ export enum MentorProfileStatusEnum {
   Rejected = "rejected",
 }
 
+export enum MentorExperienceLevel {
+  Junior = "junior",
+  Senior = "senior",
+  Expert = "expert",
+}
+
 export interface MentorProfilesSchema {
   id: string;
   /** @format date-time */
@@ -111,7 +118,6 @@ export interface MentorProfilesSchema {
   title: string;
   summary: string;
   university: string;
-  selectedUniversities: string[];
   major: string;
   /** Languages that mentor can speak */
   languages: string[] | null;
@@ -119,10 +125,14 @@ export interface MentorProfilesSchema {
   mentoringExperience: string;
   background?: string;
   status: MentorProfileStatusEnum;
+  level: MentorExperienceLevel;
+  force: boolean;
+  initialSessions: number;
   /** University start date in YYYY-MM format */
   universityStartDate: string;
   /** University end date in YYYY-MM format */
   universityEndDate: string;
+  selectedUniversities: string[];
 }
 
 export interface ReviewsSchema {
@@ -188,6 +198,7 @@ export interface SessionsSchema {
   participants: string[];
   reviews: ReviewsSchema;
   calendarInfo: CalendarsSchema;
+  bookings: string[];
 }
 
 export interface ReportsSchema {
@@ -206,17 +217,12 @@ export enum PaymentStatusEnum {
   Pending = "pending",
   Success = "success",
   Rejected = "rejected",
+  Refunded = "refunded",
 }
 
-export interface PaymentMethodsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  method: string;
+export enum PaymentMethodEnum {
+  Click = "click",
+  Payme = "payme",
 }
 
 export interface PaymentsSchema {
@@ -227,10 +233,11 @@ export interface PaymentsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  totalPaid: number;
+  amount: number;
   status: PaymentStatusEnum;
+  transactionId: string;
   notes: string;
-  method: PaymentMethodsSchema;
+  method: PaymentMethodEnum;
 }
 
 export interface CurrenciesSchema {
@@ -269,7 +276,7 @@ export interface TuitionFeesSchema {
   deletedAt: string;
   fee: number;
   notes: string;
-  currency: CurrenciesSchema;
+  currency: object;
 }
 
 export interface RankingsSchema {
@@ -465,6 +472,42 @@ export interface UniversitiesSchema {
   selectedBy: string[];
 }
 
+export enum BookingStatusEnum {
+  Pending = "pending",
+  Active = "active",
+  Inactive = "inactive",
+}
+
+export interface BookingsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  status: BookingStatusEnum;
+  sessions: SessionsSchema;
+  mentor: object;
+  student: object;
+  payments: PaymentsSchema;
+  paymentPlan: object;
+}
+
+export interface BillingCardsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  last4Digits: string;
+  method: PaymentMethodEnum;
+  isDefault: boolean;
+  user: object;
+}
+
 export interface UsersSchema {
   id: string;
   /** @format date-time */
@@ -475,7 +518,7 @@ export interface UsersSchema {
   deletedAt: string;
   email: string;
   loginMethod: LoginMethod;
-  phoneNumber?: string | null;
+  phoneNumber: string;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -490,6 +533,9 @@ export interface UsersSchema {
   payments: PaymentsSchema[];
   applications: string[];
   likedUniversities: UniversitiesSchema[];
+  studentBookings: BookingsSchema[];
+  mentorBookings: BookingsSchema[];
+  billingCards: BillingCardsSchema[];
 }
 
 export interface SessionStatsDto {
@@ -501,14 +547,14 @@ export interface SessionStatsDto {
 
 export interface UserDetailsResponseDto {
   email: string;
-  phoneNumber?: string | null;
+  phoneNumber: string;
   profile: ProfilesSchema;
   mentorProfile: MentorProfilesSchema;
   sessionStats: SessionStatsDto;
 }
 
 export interface UpdateUserDto {
-  phoneNumber?: string | null;
+  phoneNumber?: string;
   profile?: ProfilesSchema;
   mentorProfile?: MentorProfilesSchema;
 }
@@ -530,6 +576,19 @@ export interface UpdateProfileResDto {
   }[];
 }
 
+export enum MEDIA_TAGS {
+  IntroVideo = "intro_video",
+  ProfilePicture = "profile_picture",
+  FreeTrialVideo = "free_trial_video",
+  General = "general",
+}
+
+export interface UpdateMentorVideosDto {
+  /** @format binary */
+  video: File;
+  tags: MEDIA_TAGS[];
+}
+
 export interface GetMeResDto {
   id: string;
   /** @format date-time */
@@ -540,7 +599,7 @@ export interface GetMeResDto {
   deletedAt: string;
   email: string;
   loginMethod: LoginMethod;
-  phoneNumber?: string | null;
+  phoneNumber: string;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -555,6 +614,9 @@ export interface GetMeResDto {
   payments: PaymentsSchema[];
   applications: string[];
   likedUniversities: UniversitiesSchema[];
+  studentBookings: BookingsSchema[];
+  mentorBookings: BookingsSchema[];
+  billingCards: BillingCardsSchema[];
   hasGoogleCredentials: boolean;
 }
 
@@ -571,7 +633,7 @@ export interface MentorsResponseDto {
   /** @format date-time */
   deletedAt: string;
   email: string;
-  phoneNumber?: string | null;
+  phoneNumber: string;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -632,7 +694,7 @@ export interface MentorProfileBaseDto {
 
 export interface RegisterMentorEmailDto {
   email: string;
-  phoneNumber?: string | null;
+  phoneNumber: string;
   name: string;
   password: string;
   socials?: SocialsDto;
@@ -643,7 +705,7 @@ export interface RegisterMentorEmailDto {
 
 export interface RegisterStudentEmailDto {
   email: string;
-  phoneNumber?: string | null;
+  phoneNumber: string;
   name: string;
   password: string;
   socials?: SocialsDto;
@@ -653,7 +715,7 @@ export interface RegisterStudentEmailDto {
 
 export interface RegisterPhoneDto {
   email: string;
-  phoneNumber?: string | null;
+  phoneNumber: string;
   name: string;
   password: string;
   socials?: SocialsDto;
@@ -698,15 +760,6 @@ export interface ExchangeTokenDto {
 export interface ExchangeTokenResDto {
   access: string;
   refresh: string;
-}
-
-export interface ResetPasswordDto {
-  email: string;
-}
-
-export interface ResetPasswordConfirmDto {
-  token: string;
-  password: string;
 }
 
 export enum SortOrderEnum {
@@ -762,7 +815,6 @@ export interface AdditionalEventFormsSchema {
 }
 
 export enum ApplicationStatusEnum {
-  Draft = "draft",
   Pending = "pending",
   Rejected = "rejected",
   Successful = "successful",
@@ -812,16 +864,6 @@ export interface EssaysSchema {
   maxWordLimit: number;
 }
 
-export interface EventFormsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-}
-
 export interface EventsSchema {
   id: string;
   /** @format date-time */
@@ -860,8 +902,18 @@ export interface EventsSchema {
   /** Locations list */
   locations: any[][];
   essays: EssaysSchema[];
-  form: EventFormsSchema;
+  form: object;
   applications: ApplicationsSchema[];
+}
+
+export interface EventFormsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
 }
 
 export interface ResetPasswordsSchema {
@@ -872,7 +924,6 @@ export interface ResetPasswordsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  token: string;
 }
 
 export interface SMSVerificationsSchema {
@@ -974,7 +1025,7 @@ export interface UpdateUsersDto {
   deletedAt?: string;
   email?: string;
   loginMethod?: LoginMethod;
-  phoneNumber?: string | null;
+  phoneNumber?: string;
   profile?: ProfilesSchema;
   managementRole?: RoleEnum;
   mentorProfile?: MentorProfilesSchema;
@@ -989,6 +1040,9 @@ export interface UpdateUsersDto {
   payments?: PaymentsSchema[];
   applications?: string[];
   likedUniversities?: UniversitiesSchema[];
+  studentBookings?: BookingsSchema[];
+  mentorBookings?: BookingsSchema[];
+  billingCards?: BillingCardsSchema[];
 }
 
 export interface CreateSessionDto {
@@ -1045,7 +1099,6 @@ export interface CreateApplicationDto {
   email: string;
   birthDate: string;
   additionalResponses: string[];
-  isDraft: boolean;
 }
 
 export interface EventsResponseDto {
@@ -1086,13 +1139,17 @@ export interface EventsResponseDto {
   /** Locations list */
   locations: any[][];
   essays: EssaysSchema[];
-  form: EventFormsSchema;
+  form: object;
   applications: ApplicationsSchema[];
 }
 
 export interface EventSingleParamDto {
   id: string;
 }
+
+export type BaseCreatePaymentDto = object;
+
+export type InitBookingDto = object;
 
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, HeadersDefaults, ResponseType } from "axios";
 import axios from "axios";
@@ -1139,7 +1196,7 @@ export class HttpClient<SecurityDataType = unknown> {
   private format?: ResponseType;
 
   constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
-    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost:3000/api" });
+    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost/api" });
     this.secure = secure;
     this.format = format;
     this.securityWorker = securityWorker;
@@ -1231,7 +1288,7 @@ export class HttpClient<SecurityDataType = unknown> {
 /**
  * @title topcoach
  * @version 0.0.1
- * @baseUrl http://localhost:3000/api
+ * @baseUrl http://localhost/api
  * @contact
  *
  * TopCoach backend API
@@ -1443,6 +1500,25 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         secure: true,
         type: ContentType.FormData,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name UploadMentorVideos
+     * @request POST:/users/mentor/videos
+     * @secure
+     * @response `200` `void` Video uploaded successfully
+     */
+    uploadMentorVideos: (data: UpdateMentorVideosDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/users/mentor/videos`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
         ...params,
       }),
 
@@ -1833,49 +1909,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         secure: true,
         type: ContentType.Json,
         format: "json",
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Auth
-     * @name ResetPassword
-     * @request POST:/auth/reset/password
-     * @secure
-     * @response `201` `void` Password reset link sent
-     * @response `404` `void` User not found
-     * @response `500` `void` Internal server error
-     */
-    resetPassword: (data: ResetPasswordDto, params: RequestParams = {}) =>
-      this.request<void, void>({
-        path: `/auth/reset/password`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Auth
-     * @name ResetPasswordConfirm
-     * @request POST:/auth/reset/password/confirm
-     * @secure
-     * @response `201` `void` Password reset!
-     * @response `400` `void` Token expired or invalid
-     * @response `404` `void` User not found
-     * @response `500` `void` Internal server error
-     */
-    resetPasswordConfirm: (data: ResetPasswordConfirmDto, params: RequestParams = {}) =>
-      this.request<void, void>({
-        path: `/auth/reset/password/confirm`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
         ...params,
       }),
   };
@@ -7260,6 +7293,91 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<void, any>({
         path: `/blogs/${id}`,
         method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+  };
+  payments = {
+    /**
+     * No description
+     *
+     * @name InitPayment
+     * @request POST:/payments/init/{method}
+     * @secure
+     * @response `201` `void`
+     */
+    initPayment: (method: string, data: BaseCreatePaymentDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/init/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name ValidateAndPay
+     * @request POST:/payments/validate/{method}
+     * @secure
+     * @response `201` `void`
+     */
+    validateAndPay: (method: string, data: InitBookingDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/validate/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name GetRedirectUrl
+     * @request GET:/payments/redirect
+     * @secure
+     * @response `200` `void`
+     */
+    getRedirectUrl: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/redirect`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name ClickCallback
+     * @request POST:/payments/callback/click
+     * @secure
+     * @response `201` `void`
+     */
+    clickCallback: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/callback/click`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name PaymeCallback
+     * @request POST:/payments/callback/payme
+     * @secure
+     * @response `201` `void`
+     */
+    paymeCallback: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/callback/payme`,
+        method: "POST",
         secure: true,
         ...params,
       }),

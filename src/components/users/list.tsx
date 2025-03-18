@@ -1,5 +1,4 @@
 import {
-  DateField,
   EmailField,
   SelectField,
   SelectInput,
@@ -36,10 +35,10 @@ const resourceFilters: ResourceFilterType<UsersSchema> = {
 export const UserList = () => {
   return (
     <ListWrapper filters={resourceFilters}>
-      <TextField source="id" />
+      {/* <TextField source="id" />
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
-      <DateField source="deletedAt" />
+      <DateField source="deletedAt" /> */}
       <EmailField source="email" />
       <SelectField source="loginMethod" choices={LoginMethodSelect} />
       <TextField source="phoneNumber" />

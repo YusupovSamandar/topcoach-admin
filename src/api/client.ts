@@ -1,6 +1,6 @@
+import { BASE_URL } from "../configs/constants";
 import { Api } from "./Api";
 
-export const BASE_URL = "https://topcoach.uz/api";
 export const getToken = () => {
   const accessToken = localStorage.getItem("access");
   const refreshToken = localStorage.getItem("refresh");
