@@ -5,6 +5,7 @@ export * from "./users/contacts/edit";
 export * from "./users/list";
 export * from "./users/edit";
 export * from "./users/detail";
+export * from "./users/create";
 
 export * from "./users/mentors/list";
 export * from "./users/mentors/edit";

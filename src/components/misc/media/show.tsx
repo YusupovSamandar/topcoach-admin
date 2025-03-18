@@ -1,18 +1,19 @@
 import {
-  DateField,
+  ImageField,
+  SelectField,
   Show,
   SimpleShowLayout,
   TextField,
   UrlField,
 } from "react-admin";
+import { MediaTypeSelect } from "../../users/constants";
 export const MediaShow = () => (
   <Show>
-    {" "}
     <SimpleShowLayout>
-      {" "}
-      <TextField source="id" /> <DateField source="createdAt" />{" "}
-      <DateField source="updatedAt" /> <TextField source="deletedAt" />{" "}
-      <UrlField source="url" /> <TextField source="type" />{" "}
-    </SimpleShowLayout>{" "}
+      <UrlField source="url" />
+      <SelectField source="type" choices={MediaTypeSelect} />
+      <TextField source="tags" />
+      <ImageField source="url" label={"Media"} />
+    </SimpleShowLayout>
   </Show>
 );

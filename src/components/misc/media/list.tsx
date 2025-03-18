@@ -1,14 +1,20 @@
-import { Datagrid, DateField, List, TextField, UrlField } from "react-admin";
+import {
+  Datagrid,
+  ImageField,
+  List,
+  SelectField,
+  TextField,
+  UrlField,
+} from "react-admin";
+import { MediaTypeSelect } from "../../users/constants";
 
 export const MediaList = () => (
   <List>
     <Datagrid>
-      <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <TextField source="deletedAt" />
+      <SelectField source="type" choices={MediaTypeSelect} />
+      <ImageField source="url" />
+      <TextField source="tags" />
       <UrlField source="url" />
-      <TextField source="type" />
     </Datagrid>
   </List>
 );

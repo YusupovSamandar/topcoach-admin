@@ -1,6 +1,9 @@
-import { DataProvider } from "react-admin";
-import { ResourceValue } from "../constants";
+import { DataProvider, withLifecycleCallbacks } from "react-admin";
+import { MEDIA_TAGS } from "../api/Api";
 import { resourceToMethod } from "../api/method-requests";
+import { UploadImages } from "../api/misc";
+import { ResourceNames, ResourceValue } from "../constants";
+import { getMediaEnumType } from "../utils/getMediaEnum";
 
 export const getDataProvider = () => {
   const provider: DataProvider<ResourceValue> = {
@@ -30,7 +33,9 @@ export const getDataProvider = () => {
     },
 
     async create(resource, params) {
-      const res = await resourceToMethod[resource].create(params.data);
+      console.log("resource", resource);
+      console.log("params", params);
+      const res = await resourceToMethod[resource].create(params.data as any);
       console.log("create res.data", res.data);
       return { data: res.data } as any;
     },
@@ -61,8 +66,13 @@ export const getDataProvider = () => {
       return { data: res.data } as any;
     },
 
-    deleteMany() {
-      return { data: [] } as any;
+    async deleteMany(resource, params) {
+      console.log("params", params);
+      const res = await resourceToMethod[resource].deleteMany({
+        ids: params.ids?.join(","),
+      });
+      console.log("delete res.data", res.data);
+      return { data: params.ids };
     },
 
     getManyReference() {
@@ -70,7 +80,58 @@ export const getDataProvider = () => {
     },
   };
 
-  return provider;
+  return withLifecycleCallbacks(provider as any, [
+    {
+      resource: ResourceNames.users,
+      beforeCreate: async (params: any) => {
+        // Send formdata to api and get image metadata
+        const res = await UploadImages([params.data.picture.rawFile]);
+        console.log("res", res);
+        // Send create
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            picture: undefined,
+            profile: {
+              ...params.data?.profile,
+              media: res.map((f) => ({
+                type: getMediaEnumType(f.mimetype),
+                url: f.url,
+                tags: [MEDIA_TAGS.ProfilePicture],
+              })),
+            },
+          },
+        };
+      },
+      // beforeUpdate: async (params: any) => {
+      //   const newPicture =
+      //     params.data.picture.rawFile instanceof File
+      //       ? params.data.picture.rawFile
+      //       : undefined;
+
+      //   // Send formdata to api and get image metadata
+      //   const res = await UploadImages([params.data.picture.rawFile]);
+      //   console.log("res", res);
+      //   // Send create
+      //   return {
+      //     ...params,
+      //     data: {
+      //       ...params.data,
+      //       picture: undefined,
+      //       profile: {
+      //         ...params.data?.profile,
+      //         media: res.map((f) => ({
+      //           type: getMediaEnumType(f.mimetype),
+      //           url: f.url,
+      //           tags: [MEDIA_TAGS.ProfilePicture],
+      //         })),
+      //       },
+      //     },
+      //   };
+      // },
+    },
+  ]);
 };
 
 export const dataProvider = getDataProvider();

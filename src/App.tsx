@@ -23,7 +23,7 @@ export const App = () => {
       darkTheme={radiantDarkTheme}
     >
       {Object.values(ResourceNames).map((resource) => {
-        const { list, edit, show } = getPages(resource);
+        const { list, edit, show, create } = getPages(resource);
         return (
           <Resource
             key={resource}
@@ -31,6 +31,7 @@ export const App = () => {
             list={list ?? ListGuesser}
             edit={edit ?? EditGuesser}
             show={show ?? ShowGuesser}
+            create={create}
           />
         );
       })}

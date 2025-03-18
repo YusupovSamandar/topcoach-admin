@@ -50,6 +50,8 @@ export enum MediaEnum {
   Image = "image",
   Video = "video",
   Gif = "gif",
+  Docx = "docx",
+  Pdf = "pdf",
 }
 
 export interface MediaSchema {
@@ -409,6 +411,7 @@ export interface SocialsSchema {
   twitter?: string | null;
   whatsapp?: string | null;
   telegram?: string | null;
+  linkedin?: string | null;
 }
 
 export interface ContactsSchema {
@@ -1015,6 +1018,36 @@ export interface UpdateUnivsDto {
   selectedBy?: string[];
 }
 
+export interface CreateUserDto {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  email: string;
+  loginMethod: LoginMethod;
+  phoneNumber: string;
+  profile: ProfilesSchema;
+  managementRole: RoleEnum;
+  mentorProfile: MentorProfilesSchema;
+  givenReviews: ReviewsSchema[];
+  receivedReviews: ReviewsSchema[];
+  /** This is the list of sessions mentor has, if user's a mentor */
+  sessions: SessionsSchema[];
+  /** User's joined sessions as a student */
+  joinedSessions: SessionsSchema[];
+  reports: ReportsSchema[];
+  receivedReports: ReportsSchema[];
+  payments: PaymentsSchema[];
+  applications: string[];
+  likedUniversities: UniversitiesSchema[];
+  studentBookings: BookingsSchema[];
+  mentorBookings: BookingsSchema[];
+  billingCards: BillingCardsSchema[];
+}
+
 export interface UpdateUsersDto {
   id?: string;
   /** @format date-time */
@@ -1150,6 +1183,15 @@ export interface EventSingleParamDto {
 export type BaseCreatePaymentDto = object;
 
 export type InitBookingDto = object;
+
+export interface UploadMediaRequestDto {
+  files: File[];
+}
+
+export interface UploadMediaResponseDto {
+  url: string;
+  mimetype: string;
+}
 
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, HeadersDefaults, ResponseType } from "axios";
 import axios from "axios";
@@ -2012,6 +2054,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-acceptance-rates
+     * @name AccratesRemoveBatch
+     * @request DELETE:/admin/acceptance-rates
+     * @secure
+     * @response `200` `void`
+     */
+    accratesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/acceptance-rates`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-acceptance-rates
      * @name AccRatesUpdate
      * @request PUT:/admin/acceptance-rates/{id}
      * @secure
@@ -2131,6 +2196,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addFormResponse
+     * @name AddresponsesRemoveBatch
+     * @request DELETE:/admin/form/additional/responses
+     * @secure
+     * @response `200` `void`
+     */
+    addresponsesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/form/additional/responses`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -2264,6 +2352,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-addForms
+     * @name AdditionalformRemoveBatch
+     * @request DELETE:/admin/addForms
+     * @secure
+     * @response `200` `void`
+     */
+    additionalformRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/addForms`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-addForms
      * @name AddFormsUpdate
      * @request PUT:/admin/addForms/{id}
      * @secure
@@ -2383,6 +2494,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-app-fees
+     * @name AppfeesRemoveBatch
+     * @request DELETE:/admin/application-fees
+     * @secure
+     * @response `200` `void`
+     */
+    appfeesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/application-fees`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -2516,6 +2650,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-applications
+     * @name ApplicationsRemoveBatch
+     * @request DELETE:/admin/applications
+     * @secure
+     * @response `200` `void`
+     */
+    applicationsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/applications`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
      * @name ApplicationsUpdate
      * @request PUT:/admin/applications/{id}
      * @secure
@@ -2635,6 +2792,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-calendar
+     * @name CalendarsRemoveBatch
+     * @request DELETE:/admin/calendar
+     * @secure
+     * @response `200` `void`
+     */
+    calendarsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/calendar`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -2768,6 +2948,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-certs
+     * @name CertsRemoveBatch
+     * @request DELETE:/admin/certifications
+     * @secure
+     * @response `200` `void`
+     */
+    certsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/certifications`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-certs
      * @name CertsUpdate
      * @request PUT:/admin/certifications/{id}
      * @secure
@@ -2887,6 +3090,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-contacts
+     * @name ContactsRemoveBatch
+     * @request DELETE:/admin/contacts
+     * @secure
+     * @response `200` `void`
+     */
+    contactsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/contacts`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -3020,6 +3246,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-currencies
+     * @name CurrencyRemoveBatch
+     * @request DELETE:/admin/currencies
+     * @secure
+     * @response `200` `void`
+     */
+    currencyRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/currencies`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-currencies
      * @name CurrenciesUpdate
      * @request PUT:/admin/currencies/{id}
      * @secure
@@ -3139,6 +3388,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-deadlines
+     * @name DeadlinesRemoveBatch
+     * @request DELETE:/admin/deadlines
+     * @secure
+     * @response `200` `void`
+     */
+    deadlinesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/deadlines`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -3272,6 +3544,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-degrees
+     * @name DegreesRemoveBatch
+     * @request DELETE:/admin/degrees
+     * @secure
+     * @response `200` `void`
+     */
+    degreesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/degrees`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-degrees
      * @name DegreesUpdate
      * @request PUT:/admin/degrees/{id}
      * @secure
@@ -3391,6 +3686,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-essays
+     * @name EssaysRemoveBatch
+     * @request DELETE:/admin/essays
+     * @secure
+     * @response `200` `void`
+     */
+    essaysRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/essays`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -3524,6 +3842,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-events
+     * @name EventsRemoveBatch
+     * @request DELETE:/admin/events
+     * @secure
+     * @response `200` `void`
+     */
+    eventsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/events`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
      * @name EventsUpdate
      * @request PUT:/admin/events/{id}
      * @secure
@@ -3643,6 +3984,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-forms
+     * @name FormsRemoveBatch
+     * @request DELETE:/admin/forms
+     * @secure
+     * @response `200` `void`
+     */
+    formsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/forms`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -3776,6 +4140,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-links
+     * @name LinksRemoveBatch
+     * @request DELETE:/admin/links
+     * @secure
+     * @response `200` `void`
+     */
+    linksRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/links`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-links
      * @name LinksUpdate
      * @request PUT:/admin/links/{id}
      * @secure
@@ -3895,6 +4282,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-locations
+     * @name LocationsRemoveBatch
+     * @request DELETE:/admin/locations
+     * @secure
+     * @response `200` `void`
+     */
+    locationsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/locations`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -4028,6 +4438,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-majors
+     * @name MajorsRemoveBatch
+     * @request DELETE:/admin/majors
+     * @secure
+     * @response `200` `void`
+     */
+    majorsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/majors`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-majors
      * @name MajorsUpdate
      * @request PUT:/admin/majors/{id}
      * @secure
@@ -4147,6 +4580,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-media
+     * @name MediaRemoveBatch
+     * @request DELETE:/admin/media
+     * @secure
+     * @response `200` `void`
+     */
+    mediaRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/media`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -4280,6 +4736,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-mentors
+     * @name MentorprofilesRemoveBatch
+     * @request DELETE:/admin/mentors
+     * @secure
+     * @response `200` `void`
+     */
+    mentorprofilesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/mentors`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-mentors
      * @name MentorsUpdate
      * @request PUT:/admin/mentors/{id}
      * @secure
@@ -4399,6 +4878,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-profiles
+     * @name ProfilesRemoveBatch
+     * @request DELETE:/admin/profiles
+     * @secure
+     * @response `200` `void`
+     */
+    profilesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/profiles`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -4532,6 +5034,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-rankings
+     * @name RankingsRemoveBatch
+     * @request DELETE:/admin/rankings
+     * @secure
+     * @response `200` `void`
+     */
+    rankingsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/rankings`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-rankings
      * @name RankingsUpdate
      * @request PUT:/admin/rankings/{id}
      * @secure
@@ -4651,6 +5176,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reports
+     * @name ReportsRemoveBatch
+     * @request DELETE:/admin/reports
+     * @secure
+     * @response `200` `void`
+     */
+    reportsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reports`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -4784,6 +5332,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-reviews
+     * @name ReviewsRemoveBatch
+     * @request DELETE:/admin/reviews
+     * @secure
+     * @response `200` `void`
+     */
+    reviewsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reviews`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reviews
      * @name ReviewsUpdate
      * @request PUT:/admin/reviews/{id}
      * @secure
@@ -4903,6 +5474,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reqExams
+     * @name ReqexamsRemoveBatch
+     * @request DELETE:/admin/reqExams
+     * @secure
+     * @response `200` `void`
+     */
+    reqexamsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reqExams`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -5036,6 +5630,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-reset-pw
+     * @name ResetpasswordsRemoveBatch
+     * @request DELETE:/admin/reset/pw
+     * @secure
+     * @response `200` `void`
+     */
+    resetpasswordsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/reset/pw`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-reset-pw
      * @name ResetPwUpdate
      * @request PUT:/admin/reset/pw/{id}
      * @secure
@@ -5155,6 +5772,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-scholarships
+     * @name ScholarshipsRemoveBatch
+     * @request DELETE:/admin/scholarships
+     * @secure
+     * @response `200` `void`
+     */
+    scholarshipsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/scholarships`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -5288,6 +5928,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-sessionCancels
+     * @name SessioncancelsRemoveBatch
+     * @request DELETE:/admin/sessions/cancels
+     * @secure
+     * @response `200` `void`
+     */
+    sessioncancelsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/sessions/cancels`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessionCancels
      * @name SessionCancelsUpdate
      * @request PUT:/admin/sessions/cancels/{id}
      * @secure
@@ -5407,6 +6070,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-sessions
+     * @name SessionsRemoveBatch
+     * @request DELETE:/admin/sessions
+     * @secure
+     * @response `200` `void`
+     */
+    sessionsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/sessions`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -5540,6 +6226,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-smsVerifications
+     * @name SmsverifyRemoveBatch
+     * @request DELETE:/admin/verifications/sms
+     * @secure
+     * @response `200` `void`
+     */
+    smsverifyRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/verifications/sms`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-smsVerifications
      * @name SmsVerifsUpdate
      * @request PUT:/admin/verifications/sms/{id}
      * @secure
@@ -5659,6 +6368,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-socials
+     * @name SocialsRemoveBatch
+     * @request DELETE:/admin/socials
+     * @secure
+     * @response `200` `void`
+     */
+    socialsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/socials`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -5792,6 +6524,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-tuitionFees
+     * @name TuitionfeesRemoveBatch
+     * @request DELETE:/admin/tuitionFees
+     * @secure
+     * @response `200` `void`
+     */
+    tuitionfeesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/tuitionFees`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tuitionFees
      * @name TuitionFeesUpdate
      * @request PUT:/admin/tuitionFees/{id}
      * @secure
@@ -5911,6 +6666,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univTypes
+     * @name UnivtypesRemoveBatch
+     * @request DELETE:/admin/univs/types
+     * @secure
+     * @response `200` `void`
+     */
+    univtypesRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/univs/types`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -6044,6 +6822,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-userEssays
+     * @name UseressaysRemoveBatch
+     * @request DELETE:/admin/userEssays
+     * @secure
+     * @response `200` `void`
+     */
+    useressaysRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/userEssays`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-userEssays
      * @name UserEssaysUpdate
      * @request PUT:/admin/userEssays/{id}
      * @secure
@@ -6163,6 +6964,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-tokens
+     * @name UsertokensRemoveBatch
+     * @request DELETE:/admin/tokens
+     * @secure
+     * @response `200` `void`
+     */
+    usertokensRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/tokens`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -6296,6 +7120,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-verifications
+     * @name VerificationsRemoveBatch
+     * @request DELETE:/admin/verifications
+     * @secure
+     * @response `200` `void`
+     */
+    verificationsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/verifications`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-verifications
      * @name VerificationsUpdate
      * @request PUT:/admin/verifications/{id}
      * @secure
@@ -6422,6 +7269,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-univs
+     * @name UnivsRemoveBatch
+     * @request DELETE:/admin/universities
+     * @secure
+     * @response `200` `void`
+     */
+    univsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/universities`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
      * @name UnivsUpdate
      * @request PUT:/admin/universities/{id}
      * @secure
@@ -6525,12 +7395,37 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name UsersCreate
      * @request POST:/admin/users
      * @secure
-     * @response `201` `void`
+     * @response `default` `UsersSchema`
      */
-    usersCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    usersCreate: (data: CreateUserDto, params: RequestParams = {}) =>
+      this.request<any, UsersSchema>({
         path: `/admin/users`,
         method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UserBatchDelete
+     * @request DELETE:/admin/users
+     * @secure
+     * @response `200` `void`
+     */
+    userBatchDelete: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/users`,
+        method: "DELETE",
+        query: query,
         secure: true,
         ...params,
       }),
@@ -6558,6 +7453,23 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UsersRemove
+     * @request DELETE:/admin/users/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    usersRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/users/${id}`,
+        method: "DELETE",
+        secure: true,
         ...params,
       }),
 
@@ -6593,23 +7505,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<void, any>({
         path: `/admin/users/${id}`,
         method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-users
-     * @name UsersRemove
-     * @request DELETE:/admin/users/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    usersRemove: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/users/${id}`,
-        method: "DELETE",
         secure: true,
         ...params,
       }),
@@ -6710,6 +7605,30 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Sessions
+     * @name RemoveBatch
+     * @request DELETE:/sessions
+     * @secure
+     * @response `200` `void`
+     * @response `500` `void` Internal server error
+     */
+    removeBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, void>({
+        path: `/sessions`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -6923,6 +7842,30 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags University
+     * @name RemoveBatch
+     * @request DELETE:/university
+     * @secure
+     * @response `200` `void`
+     * @response `500` `void` Internal server error
+     */
+    removeBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, void>({
+        path: `/university`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags University
      * @name GetFilters
      * @request GET:/university/filters
      * @secure
@@ -7066,6 +8009,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags Events
+     * @name RemoveBatch
+     * @request DELETE:/camps
+     * @secure
+     * @response `200` `void`
+     */
+    removeBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/camps`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
      * @name CampsDetail
      * @request GET:/camps/{id}
      * @secure
@@ -7137,6 +8103,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Reviews
+     * @name RemoveBatch
+     * @request DELETE:/reviews
+     * @secure
+     * @response `200` `void`
+     */
+    removeBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/reviews`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -7246,6 +8235,28 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name RemoveBatch
+     * @request DELETE:/blogs
+     * @secure
+     * @response `200` `void`
+     */
+    removeBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/blogs`,
+        method: "DELETE",
+        query: query,
+        secure: true,
         ...params,
       }),
 
@@ -7379,6 +8390,26 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/payments/callback/payme`,
         method: "POST",
         secure: true,
+        ...params,
+      }),
+  };
+  media = {
+    /**
+     * No description
+     *
+     * @name Upload
+     * @request POST:/media/upload
+     * @secure
+     * @response `500` `void` Internal server error
+     * @response `default` `(UploadMediaResponseDto)[]`
+     */
+    upload: (data: UploadMediaRequestDto, params: RequestParams = {}) =>
+      this.request<any, void | UploadMediaResponseDto[]>({
+        path: `/media/upload`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
         ...params,
       }),
   };

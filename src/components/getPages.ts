@@ -2,6 +2,7 @@ import {
   ContactEdit,
   ContactList,
   ContactShow,
+  CreateUser,
   MentorEdit,
   MentorList,
   MentorShow,
@@ -121,7 +122,12 @@ import { SmsVerifyShow } from "./users/verifications/sms/show";
 export const getPages = (resource: ResourceValue) => {
   switch (resource) {
     case "users":
-      return { list: UserList, show: UserShow, edit: UserEdit };
+      return {
+        list: UserList,
+        show: UserShow,
+        edit: UserEdit,
+        create: CreateUser,
+      };
 
     case "contacts":
       return { list: ContactList, show: ContactShow, edit: ContactEdit };

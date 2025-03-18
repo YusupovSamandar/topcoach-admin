@@ -1,6 +1,9 @@
 import {
   ApplicationStatusEnum,
+  ContinentsEnum,
   LoginMethod,
+  MEDIA_TAGS,
+  MediaEnum,
   MentorExperienceLevel,
   MentorProfileStatusEnum,
   RoleEnum,
@@ -31,3 +34,7 @@ export const SessionTypeSelect = transformToEnumSelect(SessionTypeEnum);
 export const ApplicationStatusSelect = transformToEnumSelect(
   ApplicationStatusEnum,
 );
+
+export const ContinentsSelect = transformToEnumSelect(ContinentsEnum);
+export const MediaTypeSelect = transformToEnumSelect(MediaEnum);
+export const MediaTagsSelect = transformToEnumSelect(MEDIA_TAGS);

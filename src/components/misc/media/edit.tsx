@@ -1,14 +1,16 @@
-import { DateInput, Edit, SimpleForm, TextInput } from "react-admin";
+import { Edit, SelectInput, SimpleForm, TextInput } from "react-admin";
+import { MediaEnum } from "../../../api/Api";
+import { MediaTypeSelect } from "../../users/constants";
 export const MediaEdit = () => (
   <Edit>
-    {" "}
     <SimpleForm>
-      {" "}
-      <TextInput source="id" /> <DateInput source="createdAt" />{" "}
-      <DateInput source="updatedAt" /> <TextInput source="deletedAt" />{" "}
-      <TextInput source="url" /> <TextInput source="type" />{" "}
-      <TextInput source="university.id" /> <TextInput source="blog" />{" "}
-      <TextInput source="userProfile" /> <TextInput source="session" />{" "}
-    </SimpleForm>{" "}
+      <TextInput source="url" />
+      <TextInput source="tags" />
+      <SelectInput
+        source="type"
+        choices={MediaTypeSelect}
+        defaultValue={MediaEnum.Image}
+      />
+    </SimpleForm>
   </Edit>
 );

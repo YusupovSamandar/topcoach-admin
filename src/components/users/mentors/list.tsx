@@ -1,26 +1,21 @@
 import { DateField, SelectField, TextField } from "react-admin";
 import { ListWrapper } from "../../others/ListWrapper";
 import { MentorLevelSelect, MentorStatusSelect } from "../constants";
+import { TextFieldLimited } from "../../others/fields/TextFieldLimited";
 
 export const MentorList = () => (
   <ListWrapper>
-    {/* <TextField source="id" />
-    <DateField source="createdAt" />
-    <DateField source="updatedAt" />
-    <TextField source="deletedAt" /> */}
     <TextField source="title" />
-    <TextField source="summary" />
+    <SelectField source="level" choices={MentorLevelSelect} />
+    <SelectField source="status" choices={MentorStatusSelect} />
+    <TextField source="languages" />
+    <TextFieldLimited source="summary" />
     <TextField source="university" />
     <TextField source="major" />
-    <SelectField source="level" choices={MentorLevelSelect} />
-    <TextField source="level" />
-    <TextField source="languages" />
-    <TextField source="mentorshipValue" />
-    <TextField source="mentoringExperience" />
-    <TextField source="background" />
-    <SelectField source="status" choices={MentorStatusSelect} />
+    <TextFieldLimited source="mentorshipValue" />
+    <TextFieldLimited source="mentoringExperience" />
+    <TextFieldLimited source="background" />
     <DateField source="universityStartDate" />
     <DateField source="universityEndDate" />
-    {/* <TextField source="selectedUniversities" /> */}
   </ListWrapper>
 );
