@@ -132,19 +132,19 @@ export const getPages = (resource: ResourceValue) => {
 
     case "contacts":
       return { list: ContactList, show: ContactShow, edit: ContactEdit };
-    case "mentors":
+    case TABLE_NAMES.MentorProfiles:
       return { list: MentorList, show: MentorShow, edit: MentorEdit };
     case "profiles":
       return { list: ProfileList, show: ProfileShow, edit: ProfileEdit };
-    case "reset-pw":
+    case TABLE_NAMES.ResetPasswords:
       return { list: ResetPwList, show: ResetPwShow, edit: ResetPwEdit };
-    case "social":
+    case TABLE_NAMES.Socials:
       return { list: SocialList, show: SocialShow, edit: SocialEdit };
-    case "tokens":
+    case TABLE_NAMES.UserTokens:
       return { list: TokenList, show: TokenShow, edit: TokenEdit };
-    case "sms-verify":
+    case TABLE_NAMES.SmsVerifications:
       return { list: SmsVerifyList, show: SmsVerifyShow, edit: SmsVerifyEdit };
-    case "verifications":
+    case TABLE_NAMES.UserVerifications:
       return {
         list: VerificationList,
         show: VerificationShow,
