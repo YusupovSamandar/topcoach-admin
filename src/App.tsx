@@ -13,12 +13,13 @@ import { Layout } from "./components/others/Layout";
 import { getPages } from "./components/getPages";
 import { TABLE_NAMES } from "./api/Api";
 
+const authProvider = getAuthProvider();
 export const App = () => {
   return (
     <Admin
       layout={Layout}
       dataProvider={dataProvider as any}
-      authProvider={getAuthProvider()}
+      authProvider={authProvider}
       theme={radiantLightTheme}
       darkTheme={radiantDarkTheme}
     >

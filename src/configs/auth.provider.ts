@@ -3,6 +3,7 @@ import { saveTokens, getToken, removeTokens, ApiClient } from "../api/client";
 import { PermissionEnum, TABLE_NAMES } from "../api/Api";
 
 export const getAuthProvider = (): AuthProvider => {
+  const permissionCache = new Map<string, Promise<boolean>>();
   return {
     async login(params) {
       const response = await ApiClient.admin.login({
@@ -39,6 +40,11 @@ export const getAuthProvider = (): AuthProvider => {
     },
 
     async canAccess({ resource, action }) {
+      const cachekey = `${resource}-${action}`;
+      if (permissionCache.has(cachekey)) {
+        return permissionCache.get(cachekey)!;
+      }
+
       let apiAction: PermissionEnum = PermissionEnum.ReadAny;
       switch (action) {
         case "create":
@@ -51,11 +57,14 @@ export const getAuthProvider = (): AuthProvider => {
           apiAction = PermissionEnum.DeleteAny;
           break;
       }
-      const res = await ApiClient.users.canAccess({
-        action: apiAction,
-        resource: resource as TABLE_NAMES,
-      });
-      return !!res.data?.canAccess;
+      const request = ApiClient.users
+        .canAccess({
+          action: apiAction,
+          resource: resource as TABLE_NAMES,
+        })
+        .then((res) => !!res.data?.canAccess);
+      permissionCache.set(cachekey, request);
+      return request;
     },
   };
 };
