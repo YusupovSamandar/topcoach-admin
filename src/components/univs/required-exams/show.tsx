@@ -1,4 +1,11 @@
-import { DateField, Show, SimpleShowLayout, TextField } from "react-admin";
+import {
+  DateField,
+  Show,
+  SimpleShowLayout,
+  TextField,
+  TranslatableFields,
+} from "react-admin";
+import { localesList } from "../../../constants";
 
 export const RequiredExamShow = () => (
   <Show>
@@ -8,7 +15,9 @@ export const RequiredExamShow = () => (
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
       <TextField source="name" />
-      <TextField source="description" />
+      <TranslatableFields locales={localesList} groupKey="notes">
+        <TextField source="description" />
+      </TranslatableFields>
       <TextField source="certification.id" />
     </SimpleShowLayout>
   </Show>

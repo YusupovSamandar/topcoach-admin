@@ -2,6 +2,8 @@ import {
   ArrayInput,
   DateInput,
   Edit,
+  ImageField,
+  ImageInput,
   NumberInput,
   SimpleForm,
   SimpleFormIterator,
@@ -59,6 +61,13 @@ export const UnivEdit = () => {
         <TextInput source="contacts.website" />
         {/* <ContactDetails /> */}
         {/* <TextInput source="contacts.id" /> <TextInput source="users" /> */}
+        <ImageInput
+          source="picture"
+          label="University picture"
+          accept={{ "image/*": [".png", ".jpg", ".jpeg", ".gif"] }}
+        >
+          <ImageField source="src" title="title" />
+        </ImageInput>
       </SimpleForm>
     </Edit>
   );

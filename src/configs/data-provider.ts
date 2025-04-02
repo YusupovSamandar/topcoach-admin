@@ -1,7 +1,7 @@
 import { DataProvider, withLifecycleCallbacks } from "react-admin";
-import { MEDIA_TAGS, TABLE_NAMES } from "../api/Api";
+import { MEDIA_TAGS, MediaRelationName, TABLE_NAMES } from "../api/Api";
 import { resourceToMethod } from "../api/method-requests";
-import { UploadImages } from "../api/misc";
+import { CreateMediaWithUpload, UploadImages } from "../api/misc";
 import { ResourceValue } from "../constants";
 import { getMediaEnumType } from "../utils/getMediaEnum";
 
@@ -131,6 +131,37 @@ export const getDataProvider = () => {
                 tags: [MEDIA_TAGS.ProfilePicture],
               })),
             },
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Universities,
+      beforeUpdate: async (params: any) => {
+        const newPicture =
+          params.data.picture.rawFile instanceof File
+            ? params.data.picture.rawFile
+            : undefined;
+
+        // Send formdata to api and get image metadata
+        if (!newPicture) {
+          return params;
+        }
+
+        const res = await UploadImages([params.data.picture.rawFile]);
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            picture: undefined,
+            media: [
+              ...params.data.media,
+              ...res.map((f) => ({
+                type: getMediaEnumType(f.mimetype),
+                url: f.url,
+                tags: [MEDIA_TAGS.General],
+              })),
+            ],
           },
         };
       },

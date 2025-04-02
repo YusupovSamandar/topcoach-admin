@@ -25,6 +25,7 @@ import {
   VerificationList,
   VerificationShow,
 } from ".";
+import { TABLE_NAMES } from "../api/Api";
 import { ResourceValue } from "../constants";
 import {
   EventList,
@@ -152,13 +153,13 @@ export const getPages = (resource: ResourceValue) => {
     // univs
     case "universities":
       return { list: UnivList, show: UnivShow, edit: UnivEdit };
-    case "acceptance-rates":
+    case "acceptance_rates":
       return {
         list: AcceptanceRateList,
         show: AcceptanceRateShow,
         edit: AcceptanceRateEdit,
       };
-    case "application-fees":
+    case "application_fees":
       return {
         list: ApplicationFeeList,
         show: ApplicationFeeShow,
@@ -178,7 +179,7 @@ export const getPages = (resource: ResourceValue) => {
       return { list: MajorList, show: MajorShow, edit: MajorEdit };
     case "rankings":
       return { list: RankingList, show: RankingShow, edit: RankingEdit };
-    case "required-exams":
+    case "required_exams":
       return {
         list: RequiredExamList,
         show: RequiredExamShow,
@@ -190,19 +191,19 @@ export const getPages = (resource: ResourceValue) => {
         show: ScholarshipShow,
         edit: ScholarshipEdit,
       };
-    case "tuition-fees":
+    case "tuition_fees":
       return {
         list: TuitionFeeList,
         show: TuitionFeeShow,
         edit: TuitionFeeEdit,
       };
-    case "types":
+    case TABLE_NAMES.UniversityTypes:
       return { list: UnivTypeList, show: UnivTypeShow, edit: UnivTypeEdit };
 
     // sesisons
     case "sessions":
       return { list: SessionList, show: SessionShow, edit: SessionEdit };
-    case "session-cancels":
+    case TABLE_NAMES.SessionCancels:
       return {
         list: SessionCancelList,
         show: SessionCancelShow,
@@ -212,13 +213,13 @@ export const getPages = (resource: ResourceValue) => {
     // events
     case "events":
       return { list: EventList, show: EventShow, edit: EventEdit };
-    case "extra-form-responses":
+    case TABLE_NAMES.AdditionalEventFormsResponses:
       return {
         list: ExtraFormResponseList,
         show: ExtraFormResponseShow,
         edit: ExtraFormResponseEdit,
       };
-    case "extra-form":
+    case TABLE_NAMES.AdditionalEventForms:
       return { list: ExtraFormList, show: ExtraFormShow, edit: ExtraFormEdit };
     case "applications":
       return {
@@ -228,9 +229,9 @@ export const getPages = (resource: ResourceValue) => {
       };
     case "essays":
       return { list: EssayList, show: EssayShow, edit: EssayEdit };
-    case "forms":
+    case TABLE_NAMES.EventForms:
       return { list: EventFormList, show: EventFormShow, edit: EventFormEdit };
-    case "user-essays":
+    case TABLE_NAMES.UserEssays:
       return { list: UserEssayList, show: UserEssayShow, edit: UserEssayEdit };
 
     // misc

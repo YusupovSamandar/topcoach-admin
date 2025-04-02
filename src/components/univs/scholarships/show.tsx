@@ -3,8 +3,10 @@ import {
   Show,
   SimpleShowLayout,
   TextField,
+  TranslatableFields,
   UrlField,
 } from "react-admin";
+import { localesList } from "../../../constants";
 
 export const ScholarshipShow = () => (
   <Show>
@@ -14,7 +16,9 @@ export const ScholarshipShow = () => (
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
       <TextField source="type" />
-      <TextField source="name" />
+      <TranslatableFields locales={localesList} groupKey="notes">
+        <TextField source="name" />
+      </TranslatableFields>
       <UrlField source="url" />
     </SimpleShowLayout>
   </Show>

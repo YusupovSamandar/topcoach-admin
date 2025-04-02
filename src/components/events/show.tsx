@@ -6,7 +6,9 @@ import {
   Show,
   SimpleShowLayout,
   TextField,
+  TranslatableFields,
 } from "react-admin";
+import { localesList } from "../../constants";
 
 export const EventShow = () => (
   <Show>
@@ -15,8 +17,10 @@ export const EventShow = () => (
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
-      <TextField source="title" />
-      <TextField source="summary" />
+      <TranslatableFields locales={localesList} groupKey="translatableFields">
+        <TextField source="title" />
+        <TextField source="summary" />
+      </TranslatableFields>
       <DateField source="startDate" />
       <DateField source="endDate" />
       <DateField source="deadline" />

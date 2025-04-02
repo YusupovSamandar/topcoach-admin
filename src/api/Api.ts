@@ -137,7 +137,6 @@ export interface MentorProfilesSchema {
   universityStartDate: string;
   /** University end date in YYYY-MM format */
   universityEndDate: string;
-  selectedUniversities: string[];
 }
 
 export interface ReviewsSchema {
@@ -298,6 +297,19 @@ export interface RankingsSchema {
   deletedAt: string;
   type: string;
   rank: number;
+}
+
+export interface AcceptanceRatesSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  rate: number;
+  /** Multilingual content (display value) */
+  notes: string | null | TranslationDto;
 }
 
 export interface UniversityTypesSchema {
@@ -483,7 +495,7 @@ export interface UniversitiesSchema {
   applicationFees: ApplicationFeesSchema[];
   tuitionFees: TuitionFeesSchema[];
   rankings: RankingsSchema[];
-  acceptanceRates: any[][];
+  acceptanceRates: AcceptanceRatesSchema[];
   universityTypes: UniversityTypesSchema[];
   links: LinksSchema[];
   degrees: DegreesSchema[];
@@ -562,6 +574,7 @@ export interface UsersSchema {
   studentBookings: BookingsSchema[];
   mentorBookings: BookingsSchema[];
   billingCards: BillingCardsSchema[];
+  selectedUniversities: UniversitiesSchema[];
 }
 
 export interface SessionStatsDto {
@@ -583,6 +596,7 @@ export interface UpdateUserDto {
   phoneNumber?: string | null;
   profile?: ProfilesSchema;
   mentorProfile?: MentorProfilesSchema;
+  selectedUniversities?: UniversitiesSchema[];
 }
 
 export interface UpdateProfileImageDto {
@@ -644,6 +658,7 @@ export interface GetMeResDto {
   studentBookings: BookingsSchema[];
   mentorBookings: BookingsSchema[];
   billingCards: BillingCardsSchema[];
+  selectedUniversities: UniversitiesSchema[];
   hasGoogleCredentials: boolean;
 }
 
@@ -863,19 +878,6 @@ export interface PartialTypeClass {
   updatedAt?: string;
   /** @format date-time */
   deletedAt?: string;
-}
-
-export interface AcceptanceRatesSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  rate: number;
-  /** Multilingual content (display value) */
-  notes: string | null | TranslationDto;
 }
 
 export interface AdditionalEventFormsResponsesSchema {
@@ -1103,7 +1105,7 @@ export interface UpdateUnivsDto {
   applicationFees?: ApplicationFeesSchema[];
   tuitionFees?: TuitionFeesSchema[];
   rankings?: RankingsSchema[];
-  acceptanceRates?: any[][];
+  acceptanceRates?: AcceptanceRatesSchema[];
   universityTypes?: UniversityTypesSchema[];
   links?: LinksSchema[];
   degrees?: DegreesSchema[];
@@ -1146,6 +1148,7 @@ export interface CreateUserDto {
   studentBookings: BookingsSchema[];
   mentorBookings: BookingsSchema[];
   billingCards: BillingCardsSchema[];
+  selectedUniversities: UniversitiesSchema[];
 }
 
 export interface UpdateUsersDto {
@@ -1176,6 +1179,7 @@ export interface UpdateUsersDto {
   studentBookings?: BookingsSchema[];
   mentorBookings?: BookingsSchema[];
   billingCards?: BillingCardsSchema[];
+  selectedUniversities?: UniversitiesSchema[];
 }
 
 export interface CreateSessionDto {
@@ -1239,7 +1243,7 @@ export interface UniversitiesItemDto {
   applicationFees: ApplicationFeesSchema[];
   tuitionFees: TuitionFeesSchema[];
   rankings: RankingsSchema[];
-  acceptanceRates: any[][];
+  acceptanceRates: AcceptanceRatesSchema[];
   universityTypes: UniversityTypesSchema[];
   links: LinksSchema[];
   degrees: DegreesSchema[];
@@ -1263,12 +1267,6 @@ export interface UniversitiesResponseDto {
   total: number;
 }
 
-export interface UnivsListDto {
-  id: string;
-  /** Multilingual content (display value) */
-  name: string | null | TranslationDto;
-}
-
 export interface BaseDto {
   /** @format uuid */
   id: string;
@@ -1281,6 +1279,12 @@ export interface FiltersDto {
   certifications: BaseDto[];
   scholarships: ScholarshipsTypesEnum[];
   continents: ContinentsEnum[];
+}
+
+export interface UnivsListDto {
+  id: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
 }
 
 export interface AddToFavoritesResDto {
@@ -1402,6 +1406,19 @@ export interface PaymentPlansSchema {
   };
   currency: object;
   bookings: BookingsSchema[];
+}
+
+export enum MediaRelationName {
+  University = "university",
+  UserProfile = "userProfile",
+  Session = "session",
+  Blog = "blog",
+}
+
+export interface CreateMediaRequestDto {
+  files: File[];
+  relationId: string;
+  relationName: MediaRelationName;
 }
 
 export interface UploadMediaRequestDto {
@@ -1536,7 +1553,7 @@ export class HttpClient<SecurityDataType = unknown> {
   private format?: ResponseType;
 
   constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
-    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost/api" });
+    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost:3000/api" });
     this.secure = secure;
     this.format = format;
     this.securityWorker = securityWorker;
@@ -1628,7 +1645,7 @@ export class HttpClient<SecurityDataType = unknown> {
 /**
  * @title topcoach
  * @version 0.0.1
- * @baseUrl http://localhost/api
+ * @baseUrl http://localhost:3000/api
  * @contact
  *
  * TopCoach backend API
@@ -5292,23 +5309,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-profiles
-     * @name ProfilesFindOne
-     * @request GET:/admin/profiles/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    profilesFindOne: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/profiles/${id}`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-profiles
      * @name ProfilesRemove
      * @request DELETE:/admin/profiles/{id}
      * @secure
@@ -5318,6 +5318,23 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<void, any>({
         path: `/admin/profiles/${id}`,
         method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-profiles
+     * @name ProfilesFindOne
+     * @request GET:/admin/profiles/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    profilesFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/profiles/${id}`,
+        method: "GET",
         secure: true,
         ...params,
       }),
@@ -8216,15 +8233,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags University
-     * @name GetUnivsList
-     * @request GET:/university/list
+     * @name GetFilters
+     * @request GET:/university/filters
      * @secure
-     * @response `200` `UnivsListDto` Success
+     * @response `200` `FiltersDto` Success
      * @response `500` `void` Internal server error
      */
-    getUnivsList: (params: RequestParams = {}) =>
-      this.request<UnivsListDto, void>({
-        path: `/university/list`,
+    getFilters: (params: RequestParams = {}) =>
+      this.request<FiltersDto, void>({
+        path: `/university/filters`,
         method: "GET",
         secure: true,
         format: "json",
@@ -8235,15 +8252,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags University
-     * @name GetFilters
-     * @request GET:/university/filters
+     * @name GetUnivsList
+     * @request GET:/university/list
      * @secure
-     * @response `200` `FiltersDto` Success
+     * @response `200` `(UnivsListDto)[]` Success
      * @response `500` `void` Internal server error
      */
-    getFilters: (params: RequestParams = {}) =>
-      this.request<FiltersDto, void>({
-        path: `/university/filters`,
+    getUnivsList: (params: RequestParams = {}) =>
+      this.request<UnivsListDto[], void>({
+        path: `/university/list`,
         method: "GET",
         secure: true,
         format: "json",
@@ -8837,6 +8854,24 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       }),
   };
   media = {
+    /**
+     * No description
+     *
+     * @name CreateMedia
+     * @request POST:/media/create
+     * @secure
+     * @response `500` `void` Internal server error
+     */
+    createMedia: (data: CreateMediaRequestDto, params: RequestParams = {}) =>
+      this.request<any, void>({
+        path: `/media/create`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
+        ...params,
+      }),
+
     /**
      * No description
      *

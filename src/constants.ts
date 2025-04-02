@@ -36,6 +36,8 @@ import { TABLE_NAMES } from "./api/Api";
 export type ResourceKey = keyof typeof TABLE_NAMES;
 export type ResourceValue = (typeof TABLE_NAMES)[keyof typeof TABLE_NAMES];
 
+export const localesList = ["en", "ru", "uz", "kk"];
+
 export const UserGroupResources = [
   { path: TABLE_NAMES.Users, label: "Users", icon: AccountCircleIcon },
   {

@@ -1,4 +1,11 @@
-import { DateField, Show, SimpleShowLayout, TextField } from "react-admin";
+import {
+  DateField,
+  Show,
+  SimpleShowLayout,
+  TextField,
+  TranslatableFields,
+} from "react-admin";
+import { localesList } from "../../../constants";
 
 export const UnivTypeShow = () => (
   <Show>
@@ -7,7 +14,9 @@ export const UnivTypeShow = () => (
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
-      <TextField source="name" />
+      <TranslatableFields locales={localesList} groupKey="names">
+        <TextField source="name" />
+      </TranslatableFields>
       <TextField source="notes" />
     </SimpleShowLayout>
   </Show>

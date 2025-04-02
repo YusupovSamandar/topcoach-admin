@@ -4,7 +4,9 @@ import {
   Show,
   SimpleShowLayout,
   TextField,
+  TranslatableFields,
 } from "react-admin";
+import { localesList } from "../../../constants";
 
 export const AcceptanceRateShow = () => (
   <Show>
@@ -14,7 +16,9 @@ export const AcceptanceRateShow = () => (
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
       <NumberField source="rate" />
-      <TextField source="notes" />
+      <TranslatableFields locales={localesList} groupKey="notes">
+        <TextField source="notes" />
+      </TranslatableFields>
     </SimpleShowLayout>
   </Show>
 );
