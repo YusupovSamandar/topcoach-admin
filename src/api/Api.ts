@@ -37,10 +37,13 @@ export interface LocationsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  address: string;
+  /** Multilingual content (display value) */
+  address: string | null | TranslationDto;
   zipcode: string;
-  region: string;
-  country: string;
+  /** Multilingual content (display value) */
+  region: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  country: string | null | TranslationDto;
   continent: ContinentsEnum;
   coordinates: string[];
   url: string;
@@ -153,8 +156,9 @@ export interface ReviewsSchema {
 }
 
 export enum SessionTypeEnum {
-  OneOnOne = "OneOnOne",
+  Individual30M = "individual30m",
   Group = "Group",
+  Individual60M = "individual60m",
 }
 
 export interface SessionCancelsSchema {
@@ -198,6 +202,7 @@ export interface SessionsSchema {
   media: object;
   mentor: object;
   participants: string[];
+  comments: any[];
   reviews: ReviewsSchema;
   calendarInfo: CalendarsSchema;
   bookings: string[];
@@ -238,6 +243,7 @@ export interface PaymentsSchema {
   amount: number;
   status: PaymentStatusEnum;
   transactionId: string;
+  type: string;
   notes: string;
   method: PaymentMethodEnum;
 }
@@ -263,7 +269,8 @@ export interface ApplicationFeesSchema {
   /** @format date-time */
   deletedAt: string;
   fee: number;
-  notes: string;
+  /** Multilingual content (display value) */
+  notes: string | null | TranslationDto;
   currency: CurrenciesSchema;
   university: UniversitiesSchema;
 }
@@ -301,8 +308,10 @@ export interface UniversityTypesSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  name: string;
-  notes: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  notes: string | null | TranslationDto;
 }
 
 export interface LinksSchema {
@@ -325,8 +334,10 @@ export interface DegreesSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  name: string;
-  description: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  description: string | null | TranslationDto;
 }
 
 export interface MajorsSchema {
@@ -337,8 +348,10 @@ export interface MajorsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  name: string;
-  description: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  description: string | null | TranslationDto;
 }
 
 export interface CertificationsSchema {
@@ -362,7 +375,8 @@ export interface ReqExamsSchema {
   /** @format date-time */
   deletedAt: string;
   name: string;
-  description: string;
+  /** Multilingual content (display value) */
+  description: string | null | TranslationDto;
   certification: CertificationsSchema;
 }
 
@@ -381,7 +395,8 @@ export interface ScholarshipsSchema {
   /** @format date-time */
   deletedAt: string;
   type: ScholarshipsTypesEnum;
-  name: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
   url: string;
 }
 
@@ -395,7 +410,8 @@ export interface DeadlinesSchema {
   deletedAt: string;
   /** @format date-time */
   date: string;
-  name: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
 }
 
 export interface SocialsSchema {
@@ -436,27 +452,34 @@ export interface UniversitiesSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  name: string;
-  description: string;
-  summary: string;
-  notes: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  description: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  summary: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  notes: string | null | TranslationDto;
   establishedIn: string;
-  content: {
-    time?: string;
-    blocks?: {
-      id?: string;
-      type?: string;
-      data?: {
-        text?: string;
-        level?: number;
-        style?: string;
-        url?: string;
-        caption?: string;
-        alignment?: string;
-      };
-    };
-    version?: string;
-  };
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
   applicationFees: ApplicationFeesSchema[];
   tuitionFees: TuitionFeesSchema[];
   rankings: RankingsSchema[];
@@ -521,7 +544,7 @@ export interface UsersSchema {
   deletedAt: string;
   email: string;
   loginMethod: LoginMethod;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -550,14 +573,14 @@ export interface SessionStatsDto {
 
 export interface UserDetailsResponseDto {
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   mentorProfile: MentorProfilesSchema;
   sessionStats: SessionStatsDto;
 }
 
 export interface UpdateUserDto {
-  phoneNumber?: string;
+  phoneNumber?: string | null;
   profile?: ProfilesSchema;
   mentorProfile?: MentorProfilesSchema;
 }
@@ -584,6 +607,7 @@ export enum MEDIA_TAGS {
   ProfilePicture = "profile_picture",
   FreeTrialVideo = "free_trial_video",
   General = "general",
+  DemoLession = "demo_lession",
 }
 
 export interface UpdateMentorVideosDto {
@@ -602,7 +626,7 @@ export interface GetMeResDto {
   deletedAt: string;
   email: string;
   loginMethod: LoginMethod;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -636,17 +660,80 @@ export interface MentorsResponseDto {
   /** @format date-time */
   deletedAt: string;
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
   numberOfSessions: number;
+  totalMinutes: number;
 }
 
 export interface ReportUserDto {
   subjectId: string;
   reasons: string[];
   comment?: string;
+}
+
+export enum TABLE_NAMES {
+  Users = "users",
+  Profiles = "profiles",
+  BillingCards = "billing_cards",
+  UserVerifications = "user_verifications",
+  UsersPasswords = "users_passwords",
+  SmsVerifications = "sms_verifications",
+  ResetPasswords = "reset_passwords",
+  UserTokens = "user_tokens",
+  Media = "media",
+  Locations = "locations",
+  Contacts = "contacts",
+  Socials = "socials",
+  Currencies = "currencies",
+  Universities = "universities",
+  ApplicationFees = "application_fees",
+  TuitionFees = "tuition_fees",
+  Rankings = "rankings",
+  UniversityTypes = "university_types",
+  Degrees = "degrees",
+  Majors = "majors",
+  Exams = "exams",
+  RequiredExams = "required_exams",
+  Scholarships = "scholarships",
+  Deadlines = "deadlines",
+  AcceptanceRates = "acceptance_rates",
+  Links = "links",
+  Certifications = "certifications",
+  MentorProfiles = "mentor_profiles",
+  Reports = "reports",
+  Reviews = "reviews",
+  SessionCancels = "session_cancels",
+  Sessions = "sessions",
+  Calendars = "calendars",
+  Bookings = "bookings",
+  Payments = "payments",
+  PaymentPlans = "payment_plans",
+  Events = "events",
+  Essays = "essays",
+  Applications = "applications",
+  UserEssays = "user_essays",
+  EventForms = "event_forms",
+  AdditionalEventForms = "additional_event_forms",
+  AdditionalEventFormsResponses = "additional_event_forms_responses",
+  Blogs = "blogs",
+}
+
+export enum PermissionEnum {
+  CreateOwn = "createOwn",
+  CreateAny = "createAny",
+  ReadOwn = "readOwn",
+  ReadAny = "readAny",
+  UpdateOwn = "updateOwn",
+  UpdateAny = "updateAny",
+  DeleteOwn = "deleteOwn",
+  DeleteAny = "deleteAny",
+}
+
+export interface CanAccessDto {
+  canAccess: boolean;
 }
 
 export interface LoginDto {
@@ -697,7 +784,7 @@ export interface MentorProfileBaseDto {
 
 export interface RegisterMentorEmailDto {
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   name: string;
   password: string;
   socials?: SocialsDto;
@@ -708,23 +795,12 @@ export interface RegisterMentorEmailDto {
 
 export interface RegisterStudentEmailDto {
   email: string;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   name: string;
   password: string;
   socials?: SocialsDto;
   /** @format binary */
   image?: File;
-}
-
-export interface RegisterPhoneDto {
-  email: string;
-  phoneNumber: string;
-  name: string;
-  password: string;
-  socials?: SocialsDto;
-  mentorProfile: MentorProfileBaseDto;
-  /** @format binary */
-  image: File;
 }
 
 export interface ResendCodeDto {
@@ -765,6 +841,15 @@ export interface ExchangeTokenResDto {
   refresh: string;
 }
 
+export interface ResetPasswordDto {
+  email: string;
+}
+
+export interface ResetPasswordConfirmDto {
+  token: string;
+  password: string;
+}
+
 export enum SortOrderEnum {
   ASC = "ASC",
   DESC = "DESC",
@@ -789,7 +874,8 @@ export interface AcceptanceRatesSchema {
   /** @format date-time */
   deletedAt: string;
   rate: number;
-  notes: string;
+  /** Multilingual content (display value) */
+  notes: string | null | TranslationDto;
 }
 
 export interface AdditionalEventFormsResponsesSchema {
@@ -818,6 +904,7 @@ export interface AdditionalEventFormsSchema {
 }
 
 export enum ApplicationStatusEnum {
+  Draft = "draft",
   Pending = "pending",
   Rejected = "rejected",
   Successful = "successful",
@@ -839,7 +926,7 @@ export interface ApplicationsSchema {
   email: string;
   /** @default "pending" */
   status: ApplicationStatusEnum;
-  essays: string[];
+  useressays: string[];
   additionalFormResponses: string[];
 }
 
@@ -875,8 +962,10 @@ export interface EventsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  title: string;
-  summary: string;
+  /** Multilingual content (display value) */
+  title: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  summary: string | null | TranslationDto;
   /** @format date-time */
   startDate: string;
   /** @format date-time */
@@ -886,22 +975,25 @@ export interface EventsSchema {
   price: number;
   /** @format date-time */
   applicationStartDate: string;
-  content: {
-    time?: string;
-    blocks?: {
-      id?: string;
-      type?: string;
-      data?: {
-        text?: string;
-        level?: number;
-        style?: string;
-        url?: string;
-        caption?: string;
-        alignment?: string;
-      };
-    };
-    version?: string;
-  };
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
   /** Locations list */
   locations: any[][];
   essays: EssaysSchema[];
@@ -927,6 +1019,7 @@ export interface ResetPasswordsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
+  token: string;
 }
 
 export interface SMSVerificationsSchema {
@@ -979,27 +1072,34 @@ export interface UpdateUnivsDto {
   updatedAt?: string;
   /** @format date-time */
   deletedAt?: string;
-  name?: string;
-  description?: string;
-  summary?: string;
-  notes?: string;
+  /** Multilingual content (display value) */
+  name?: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  description?: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  summary?: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  notes?: string | null | TranslationDto;
   establishedIn?: string;
-  content?: {
-    time?: string;
-    blocks?: {
-      id?: string;
-      type?: string;
-      data?: {
-        text?: string;
-        level?: number;
-        style?: string;
-        url?: string;
-        caption?: string;
-        alignment?: string;
-      };
-    };
-    version?: string;
-  };
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content?:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
   applicationFees?: ApplicationFeesSchema[];
   tuitionFees?: TuitionFeesSchema[];
   rankings?: RankingsSchema[];
@@ -1028,7 +1128,7 @@ export interface CreateUserDto {
   deletedAt: string;
   email: string;
   loginMethod: LoginMethod;
-  phoneNumber: string;
+  phoneNumber?: string | null;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -1058,7 +1158,7 @@ export interface UpdateUsersDto {
   deletedAt?: string;
   email?: string;
   loginMethod?: LoginMethod;
-  phoneNumber?: string;
+  phoneNumber?: string | null;
   profile?: ProfilesSchema;
   managementRole?: RoleEnum;
   mentorProfile?: MentorProfilesSchema;
@@ -1091,6 +1191,7 @@ export interface CancelSessionDto {
 
 export interface BookSessionDto {
   id: string;
+  comment: string;
 }
 
 export interface RateSessionDto {
@@ -1099,11 +1200,73 @@ export interface RateSessionDto {
   comment: string;
 }
 
+export interface UniversitiesItemDto {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  description: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  summary: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  notes: string | null | TranslationDto;
+  establishedIn: string;
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
+  applicationFees: ApplicationFeesSchema[];
+  tuitionFees: TuitionFeesSchema[];
+  rankings: RankingsSchema[];
+  acceptanceRates: any[][];
+  universityTypes: UniversityTypesSchema[];
+  links: LinksSchema[];
+  degrees: DegreesSchema[];
+  majors: MajorsSchema[];
+  media: MediaSchema[];
+  requiredExams: ReqExamsSchema[];
+  scholarships: ScholarshipsSchema[];
+  deadlines: DeadlinesSchema[];
+  location: LocationsSchema;
+  contacts: ContactsSchema;
+  users: string[];
+  selectedBy: string[];
+  /** Indicates if the user has liked this university */
+  isLiked?: boolean;
+}
+
 export interface UniversitiesResponseDto {
   /** Universities */
-  data: UniversitiesSchema[];
+  data: UniversitiesItemDto[];
   /** Total count */
   total: number;
+}
+
+export interface UnivsListDto {
+  id: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
 }
 
 export interface BaseDto {
@@ -1132,6 +1295,7 @@ export interface CreateApplicationDto {
   email: string;
   birthDate: string;
   additionalResponses: string[];
+  isDraft: boolean;
 }
 
 export interface EventsResponseDto {
@@ -1142,8 +1306,10 @@ export interface EventsResponseDto {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  title: string;
-  summary: string;
+  /** Multilingual content (display value) */
+  title: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  summary: string | null | TranslationDto;
   /** @format date-time */
   startDate: string;
   /** @format date-time */
@@ -1153,7 +1319,113 @@ export interface EventsResponseDto {
   price: number;
   /** @format date-time */
   applicationStartDate: string;
-  content: {
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
+  /** Locations list */
+  locations: any[][];
+  essays: EssaysSchema[];
+  form: object;
+  applications: ApplicationsSchema[];
+}
+
+export interface EventSingleParamDto {
+  id: string;
+}
+
+export interface BaseCreatePaymentDto {
+  cardNumber: string;
+  expireDate: string;
+  userId: string;
+  save: boolean;
+}
+
+export interface InitBookingDto {
+  cardToken: string;
+  smsCode: string;
+  sessionId: string;
+  mentorId: string;
+  planId: string;
+}
+
+export interface BuySubscriptionDto {
+  cardToken: string;
+  smsCode: string;
+  planId: string;
+  mentorId: string;
+}
+
+export interface GetRedirectUrlDto {
+  sessionId: string;
+  returnUrl: string;
+  planId: string;
+  mentorId: string;
+}
+
+export enum PaymentPlanTypeEnum {
+  Individual30M = "individual30m",
+  Individual60M = "individual60m",
+  FullGuidence = "fullGuidence",
+  Intensive = "intensive",
+}
+
+export interface PaymentPlansSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  minutes: number;
+  type: PaymentPlanTypeEnum;
+  prices: {
+    junior?: number;
+    senior?: number;
+    expert?: number;
+  };
+  currency: object;
+  bookings: BookingsSchema[];
+}
+
+export interface UploadMediaRequestDto {
+  files: File[];
+}
+
+export interface UploadMediaResponseDto {
+  url: string;
+  mimetype: string;
+}
+
+export interface TranslationDto {
+  /** @example "Hello world" */
+  en: string;
+  /** @example "Привет мир" */
+  ru: string;
+  /** @example "Salom dunyo" */
+  uz: string;
+  /** @example "Сөздік" */
+  kk: string;
+}
+
+export interface RichTextTranslationDto {
+  en: {
     time?: string;
     blocks?: {
       id?: string;
@@ -1169,28 +1441,54 @@ export interface EventsResponseDto {
     };
     version?: string;
   };
-  /** Locations list */
-  locations: any[][];
-  essays: EssaysSchema[];
-  form: object;
-  applications: ApplicationsSchema[];
-}
-
-export interface EventSingleParamDto {
-  id: string;
-}
-
-export type BaseCreatePaymentDto = object;
-
-export type InitBookingDto = object;
-
-export interface UploadMediaRequestDto {
-  files: File[];
-}
-
-export interface UploadMediaResponseDto {
-  url: string;
-  mimetype: string;
+  ru: {
+    time?: string;
+    blocks?: {
+      id?: string;
+      type?: string;
+      data?: {
+        text?: string;
+        level?: number;
+        style?: string;
+        url?: string;
+        caption?: string;
+        alignment?: string;
+      };
+    };
+    version?: string;
+  };
+  uz: {
+    time?: string;
+    blocks?: {
+      id?: string;
+      type?: string;
+      data?: {
+        text?: string;
+        level?: number;
+        style?: string;
+        url?: string;
+        caption?: string;
+        alignment?: string;
+      };
+    };
+    version?: string;
+  };
+  kk: {
+    time?: string;
+    blocks?: {
+      id?: string;
+      type?: string;
+      data?: {
+        text?: string;
+        level?: number;
+        style?: string;
+        url?: string;
+        caption?: string;
+        alignment?: string;
+      };
+    };
+    version?: string;
+  };
 }
 
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, HeadersDefaults, ResponseType } from "axios";
@@ -1642,6 +1940,50 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         format: "json",
         ...params,
       }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name GetBalance
+     * @summary Get Mentor Balance
+     * @request GET:/users/balance/{mentorId}
+     * @secure
+     * @response `200` `BookingsSchema` Student Balance Fetched
+     */
+    getBalance: (mentorId: string, params: RequestParams = {}) =>
+      this.request<BookingsSchema, any>({
+        path: `/users/balance/${mentorId}`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name CanAccess
+     * @request GET:/users/canAccess
+     * @secure
+     * @response `200` `CanAccessDto` Can User access the provided resource
+     */
+    canAccess: (
+      query: {
+        resource: TABLE_NAMES;
+        action: PermissionEnum;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<CanAccessDto, any>({
+        path: `/users/canAccess`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
   };
   auth = {
     /**
@@ -1743,26 +2085,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.FormData,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Auth
-     * @name RegisterByPhone
-     * @request POST:/auth/register/phone
-     * @secure
-     * @response `201` `void` User registered
-     * @response `500` `void` Internal server error
-     */
-    registerByPhone: (data: RegisterPhoneDto, params: RequestParams = {}) =>
-      this.request<void, void>({
-        path: `/auth/register/phone`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
         ...params,
       }),
 
@@ -1951,6 +2273,49 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         secure: true,
         type: ContentType.Json,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name ResetPassword
+     * @request POST:/auth/reset/password
+     * @secure
+     * @response `201` `void` Password reset link sent
+     * @response `404` `void` User not found
+     * @response `500` `void` Internal server error
+     */
+    resetPassword: (data: ResetPasswordDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/reset/password`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name ResetPasswordConfirm
+     * @request POST:/auth/reset/password/confirm
+     * @secure
+     * @response `201` `void` Password reset!
+     * @response `400` `void` Token expired or invalid
+     * @response `404` `void` User not found
+     * @response `500` `void` Internal server error
+     */
+    resetPasswordConfirm: (data: ResetPasswordConfirmDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/auth/reset/password/confirm`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
         ...params,
       }),
   };
@@ -7795,30 +8160,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         updatedAt?: string;
         /** @format date-time */
         deletedAt?: string;
-        name?: string;
-        description?: string;
-        summary?: string;
-        notes?: string;
+        /** Multilingual content (display value) */
+        name?: string | null | TranslationDto;
+        /** Multilingual content (display value) */
+        description?: string | null | TranslationDto;
+        /** Multilingual content (display value) */
+        summary?: string | null | TranslationDto;
+        /** Multilingual content (display value) */
+        notes?: string | null | TranslationDto;
         establishedIn?: string;
-        content?: {
-          time?: string;
-          blocks?: {
-            id?: string;
-            type?: string;
-            data?: {
-              text?: string;
-              level?: number;
-              style?: string;
-              url?: string;
-              caption?: string;
-              alignment?: string;
-            };
-          };
-          version?: string;
-        };
-        tuitionFees?: TuitionFeesSchema[];
-        users?: string[];
-        selectedBy?: string[];
         /** Ids */
         degrees?: string[] | null;
         majors?: string[] | null;
@@ -7859,6 +8209,25 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         method: "DELETE",
         query: query,
         secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags University
+     * @name GetUnivsList
+     * @request GET:/university/list
+     * @secure
+     * @response `200` `UnivsListDto` Success
+     * @response `500` `void` Internal server error
+     */
+    getUnivsList: (params: RequestParams = {}) =>
+      this.request<UnivsListDto, void>({
+        path: `/university/list`,
+        method: "GET",
+        secure: true,
+        format: "json",
         ...params,
       }),
 
@@ -7924,6 +8293,31 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     ) =>
       this.request<AddToFavoritesResDto, void>({
         path: `/university/add-to-favorite`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags University
+     * @name RemoveFromFavorite
+     * @request GET:/university/remove-from-favorite
+     * @secure
+     * @response `200` `AddToFavoritesResDto` Success
+     * @response `500` `void` Internal server error
+     */
+    removeFromFavorite: (
+      query: {
+        id: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<AddToFavoritesResDto, void>({
+        path: `/university/remove-from-favorite`,
         method: "GET",
         query: query,
         secure: true,
@@ -8312,6 +8706,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags payments
      * @name InitPayment
      * @request POST:/payments/init/{method}
      * @secure
@@ -8330,6 +8725,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags payments
      * @name ValidateAndPay
      * @request POST:/payments/validate/{method}
      * @secure
@@ -8348,22 +8744,45 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
-     * @name GetRedirectUrl
-     * @request GET:/payments/redirect
+     * @tags payments
+     * @name BuySubscription
+     * @request POST:/payments/subscription/{method}
      * @secure
-     * @response `200` `void`
+     * @response `201` `void`
      */
-    getRedirectUrl: (params: RequestParams = {}) =>
+    buySubscription: (method: string, data: BuySubscriptionDto, params: RequestParams = {}) =>
       this.request<void, any>({
-        path: `/payments/redirect`,
-        method: "GET",
+        path: `/payments/subscription/${method}`,
+        method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
     /**
      * No description
      *
+     * @tags payments
+     * @name GetRedirectUrl
+     * @request POST:/payments/redirect/{method}
+     * @secure
+     * @response `201` `void`
+     */
+    getRedirectUrl: (method: string, data: GetRedirectUrlDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/redirect/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
      * @name ClickCallback
      * @request POST:/payments/callback/click
      * @secure
@@ -8380,15 +8799,39 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @tags payments
      * @name PaymeCallback
      * @request POST:/payments/callback/payme
      * @secure
-     * @response `201` `void`
+     * @response `200` `void`
      */
     paymeCallback: (params: RequestParams = {}) =>
       this.request<void, any>({
         path: `/payments/callback/payme`,
         method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name GetPaymentPlans
+     * @request GET:/payments/plans
+     * @secure
+     * @response `default` `(PaymentPlansSchema)[]`
+     */
+    getPaymentPlans: (
+      query: {
+        currency: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<any, PaymentPlansSchema[]>({
+        path: `/payments/plans`,
+        method: "GET",
+        query: query,
         secure: true,
         ...params,
       }),

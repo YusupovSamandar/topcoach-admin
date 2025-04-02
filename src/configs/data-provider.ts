@@ -1,8 +1,8 @@
 import { DataProvider, withLifecycleCallbacks } from "react-admin";
-import { MEDIA_TAGS } from "../api/Api";
+import { MEDIA_TAGS, TABLE_NAMES } from "../api/Api";
 import { resourceToMethod } from "../api/method-requests";
 import { UploadImages } from "../api/misc";
-import { ResourceNames, ResourceValue } from "../constants";
+import { ResourceValue } from "../constants";
 import { getMediaEnumType } from "../utils/getMediaEnum";
 
 export const getDataProvider = () => {
@@ -82,7 +82,7 @@ export const getDataProvider = () => {
 
   return withLifecycleCallbacks(provider as any, [
     {
-      resource: ResourceNames.users,
+      resource: TABLE_NAMES.Users,
       beforeCreate: async (params: any) => {
         // Send formdata to api and get image metadata
         const res = await UploadImages([params.data.picture.rawFile]);
@@ -104,32 +104,36 @@ export const getDataProvider = () => {
           },
         };
       },
-      // beforeUpdate: async (params: any) => {
-      //   const newPicture =
-      //     params.data.picture.rawFile instanceof File
-      //       ? params.data.picture.rawFile
-      //       : undefined;
+      beforeUpdate: async (params: any) => {
+        const newPicture =
+          params.data.picture.rawFile instanceof File
+            ? params.data.picture.rawFile
+            : undefined;
 
-      //   // Send formdata to api and get image metadata
-      //   const res = await UploadImages([params.data.picture.rawFile]);
-      //   console.log("res", res);
-      //   // Send create
-      //   return {
-      //     ...params,
-      //     data: {
-      //       ...params.data,
-      //       picture: undefined,
-      //       profile: {
-      //         ...params.data?.profile,
-      //         media: res.map((f) => ({
-      //           type: getMediaEnumType(f.mimetype),
-      //           url: f.url,
-      //           tags: [MEDIA_TAGS.ProfilePicture],
-      //         })),
-      //       },
-      //     },
-      //   };
-      // },
+        // Send formdata to api and get image metadata
+        if (!newPicture) {
+          return params;
+        }
+
+        const res = await UploadImages([params.data.picture.rawFile]);
+        console.log("res", res);
+        // Send create
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            picture: undefined,
+            profile: {
+              ...params.data?.profile,
+              media: res.map((f) => ({
+                type: getMediaEnumType(f.mimetype),
+                url: f.url,
+                tags: [MEDIA_TAGS.ProfilePicture],
+              })),
+            },
+          },
+        };
+      },
     },
   ]);
 };

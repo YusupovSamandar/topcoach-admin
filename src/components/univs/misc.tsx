@@ -1,5 +1,5 @@
 import { Labeled, Link, useRecordContext } from "react-admin";
-import { ResourceNames } from "../../constants";
+import { TABLE_NAMES } from "../../api/Api";
 
 export const UniversityRelation = ({
   source,
@@ -10,7 +10,7 @@ export const UniversityRelation = ({
 }) => {
   const record = useRecordContext();
   const path = record?.university?.id ?? (source ? record?.[source] : null);
-  const univPage = `/${ResourceNames.universities}/${path}/show`;
+  const univPage = `/${TABLE_NAMES.Universities}/${path}/show`;
   if (!record) return null;
   return (
     <Labeled label="University">

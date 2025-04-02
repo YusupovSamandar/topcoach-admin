@@ -31,135 +31,92 @@ import HistoryEduIcon from "@mui/icons-material/HistoryEdu";
 import PostAddIcon from "@mui/icons-material/PostAdd";
 import GroupsIcon from "@mui/icons-material/Groups";
 import BlockIcon from "@mui/icons-material/Block";
+import { TABLE_NAMES } from "./api/Api";
 
-export type ResourceKey = keyof typeof ResourceNames;
-export type ResourceValue = (typeof ResourceNames)[keyof typeof ResourceNames];
-
-export const ResourceNames = {
-  users: "users",
-  contacts: "contacts",
-  mentorprofiles: "mentors",
-  profiles: "profiles",
-  resetpasswords: "reset-pw",
-  smsverify: "sms-verify",
-  socials: "social",
-  usertokens: "tokens",
-  verifications: "verifications",
-
-  universities: "universities",
-  accRates: "acceptance-rates",
-  appFees: "application-fees",
-  deadlines: "deadlines",
-  certifications: "certifications",
-  degrees: "degrees",
-  majors: "majors",
-  rankings: "rankings",
-  reqexams: "required-exams",
-  scholarships: "scholarships",
-  tuitionfees: "tuition-fees",
-  univtypes: "types",
-
-  sessions: "sessions",
-  sessioncancels: "session-cancels",
-
-  events: "events",
-  addFormResponse: "extra-form-responses",
-  additionalform: "extra-form",
-  applications: "applications",
-  calendars: "calendars",
-  essays: "essays",
-  forms: "forms",
-  useressays: "user-essays",
-
-  currencies: "currencies",
-  links: "links",
-  locations: "locations",
-  media: "media",
-  reports: "reports",
-  reviews: "reviews",
-} as const;
+export type ResourceKey = keyof typeof TABLE_NAMES;
+export type ResourceValue = (typeof TABLE_NAMES)[keyof typeof TABLE_NAMES];
 
 export const UserGroupResources = [
-  { path: ResourceNames.users, label: "Users", icon: AccountCircleIcon },
+  { path: TABLE_NAMES.Users, label: "Users", icon: AccountCircleIcon },
   {
-    path: ResourceNames.contacts,
+    path: TABLE_NAMES.Contacts,
     label: "Contacts",
     icon: PermContactCalendarIcon,
   },
-  { path: ResourceNames.profiles, label: "Profiles", icon: PersonIcon },
-  { path: ResourceNames.mentorprofiles, label: "Mentors", icon: SchoolIcon },
+  { path: TABLE_NAMES.Profiles, label: "Profiles", icon: PersonIcon },
+  { path: TABLE_NAMES.MentorProfiles, label: "Mentors", icon: SchoolIcon },
   {
-    path: ResourceNames.socials,
+    path: TABLE_NAMES.Socials,
     label: "Social Contacts",
     icon: AlternateEmailIcon,
   },
-  { path: ResourceNames.resetpasswords, label: "Reset PW", icon: LockOpenIcon },
+  { path: TABLE_NAMES.ResetPasswords, label: "Reset PW", icon: LockOpenIcon },
   {
-    path: ResourceNames.verifications,
+    path: TABLE_NAMES.UserVerifications,
     label: "Verifications",
     icon: GppGoodIcon,
   },
   {
-    path: ResourceNames.smsverify,
+    path: TABLE_NAMES.SmsVerifications,
     label: "SMS Verification",
     icon: MailLockIcon,
   },
-  { path: ResourceNames.usertokens, label: "Tokens", icon: HttpsIcon },
+  { path: TABLE_NAMES.UserTokens, label: "Tokens", icon: HttpsIcon },
 ];
 
 export const UnivGroupResources = [
-  { path: ResourceNames.universities, label: "Universities", icon: SchoolIcon },
+  { path: TABLE_NAMES.Universities, label: "Universities", icon: SchoolIcon },
   {
-    path: ResourceNames.accRates,
+    path: TABLE_NAMES.AcceptanceRates,
     label: "Acceptance Rates",
     icon: PercentIcon,
   },
   {
-    path: ResourceNames.appFees,
+    path: TABLE_NAMES.ApplicationFees,
     label: "Application Fees",
     icon: PriceChangeIcon,
   },
-  { path: ResourceNames.deadlines, label: "Deadlines", icon: AccessTimeIcon },
+  { path: TABLE_NAMES.Deadlines, label: "Deadlines", icon: AccessTimeIcon },
   {
-    path: ResourceNames.certifications,
+    path: TABLE_NAMES.Certifications,
     label: "Certifications",
     icon: WorkspacePremiumIcon,
   },
-  { path: ResourceNames.degrees, label: "Degrees", icon: AssuredWorkloadIcon },
-  { path: ResourceNames.majors, label: "Majors", icon: SchemaIcon },
-  { path: ResourceNames.rankings, label: "Rankings", icon: LowPriorityIcon },
-  { path: ResourceNames.reqexams, label: "Exams", icon: ReceiptLongIcon },
+  { path: TABLE_NAMES.Degrees, label: "Degrees", icon: AssuredWorkloadIcon },
+  { path: TABLE_NAMES.Majors, label: "Majors", icon: SchemaIcon },
+  { path: TABLE_NAMES.Rankings, label: "Rankings", icon: LowPriorityIcon },
+  { path: TABLE_NAMES.RequiredExams, label: "Exams", icon: ReceiptLongIcon },
   {
-    path: ResourceNames.scholarships,
+    path: TABLE_NAMES.Scholarships,
     label: "Scholarships",
     icon: EmojiEventsIcon,
   },
-  { path: ResourceNames.tuitionfees, label: "Tuition", icon: AttachMoneyIcon },
-  { path: ResourceNames.univtypes, label: "Types", icon: LabelIcon },
+  { path: TABLE_NAMES.TuitionFees, label: "Tuition", icon: AttachMoneyIcon },
+  { path: TABLE_NAMES.UniversityTypes, label: "Types", icon: LabelIcon },
 ];
 
 // Events
 export const EventsGroupResources = [
-  { path: ResourceNames.events, label: "Events", icon: LocalActivityIcon },
+  { path: TABLE_NAMES.Events, label: "Events", icon: LocalActivityIcon },
   {
-    path: ResourceNames.addFormResponse,
+    path: TABLE_NAMES.AdditionalEventFormsResponses,
     label: "Additional Form Responses",
     icon: NoteIcon,
   },
   {
-    path: ResourceNames.additionalform,
+    path: TABLE_NAMES.AdditionalEventForms,
     label: "Additional Forms",
     icon: PostAddIcon,
   },
   {
-    path: ResourceNames.applications,
+    path: TABLE_NAMES.Applications,
     label: "Applications",
     icon: StickyNote2Icon,
   },
-  { path: ResourceNames.essays, label: "Essays", icon: HistoryEduIcon },
-  { path: ResourceNames.forms, label: "Forms", icon: FeedIcon },
+  { path: TABLE_NAMES.Essays, label: "Essays", icon: HistoryEduIcon },
+  { path: TABLE_NAMES.EventForms, label: "Forms", icon: FeedIcon },
   {
-    path: ResourceNames.useressays,
+    path: TABLE_NAMES.UserEssays,
     label: "User Essays",
     icon: HistoryEduIcon,
   },
@@ -168,23 +125,23 @@ export const EventsGroupResources = [
 // Misc
 export const MiscGroupResources = [
   {
-    path: ResourceNames.currencies,
+    path: TABLE_NAMES.Currencies,
     label: "Currencies",
     icon: AttachMoneyIcon,
   },
-  { path: ResourceNames.links, label: "Links", icon: InsertLinkIcon },
-  { path: ResourceNames.locations, label: "Locations", icon: LocationOnIcon },
-  { path: ResourceNames.media, label: "Media", icon: ImageIcon },
-  { path: ResourceNames.reports, label: "Reports", icon: BlockIcon },
-  { path: ResourceNames.reviews, label: "Reviews", icon: ThreePIcon },
+  { path: TABLE_NAMES.Links, label: "Links", icon: InsertLinkIcon },
+  { path: TABLE_NAMES.Locations, label: "Locations", icon: LocationOnIcon },
+  { path: TABLE_NAMES.Media, label: "Media", icon: ImageIcon },
+  { path: TABLE_NAMES.Reports, label: "Reports", icon: BlockIcon },
+  { path: TABLE_NAMES.Reviews, label: "Reviews", icon: ThreePIcon },
 ];
 
 // Sessions
 export const SessionGroupResources = [
-  { path: ResourceNames.sessions, label: "Sessions", icon: GroupsIcon },
-  { path: ResourceNames.calendars, label: "Calendars", icon: TodayIcon },
+  { path: TABLE_NAMES.Sessions, label: "Sessions", icon: GroupsIcon },
+  { path: TABLE_NAMES.Calendars, label: "Calendars", icon: TodayIcon },
   {
-    path: ResourceNames.sessioncancels,
+    path: TABLE_NAMES.SessionCancels,
     label: "Cancel Reasons",
     icon: LabelIcon,
   },

@@ -6,7 +6,7 @@ import {
   useGetRecordId,
 } from "react-admin";
 import { OneToOneField } from "../../others/OneToOneField";
-import { ResourceNames } from "../../../constants";
+import { TABLE_NAMES } from "../../../api/Api";
 
 export const ContactShow = () => {
   const contactId = useGetRecordId();
@@ -14,7 +14,7 @@ export const ContactShow = () => {
     data: contact,
     isPending,
     error,
-  } = useGetOne(ResourceNames.contacts, { id: contactId as string });
+  } = useGetOne(TABLE_NAMES.Contacts, { id: contactId as string });
   if (isPending || error) return null;
 
   return (
@@ -25,7 +25,7 @@ export const ContactShow = () => {
         <TextField source="phoneNumbers" />
         <OneToOneField
           label="Socials"
-          resource={ResourceNames.socials}
+          resource={TABLE_NAMES.Socials}
           data={contact.socials}
         >
           <TextField source="instagram" />

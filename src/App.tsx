@@ -8,10 +8,10 @@ import {
   radiantDarkTheme,
 } from "react-admin";
 import { dataProvider } from "./configs/data-provider";
-import { ResourceNames } from "./constants";
 import { getAuthProvider } from "./configs/auth.provider";
 import { Layout } from "./components/others/Layout";
 import { getPages } from "./components/getPages";
+import { TABLE_NAMES } from "./api/Api";
 
 export const App = () => {
   return (
@@ -22,7 +22,7 @@ export const App = () => {
       theme={radiantLightTheme}
       darkTheme={radiantDarkTheme}
     >
-      {Object.values(ResourceNames).map((resource) => {
+      {Object.values(TABLE_NAMES).map((resource) => {
         const { list, edit, show, create } = getPages(resource);
         return (
           <Resource

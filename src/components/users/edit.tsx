@@ -1,6 +1,9 @@
 import {
   BooleanInput,
   Edit,
+  ImageField,
+  ImageInput,
+  required,
   SelectInput,
   TabbedForm,
   TextInput,
@@ -27,6 +30,14 @@ export const UserEdit = () => (
         <TextInput source="profile.name" />
         <SelectInput source="profile.role" choices={ProfileRoleSelect} />
         <BooleanInput source="profile.profileComplete" />
+        <ImageInput
+          source="picture"
+          label="Profile picture"
+          validate={[required()]}
+          accept={{ "image/*": [".png", ".jpg", ".jpeg", ".gif"] }}
+        >
+          <ImageField source="src" title="title" />
+        </ImageInput>
         {/* <ArrayInput source="resetPassword">
           <SimpleFormIterator>
             <TextInput source="id" />

@@ -5,17 +5,18 @@ import {
   Show,
   TabbedShowLayout,
   TextField,
+  TranslatableFields,
   useGetOne,
   useGetRecordId,
 } from "react-admin";
-import { ResourceNames } from "../../constants";
 import { ManyToOneList } from "../others/ManyToOneList";
 import { OneToOneField } from "../others/OneToOneField";
 import { RichTextField } from "../others/fields/RichText";
+import { TABLE_NAMES } from "../../api/Api";
 
 export const UnivShow = () => {
   const recordId = useGetRecordId();
-  const { data, isPending, error } = useGetOne(ResourceNames.universities, {
+  const { data, isPending, error } = useGetOne(TABLE_NAMES.Universities, {
     id: recordId as string,
   });
 
@@ -28,72 +29,79 @@ export const UnivShow = () => {
           <DateField source="createdAt" />
           <DateField source="updatedAt" />
           <TextField source="deletedAt" />
-          <TextField source="name" /> <TextField source="description" />
-          <TextField source="summary" /> <TextField source="notes" />
+          <TranslatableFields
+            locales={["en", "ru", "uz", "kk"]}
+            groupKey="Info-fields"
+          >
+            <TextField source="name" />
+            <TextField source="description" />
+            <TextField source="summary" />
+            <TextField source="notes" />
+          </TranslatableFields>
           <TextField source="establishedIn" />
           <ManyToOneList
             source="applicationFees"
-            resource={ResourceNames.appFees}
+            resource={TABLE_NAMES.ApplicationFees}
           >
             <NumberField source="fee" />
             <TextField source="currency.name" />
-            <TextField source="notes" />
+            <TextField source="notes.en" />
           </ManyToOneList>
           <ManyToOneList
             source="acceptanceRates"
-            resource={ResourceNames.accRates}
+            resource={TABLE_NAMES.AcceptanceRates}
           >
             <TextField source="rate" />
-            <TextField source="notes" />
+            <TextField source="notes.en" />
           </ManyToOneList>
-          <ManyToOneList source="rankings" resource={ResourceNames.rankings}>
+          <ManyToOneList source="rankings" resource={TABLE_NAMES.Rankings}>
             <TextField source="type" />
             <NumberField source="rank" />
           </ManyToOneList>
-          <ManyToOneList source="links" resource={ResourceNames.links}>
+          <ManyToOneList source="links" resource={TABLE_NAMES.Links}>
             <TextField source="name" />
             <TextField source="url" />
           </ManyToOneList>
           <OneToOneField
-            resource={ResourceNames.locations}
+            resource={TABLE_NAMES.Locations}
             data={data.location}
             label="Location"
           >
-            <TextField source="address" />
+            <TextField source="address.en" />
             <TextField source="continent" />
-            <TextField source="region" />
-            <TextField source="country" />
+            <TextField source="region.en" />
+            <TextField source="country.en" />
             <TextField source="zipcode" />
           </OneToOneField>
           <ManyToOneList
             source="universityTypes"
-            resource={ResourceNames.univtypes}
+            resource={TABLE_NAMES.UniversityTypes}
           >
-            <TextField source="name" />
+            <TextField source="name.en" />
             <TextField source="notes" />
           </ManyToOneList>
-          <ManyToOneList source="deadlines" resource={ResourceNames.deadlines}>
+          <ManyToOneList source="deadlines" resource={TABLE_NAMES.Deadlines}>
             <DateField source="date" />
-            <TextField source="name" />
+            <TextField source="name.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Contents">
           <RichTextField data={data.content} />
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Degrees">
-          <ManyToOneList source="degrees" resource={ResourceNames.degrees}>
+          <ManyToOneList source="degrees" resource={TABLE_NAMES.Degrees}>
             <TextField source="name" />
             <TextField source="description" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Majors">
-          <ManyToOneList source="majors" resource={ResourceNames.majors}>
+          <ManyToOneList source="majors" resource={TABLE_NAMES.Majors}>
             <TextField source="name" />
             <TextField source="description" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Media">
-          <ManyToOneList source="media" resource={ResourceNames.media}>
+          <ManyToOneList source="media" resource={TABLE_NAMES.Media}>
             <ImageField source="url" label="Image" />
             <TextField source="type" />
             <TextField source="url" />
@@ -102,7 +110,7 @@ export const UnivShow = () => {
         <TabbedShowLayout.Tab label="Exams">
           <ManyToOneList
             source="requiredExams"
-            resource={ResourceNames.reqexams}
+            resource={TABLE_NAMES.RequiredExams}
           >
             <TextField source="certification.name" />
             <TextField source="name" />
@@ -112,7 +120,7 @@ export const UnivShow = () => {
         <TabbedShowLayout.Tab label="Scholarships">
           <ManyToOneList
             source="scholarships"
-            resource={ResourceNames.scholarships}
+            resource={TABLE_NAMES.Scholarships}
           >
             <TextField source="type" />
             <TextField source="name" />

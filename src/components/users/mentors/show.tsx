@@ -8,11 +8,11 @@ import {
   useGetRecordId,
 } from "react-admin";
 import { MentorLevelSelect, MentorStatusSelect } from "../constants";
-import { ResourceNames } from "../../../constants";
+import { TABLE_NAMES } from "../../../api/Api";
 
 export const MentorShow = () => {
   const dataId = useGetRecordId();
-  const { data, isPending, error } = useGetOne(ResourceNames.mentorprofiles, {
+  const { isPending, error } = useGetOne(TABLE_NAMES.MentorProfiles, {
     id: dataId as string,
   });
   if (isPending || error) return null;

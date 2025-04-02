@@ -11,7 +11,6 @@ import {
   useGetOne,
   useGetRecordId,
 } from "react-admin";
-import { ResourceNames } from "../../constants";
 import { ManyToOneList } from "../others/ManyToOneList";
 import { OneToOneField } from "../others/OneToOneField";
 import {
@@ -22,6 +21,7 @@ import {
   RoleEnumSelect,
   SessionTypeSelect,
 } from "./constants";
+import { TABLE_NAMES } from "../../api/Api";
 
 export const UserShow = () => {
   const userId = useGetRecordId();
@@ -29,7 +29,7 @@ export const UserShow = () => {
     data: user,
     isPending,
     error,
-  } = useGetOne(ResourceNames.users, { id: userId as string });
+  } = useGetOne(TABLE_NAMES.Users, { id: userId as string });
   if (isPending || error) return null;
 
   return (
@@ -43,7 +43,7 @@ export const UserShow = () => {
           <SelectField source="managementRole" choices={RoleEnumSelect} />
           <OneToOneField
             label="Profile"
-            resource={ResourceNames.profiles}
+            resource={TABLE_NAMES.Profiles}
             data={user.profile}
           >
             <TextField source="name" />
@@ -53,7 +53,7 @@ export const UserShow = () => {
           </OneToOneField>
           <OneToOneField
             label="Mentor Profile"
-            resource={ResourceNames.mentorprofiles}
+            resource={TABLE_NAMES.MentorProfiles}
             data={user.mentorProfile}
           >
             <SelectField source="status" choices={MentorStatusSelect} />
@@ -63,7 +63,7 @@ export const UserShow = () => {
           </OneToOneField>
           <OneToOneField
             label="User Verification"
-            resource={ResourceNames.verifications}
+            resource={TABLE_NAMES.UserVerifications}
             data={user.verification}
           >
             <BooleanField source="emailVerified" />
@@ -71,14 +71,14 @@ export const UserShow = () => {
           </OneToOneField>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Reviews">
-          <ManyToOneList source="givenReviews" resource={ResourceNames.reviews}>
+          <ManyToOneList source="givenReviews" resource={TABLE_NAMES.Reviews}>
             {/* <TextField source="id" /> */}
             <NumberField source="rating" />
             <TextField source="summary" />
           </ManyToOneList>
           <ManyToOneList
             source="receivedReviews"
-            resource={ResourceNames.reviews}
+            resource={TABLE_NAMES.Reviews}
           >
             {/* <TextField source="id" /> */}
             <NumberField source="rating" />
@@ -86,7 +86,7 @@ export const UserShow = () => {
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Sessions">
-          <ManyToOneList source="sessions" resource={ResourceNames.sessions}>
+          <ManyToOneList source="sessions" resource={TABLE_NAMES.Sessions}>
             {/* <TextField source="id" /> */}
             <SelectField source="type" choices={SessionTypeSelect} />
             <DateField source="date" />
@@ -103,7 +103,7 @@ export const UserShow = () => {
           </ManyToOneList>
           <ManyToOneList
             source="joinedSessions"
-            resource={ResourceNames.sessions}
+            resource={TABLE_NAMES.Sessions}
           >
             {/* <TextField source="id" /> */}
             <SelectField source="type" choices={SessionTypeSelect} />
@@ -124,7 +124,7 @@ export const UserShow = () => {
         <TabbedShowLayout.Tab label="Applications">
           <ManyToOneList
             source="applications"
-            resource={ResourceNames.applications}
+            resource={TABLE_NAMES.Applications}
           >
             {/* <TextField source="id" /> */}
             <SelectField source="status" choices={ApplicationStatusSelect} />
@@ -147,14 +147,14 @@ export const UserShow = () => {
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Reports">
-          <ManyToOneList source="reports" resource={ResourceNames.reports}>
+          <ManyToOneList source="reports" resource={TABLE_NAMES.Reports}>
             {/* <TextField source="id" /> */}
             <TextField source="comment" />
             <TextField source="reasons" />
           </ManyToOneList>
           <ManyToOneList
             source="receivedReports"
-            resource={ResourceNames.reports}
+            resource={TABLE_NAMES.Reports}
           >
             {/* <TextField source="id" /> */}
             <TextField source="comment" />
@@ -165,7 +165,7 @@ export const UserShow = () => {
       {/* <SimpleShowLayout> */}
       {/* <OneToOneField
           label="User Tokens"
-          resource={ResourceNames.usertokens}
+          resource={TABLE_NAMES.usertokens}
           data={user.userTokens}
         >
           <TextField source="id" />
@@ -173,7 +173,7 @@ export const UserShow = () => {
 
       {/* <ManyToOneList
           source="resetPasswords"
-          resource={ResourceNames.resetpasswords}
+          resource={TABLE_NAMES.resetpasswords}
         >
           <TextField source="id" />
           <TextField source="token" />

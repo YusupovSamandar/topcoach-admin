@@ -5,10 +5,10 @@ import { DateFieldFormatted } from "../others/fields/DateField";
 export const UnivList = () => (
   <ListWrapper>
     <TextField source="id" aria-readonly />
-    <TextField source="name" />
-    <TextField source="description" />
-    <TextField source="summary" />
-    <TextField source="notes" />
+    <TextField source="name.en" />
+    <TextField source="description.en" />
+    <TextField source="summary.en" />
+    <TextField source="notes.en" />
     <TextField source="establishedIn" />
     <DateFieldFormatted source="createdAt" />
     <DateFieldFormatted source="updatedAt" />
