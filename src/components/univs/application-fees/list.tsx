@@ -12,6 +12,6 @@ export const ApplicationFeeList = () => (
       render={(record) => `${record?.currency?.symbol ?? ""} ${record.fee}`}
     />
 
-    <TextField source="notes" />
+    <TextField source="notes.en" />
   </ListWrapper>
 );

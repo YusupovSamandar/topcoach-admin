@@ -8,7 +8,7 @@ export const ScholarshipList = () => (
     <DateField source="updatedAt" />
     <TextField source="deletedAt" />
     <TextField source="type" />
-    <TextField source="name" />
+    <TextField source="name.en" />
     <UrlField source="url" />
   </ListWrapper>
 );

@@ -1,6 +1,4 @@
 import {
-  ArrayField,
-  Datagrid,
   DateField,
   NumberField,
   Show,
@@ -9,6 +7,8 @@ import {
   TranslatableFields,
 } from "react-admin";
 import { localesList } from "../../constants";
+import { ManyToOneList } from "../others/ManyToOneList";
+import { TABLE_NAMES } from "../../api/Api";
 
 export const EventShow = () => (
   <Show>
@@ -26,21 +26,21 @@ export const EventShow = () => (
       <DateField source="deadline" />
       <NumberField source="price" />
       <DateField source="applicationStartDate" />
-      <NumberField source="content.time" />
-      <TextField source="locations" />
-      <ArrayField source="essays">
-        <Datagrid>
-          <TextField source="id" />
-          <DateField source="createdAt" />
-          <DateField source="updatedAt" />
-          <TextField source="deletedAt" />
-          <TextField source="title" />
-          <NumberField source="maxWordLimit" />
-          <TextField source="userEssays" />
-        </Datagrid>
-      </ArrayField>
+      <ManyToOneList source="essays" resource={TABLE_NAMES.Essays}>
+        <TextField source="id" />
+        <DateField source="createdAt" />
+        <DateField source="updatedAt" />
+        <TextField source="deletedAt" />
+        <TextField source="title" />
+        <NumberField source="maxWordLimit" />
+        <TextField source="userEssays" />
+      </ManyToOneList>
       <TextField source="form.id" />
-      <TextField source="applications" />
+      <ManyToOneList source="applications" resource={TABLE_NAMES.Applications}>
+        <TextField source="fullName" />
+        <TextField source="primaryPhoneNumber" />
+        <TextField source="email" />
+      </ManyToOneList>
     </SimpleShowLayout>
   </Show>
 );

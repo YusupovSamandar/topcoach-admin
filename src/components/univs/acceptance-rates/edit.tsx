@@ -4,7 +4,9 @@ import {
   NumberInput,
   SimpleForm,
   TextInput,
+  TranslatableInputs,
 } from "react-admin";
+import { localesList } from "../../../constants";
 
 export const AcceptanceRateEdit = () => (
   <Edit>
@@ -14,7 +16,9 @@ export const AcceptanceRateEdit = () => (
       <DateInput source="updatedAt" />
       <TextInput source="deletedAt" />
       <NumberInput source="rate" />
-      <TextInput source="notes" />
+      <TranslatableInputs locales={localesList}>
+        <TextInput source="notes" />
+      </TranslatableInputs>
     </SimpleForm>
   </Edit>
 );

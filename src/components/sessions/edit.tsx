@@ -3,38 +3,32 @@ import {
   DateInput,
   Edit,
   NumberInput,
+  SelectInput,
   SimpleForm,
   SimpleFormIterator,
   TextInput,
 } from "react-admin";
+import { SessionTypesSelect } from "../users/constants";
 
 export const SessionEdit = () => (
   <Edit>
     <SimpleForm>
-      <TextInput source="id" />
-      <DateInput source="createdAt" />
-      <DateInput source="updatedAt" />
-      <TextInput source="deletedAt" />
-      <TextInput source="type" />
+      <TextInput source="id" readOnly />
+      <DateInput source="createdAt" readOnly />
+      <DateInput source="updatedAt" readOnly />
+      <TextInput source="deletedAt" readOnly />
+      <SelectInput source="type" choices={SessionTypesSelect} />
       <DateInput source="date" />
       <NumberInput source="maxParticipants" />
-      <TextInput source="cancelStatus.id" />
+      <TextInput source="cancelStatus.id" readOnly />
       <TextInput source="media" />
       <TextInput source="mentor" />
       <ArrayInput source="participants">
         <SimpleFormIterator>
-          <TextInput source="id" />
-          <DateInput source="createdAt" />
-          <DateInput source="updatedAt" />
-          <TextInput source="deletedAt" />
+          <TextInput source="id" readOnly />
           <TextInput source="email" />
-          <TextInput source="loginMethod" />
-          <TextInput source="phoneNumber" />
-          <TextInput source="managementRole" />
         </SimpleFormIterator>
       </ArrayInput>
-      <TextInput source="reviews" />
-      <TextInput source="calendarInfo" />
     </SimpleForm>
   </Edit>
 );

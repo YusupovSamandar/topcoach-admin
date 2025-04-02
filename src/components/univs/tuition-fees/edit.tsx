@@ -9,13 +9,13 @@ import {
 export const TuitionFeeEdit = () => (
   <Edit>
     <SimpleForm>
-      <TextInput source="id" />
-      <DateInput source="createdAt" />
-      <DateInput source="updatedAt" />
-      <TextInput source="deletedAt" />
+      <TextInput source="id" readOnly />
+      <DateInput source="createdAt" readOnly />
+      <DateInput source="updatedAt" readOnly />
+      <TextInput source="deletedAt" readOnly />
       <NumberInput source="fee" />
       <TextInput source="notes" />
-      <TextInput source="currency.id" />
+      <TextInput source="currency.id" readOnly />
     </SimpleForm>
   </Edit>
 );

@@ -287,6 +287,19 @@ export interface TuitionFeesSchema {
   currency: object;
 }
 
+export enum RankEnum {
+  QS = "QS",
+  THE = "THE",
+  ARWU = "ARWU",
+  USNWR = "USNWR",
+  CWUR = "CWUR",
+  NTU = "NTU",
+  URAP = "URAP",
+  Leiden = "Leiden",
+  SCImago = "SCImago",
+  RUR = "RUR",
+}
+
 export interface RankingsSchema {
   id: string;
   /** @format date-time */
@@ -295,7 +308,7 @@ export interface RankingsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  type: string;
+  type: RankEnum;
   rank: number;
 }
 
@@ -892,6 +905,14 @@ export interface AdditionalEventFormsResponsesSchema {
   multipleValues: string[];
 }
 
+export enum EventInputTypeEnum {
+  Text = "Text",
+  File = "File",
+  Date = "Date",
+  MultipleChoice = "multipleChoice",
+  SingleChoice = "singleChoice",
+}
+
 export interface AdditionalEventFormsSchema {
   id: string;
   /** @format date-time */
@@ -901,7 +922,7 @@ export interface AdditionalEventFormsSchema {
   /** @format date-time */
   deletedAt: string;
   label: string;
-  inputType: string;
+  inputType: EventInputTypeEnum;
   options: string[];
 }
 

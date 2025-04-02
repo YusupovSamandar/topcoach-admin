@@ -7,7 +7,7 @@ export const UnivTypeList = () => (
     <DateField source="createdAt" />
     <DateField source="updatedAt" />
     <TextField source="deletedAt" />
-    <TextField source="name" />
-    <TextField source="notes" />
+    <TextField source="name.en" />
+    <TextField source="notes.en" />
   </ListWrapper>
 );

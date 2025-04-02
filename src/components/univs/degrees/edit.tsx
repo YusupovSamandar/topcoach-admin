@@ -1,4 +1,11 @@
-import { DateInput, Edit, SimpleForm, TextInput } from "react-admin";
+import {
+  DateInput,
+  Edit,
+  SimpleForm,
+  TextInput,
+  TranslatableInputs,
+} from "react-admin";
+import { localesList } from "../../../constants";
 
 export const DegreeEdit = () => (
   <Edit>
@@ -7,8 +14,10 @@ export const DegreeEdit = () => (
       <DateInput source="createdAt" />
       <DateInput source="updatedAt" />
       <TextInput source="deletedAt" />
-      <TextInput source="name" />
-      <TextInput source="description" />
+      <TranslatableInputs locales={localesList}>
+        <TextInput source="name" />
+        <TextInput source="description" />
+      </TranslatableInputs>
     </SimpleForm>
   </Edit>
 );

@@ -1,14 +1,23 @@
-import { DateInput, Edit, SimpleForm, TextInput } from "react-admin";
+import {
+  DateInput,
+  Edit,
+  SimpleForm,
+  TextInput,
+  TranslatableInputs,
+} from "react-admin";
+import { localesList } from "../../../constants";
 
 export const RequiredExamEdit = () => (
   <Edit>
     <SimpleForm>
-      <TextInput source="id" />
-      <DateInput source="createdAt" />
-      <DateInput source="updatedAt" />
-      <TextInput source="deletedAt" />
+      <TextInput source="id" readOnly />
+      <DateInput source="createdAt" readOnly />
+      <DateInput source="updatedAt" readOnly />
+      <TextInput source="deletedAt" readOnly />
       <TextInput source="name" />
-      <TextInput source="description" />
+      <TranslatableInputs locales={localesList}>
+        <TextInput source="description" />
+      </TranslatableInputs>
     </SimpleForm>
   </Edit>
 );

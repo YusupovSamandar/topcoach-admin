@@ -8,6 +8,6 @@ export const DeadlineList = () => (
     <DateField source="updatedAt" />
     <TextField source="deletedAt" />
     <DateField source="date" />
-    <TextField source="name" />
+    <TextField source="name.en" />
   </ListWrapper>
 );

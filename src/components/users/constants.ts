@@ -1,12 +1,15 @@
 import {
   ApplicationStatusEnum,
   ContinentsEnum,
+  EventInputTypeEnum,
   LoginMethod,
   MEDIA_TAGS,
   MediaEnum,
   MentorExperienceLevel,
   MentorProfileStatusEnum,
+  RankEnum,
   RoleEnum,
+  ScholarshipsTypesEnum,
   SessionTypeEnum,
   UserRole,
 } from "../../api/Api";
@@ -22,6 +25,10 @@ export const transformToEnumSelect = (enumObj: Record<string, any>) =>
 export const RoleEnumSelect = transformToEnumSelect(RoleEnum);
 export const LoginMethodSelect = transformToEnumSelect(LoginMethod);
 export const ProfileRoleSelect = transformToEnumSelect(UserRole);
+export const SessionTypesSelect = transformToEnumSelect(SessionTypeEnum);
+export const UnivRankSelect = transformToEnumSelect(RankEnum);
+export const ScholarshipsSelect = transformToEnumSelect(ScholarshipsTypesEnum);
+export const EventInputTypeSelect = transformToEnumSelect(EventInputTypeEnum);
 export const MentorStatusSelect = transformToEnumSelect(
   MentorProfileStatusEnum,
 );

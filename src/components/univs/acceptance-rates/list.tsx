@@ -8,6 +8,6 @@ export const AcceptanceRateList = () => (
     <DateField source="updatedAt" />
     <TextField source="deletedAt" />
     <FunctionField source="rate" render={(record) => `${record.rate} %`} />
-    <TextField source="notes" />
+    <TextField source="notes.en" />
   </ListWrapper>
 );

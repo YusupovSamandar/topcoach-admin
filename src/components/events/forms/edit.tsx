@@ -2,29 +2,35 @@ import {
   ArrayInput,
   DateInput,
   Edit,
+  SelectInput,
   SimpleForm,
   SimpleFormIterator,
   TextInput,
 } from "react-admin";
+import { EventInputTypeSelect } from "../../users/constants";
 export const EventFormEdit = () => (
   <Edit>
-    {" "}
     <SimpleForm>
-      {" "}
-      <TextInput source="id" /> <DateInput source="createdAt" />{" "}
-      <DateInput source="updatedAt" /> <TextInput source="deletedAt" />{" "}
-      <TextInput source="event.id" />{" "}
+      <TextInput source="id" readOnly />
+      <DateInput source="createdAt" readOnly />
+      <DateInput source="updatedAt" readOnly />
+      <TextInput source="deletedAt" readOnly />
+      <TextInput source="event.id" />
       <ArrayInput source="additionalForms">
         <SimpleFormIterator>
-          <TextInput source="id" />
-          <DateInput source="createdAt" />
-          <DateInput source="updatedAt" />
-          <TextInput source="deletedAt" />
           <TextInput source="label" />
-          <TextInput source="inputType" />
-          <TextInput source="options" />
+          <SelectInput source="inputType" choices={EventInputTypeSelect} />
+          <TextInput
+            source="options"
+            required={false}
+            helperText="Enter comma-separated values if you choose Multiple Choice above (e.g., 'option1,option2,option3')"
+            parse={(value) =>
+              value ? value.split(",").map((item: any) => item.trim()) : []
+            }
+            format={(value) => (Array.isArray(value) ? value.join(", ") : "")}
+          />
         </SimpleFormIterator>
-      </ArrayInput>{" "}
-    </SimpleForm>{" "}
+      </ArrayInput>
+    </SimpleForm>
   </Edit>
 );

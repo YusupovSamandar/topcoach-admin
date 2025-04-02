@@ -90,14 +90,14 @@ export const UnivShow = () => {
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Degrees">
           <ManyToOneList source="degrees" resource={TABLE_NAMES.Degrees}>
-            <TextField source="name" />
-            <TextField source="description" />
+            <TextField source="name.en" />
+            <TextField source="description.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Majors">
           <ManyToOneList source="majors" resource={TABLE_NAMES.Majors}>
-            <TextField source="name" />
-            <TextField source="description" />
+            <TextField source="name.en" />
+            <TextField source="description.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Media">
@@ -114,7 +114,7 @@ export const UnivShow = () => {
           >
             <TextField source="certification.name" />
             <TextField source="name" />
-            <TextField source="description" />
+            <TextField source="description.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Scholarships">
@@ -123,7 +123,7 @@ export const UnivShow = () => {
             resource={TABLE_NAMES.Scholarships}
           >
             <TextField source="type" />
-            <TextField source="name" />
+            <TextField source="name.en" />
             <TextField source="url" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>

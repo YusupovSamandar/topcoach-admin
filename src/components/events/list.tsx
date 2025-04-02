@@ -16,15 +16,13 @@ export const EventList = () => (
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
-      <TextField source="title" />
-      <TextField source="summary" />
+      <TextField source="title.en" />
+      <TextField source="summary.en" />
       <DateField source="startDate" />
       <DateField source="endDate" />
       <DateField source="deadline" />
       <NumberField source="price" />
       <DateField source="applicationStartDate" />
-      <NumberField source="content.time" />
-      <TextField source="locations" />
       <ArrayField source="essays">
         <SingleFieldList>
           <ChipField source="id" />
