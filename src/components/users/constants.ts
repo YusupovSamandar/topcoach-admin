@@ -7,6 +7,7 @@ import {
   MediaEnum,
   MentorExperienceLevel,
   MentorProfileStatusEnum,
+  PaymentPlanTypeEnum,
   RankEnum,
   RoleEnum,
   ScholarshipsTypesEnum,
@@ -28,6 +29,7 @@ export const ProfileRoleSelect = transformToEnumSelect(UserRole);
 export const SessionTypesSelect = transformToEnumSelect(SessionTypeEnum);
 export const UnivRankSelect = transformToEnumSelect(RankEnum);
 export const ScholarshipsSelect = transformToEnumSelect(ScholarshipsTypesEnum);
+export const PaymentPlanTypeSelect = transformToEnumSelect(PaymentPlanTypeEnum);
 export const EventInputTypeSelect = transformToEnumSelect(EventInputTypeEnum);
 export const MentorStatusSelect = transformToEnumSelect(
   MentorProfileStatusEnum,

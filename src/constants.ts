@@ -148,6 +148,13 @@ export const SessionGroupResources = [
     icon: LabelIcon,
   },
 ];
+export const PaymentGroupResources = [
+  {
+    path: TABLE_NAMES.PaymentPlans,
+    label: "Payment Plans",
+    icon: PriceChangeIcon,
+  },
+];
 
 export const ResourceGroups = [
   { label: "Users", resources: UserGroupResources },
@@ -155,4 +162,5 @@ export const ResourceGroups = [
   { label: "Sessions", resources: SessionGroupResources },
   { label: "Events", resources: EventsGroupResources },
   { label: "Misc", resources: MiscGroupResources },
+  { label: "Payments", resources: PaymentGroupResources },
 ];

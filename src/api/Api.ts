@@ -570,6 +570,7 @@ export interface UsersSchema {
   email: string;
   loginMethod: LoginMethod;
   phoneNumber?: string | null;
+  aiSearchLimit: number;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -654,6 +655,7 @@ export interface GetMeResDto {
   email: string;
   loginMethod: LoginMethod;
   phoneNumber?: string | null;
+  aiSearchLimit: number;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -891,6 +893,32 @@ export interface PartialTypeClass {
   updatedAt?: string;
   /** @format date-time */
   deletedAt?: string;
+  /** Multilingual content (display value) */
+  title?: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  subtitle?: string | null | TranslationDto;
+  /** @format date-time */
+  publishedDate?: string;
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content?:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
+  media?: any[][];
 }
 
 export interface AdditionalEventFormsResponsesSchema {
@@ -1152,6 +1180,7 @@ export interface CreateUserDto {
   email: string;
   loginMethod: LoginMethod;
   phoneNumber?: string | null;
+  aiSearchLimit: number;
   profile: ProfilesSchema;
   managementRole: RoleEnum;
   mentorProfile: MentorProfilesSchema;
@@ -1183,6 +1212,7 @@ export interface UpdateUsersDto {
   email?: string;
   loginMethod?: LoginMethod;
   phoneNumber?: string | null;
+  aiSearchLimit?: number;
   profile?: ProfilesSchema;
   managementRole?: RoleEnum;
   mentorProfile?: MentorProfilesSchema;
@@ -1201,6 +1231,69 @@ export interface UpdateUsersDto {
   mentorBookings?: BookingsSchema[];
   billingCards?: BillingCardsSchema[];
   selectedUniversities?: UniversitiesSchema[];
+}
+
+export enum PaymentPlanTypeEnum {
+  Individual30M = "individual30m",
+  Individual60M = "individual60m",
+  FullGuidence = "fullGuidence",
+  Intensive = "intensive",
+}
+
+export interface PaymentPlansSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  minutes: number;
+  type: PaymentPlanTypeEnum;
+  prices: {
+    junior?: number;
+    senior?: number;
+    expert?: number;
+  };
+  aiSearchCount: number;
+  currency: object;
+  bookings: BookingsSchema[];
+}
+
+export interface BlogsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  /** Multilingual content (display value) */
+  title: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  subtitle: string | null | TranslationDto;
+  /** @format date-time */
+  publishedDate: string;
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
+  media: any[][];
 }
 
 export interface CreateSessionDto {
@@ -1403,30 +1496,8 @@ export interface GetRedirectUrlDto {
   mentorId: string;
 }
 
-export enum PaymentPlanTypeEnum {
-  Individual30M = "individual30m",
-  Individual60M = "individual60m",
-  FullGuidence = "fullGuidence",
-  Intensive = "intensive",
-}
-
-export interface PaymentPlansSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  minutes: number;
-  type: PaymentPlanTypeEnum;
-  prices: {
-    junior?: number;
-    senior?: number;
-    expert?: number;
-  };
-  currency: object;
-  bookings: BookingsSchema[];
+export interface GetPaymentStatusDto {
+  paymentId: string;
 }
 
 export enum MediaRelationName {
@@ -7911,6 +7982,602 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         secure: true,
         ...params,
       }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
+     * @name Payments
+     * @request GET:/admin/payments
+     * @secure
+     * @response `200` `void`
+     */
+    payments: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/payments`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
+     * @name PaymentsCreate
+     * @request POST:/admin/payments
+     * @secure
+     * @response `201` `void`
+     */
+    paymentsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/payments`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
+     * @name PaymentsBulkUpdate
+     * @request PUT:/admin/payments
+     * @secure
+     * @response `200` `void`
+     */
+    paymentsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/payments`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
+     * @name PaymentsRemoveBatch
+     * @request DELETE:/admin/payments
+     * @secure
+     * @response `200` `void`
+     */
+    paymentsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/payments`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
+     * @name PaymentssUpdate
+     * @request PUT:/admin/payments/{id}
+     * @secure
+     * @response `default` `PaymentsSchema`
+     */
+    paymentssUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, PaymentsSchema>({
+        path: `/admin/payments/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
+     * @name PaymentsFindOne
+     * @request GET:/admin/payments/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    paymentsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/payments/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
+     * @name PaymentsRemove
+     * @request DELETE:/admin/payments/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    paymentsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/payments/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
+     * @name Paymentplans
+     * @request GET:/admin/paymentPlans
+     * @secure
+     * @response `200` `void`
+     */
+    paymentplans: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/paymentPlans`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
+     * @name PaymentplansCreate
+     * @request POST:/admin/paymentPlans
+     * @secure
+     * @response `201` `void`
+     */
+    paymentplansCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/paymentPlans`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
+     * @name PaymentplansBulkUpdate
+     * @request PUT:/admin/paymentPlans
+     * @secure
+     * @response `200` `void`
+     */
+    paymentplansBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/paymentPlans`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
+     * @name PaymentplansRemoveBatch
+     * @request DELETE:/admin/paymentPlans
+     * @secure
+     * @response `200` `void`
+     */
+    paymentplansRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/paymentPlans`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
+     * @name PaymentPlansUpdate
+     * @request PUT:/admin/paymentPlans/{id}
+     * @secure
+     * @response `default` `PaymentPlansSchema`
+     */
+    paymentPlansUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, PaymentPlansSchema>({
+        path: `/admin/paymentPlans/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
+     * @name PaymentplansFindOne
+     * @request GET:/admin/paymentPlans/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    paymentplansFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/paymentPlans/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
+     * @name PaymentplansRemove
+     * @request DELETE:/admin/paymentPlans/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    paymentplansRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/paymentPlans/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-bookings
+     * @name Bookings
+     * @request GET:/admin/bookings
+     * @secure
+     * @response `200` `void`
+     */
+    bookings: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/bookings`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-bookings
+     * @name BookingsCreate
+     * @request POST:/admin/bookings
+     * @secure
+     * @response `201` `void`
+     */
+    bookingsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/bookings`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-bookings
+     * @name BookingsBulkUpdate
+     * @request PUT:/admin/bookings
+     * @secure
+     * @response `200` `void`
+     */
+    bookingsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/bookings`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-bookings
+     * @name BookingsRemoveBatch
+     * @request DELETE:/admin/bookings
+     * @secure
+     * @response `200` `void`
+     */
+    bookingsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/bookings`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-bookings
+     * @name BookingsUpdate
+     * @request PUT:/admin/bookings/{id}
+     * @secure
+     * @response `default` `BookingsSchema`
+     */
+    bookingsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, BookingsSchema>({
+        path: `/admin/bookings/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-bookings
+     * @name BookingsFindOne
+     * @request GET:/admin/bookings/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    bookingsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/bookings/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-bookings
+     * @name BookingsRemove
+     * @request DELETE:/admin/bookings/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    bookingsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/bookings/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-blogs
+     * @name Blogs
+     * @request GET:/admin/blogs
+     * @secure
+     * @response `200` `void`
+     */
+    blogs: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/blogs`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-blogs
+     * @name BlogsCreate
+     * @request POST:/admin/blogs
+     * @secure
+     * @response `201` `void`
+     */
+    blogsCreate: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/blogs`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-blogs
+     * @name BlogsBulkUpdate
+     * @request PUT:/admin/blogs
+     * @secure
+     * @response `200` `void`
+     */
+    blogsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/blogs`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-blogs
+     * @name BlogsRemoveBatch
+     * @request DELETE:/admin/blogs
+     * @secure
+     * @response `200` `void`
+     */
+    blogsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/blogs`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-blogs
+     * @name BlogsUpdate
+     * @request PUT:/admin/blogs/{id}
+     * @secure
+     * @response `default` `BlogsSchema`
+     */
+    blogsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, BlogsSchema>({
+        path: `/admin/blogs/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-blogs
+     * @name BlogsFindOne
+     * @request GET:/admin/blogs/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    blogsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/blogs/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-blogs
+     * @name BlogsRemove
+     * @request DELETE:/admin/blogs/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    blogsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/blogs/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
   };
   sessions = {
     /**
@@ -8871,6 +9538,25 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         method: "GET",
         query: query,
         secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name CheckPaymentStatus
+     * @request POST:/payments/status/check
+     * @secure
+     * @response `201` `void`
+     */
+    checkPaymentStatus: (data: GetPaymentStatusDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/status/check`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
         ...params,
       }),
   };

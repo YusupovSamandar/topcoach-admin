@@ -70,6 +70,9 @@ import {
   ReviewEdit,
   MediaList,
 } from "./misc";
+import { PaymentPlanShow } from "./payments/detail";
+import { PaymentPlanEdit } from "./payments/edit";
+import { PaymentPlanList } from "./payments/list";
 import {
   SessionList,
   SessionShow,
@@ -247,6 +250,14 @@ export const getPages = (resource: ResourceValue) => {
       return { list: ReportList, show: ReportShow, edit: ReportEdit };
     case "reviews":
       return { list: ReviewList, show: ReviewShow, edit: ReviewEdit };
+
+    // Payments
+    case TABLE_NAMES.PaymentPlans:
+      return {
+        list: PaymentPlanList,
+        show: PaymentPlanShow,
+        edit: PaymentPlanEdit,
+      };
 
     default:
       return { list: null, show: null, edit: null };
