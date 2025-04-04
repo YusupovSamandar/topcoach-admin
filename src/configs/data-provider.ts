@@ -139,7 +139,7 @@ export const getDataProvider = () => {
       resource: TABLE_NAMES.Universities,
       beforeUpdate: async (params: any) => {
         const newPicture =
-          params.data.picture.rawFile instanceof File
+          params.data.picture?.rawFile instanceof File
             ? params.data.picture.rawFile
             : undefined;
 
