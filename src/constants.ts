@@ -136,6 +136,26 @@ export const MiscGroupResources = [
   { path: TABLE_NAMES.Media, label: "Media", icon: ImageIcon },
   { path: TABLE_NAMES.Reports, label: "Reports", icon: BlockIcon },
   { path: TABLE_NAMES.Reviews, label: "Reviews", icon: ThreePIcon },
+  { path: TABLE_NAMES.Blogs, label: "Blogs", icon: ThreePIcon },
+];
+
+// Payments
+export const PaymentGroupResources = [
+  {
+    path: TABLE_NAMES.Payments,
+    label: "Payments",
+    icon: AttachMoneyIcon,
+  },
+  {
+    path: TABLE_NAMES.PaymentPlans,
+    label: "Payment Plans",
+    icon: AttachMoneyIcon,
+  },
+  {
+    path: TABLE_NAMES.Bookings,
+    label: "Bookings",
+    icon: AttachMoneyIcon,
+  },
 ];
 
 // Sessions
@@ -154,5 +174,6 @@ export const ResourceGroups = [
   { label: "Universities", resources: UnivGroupResources },
   { label: "Sessions", resources: SessionGroupResources },
   { label: "Events", resources: EventsGroupResources },
+  { label: "Payments", resources: PaymentGroupResources },
   { label: "Misc", resources: MiscGroupResources },
 ];

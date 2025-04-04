@@ -1,3 +1,4 @@
+import { ListGuesser, ShowGuesser } from "react-admin";
 import {
   ContactEdit,
   ContactList,
@@ -122,7 +123,7 @@ import { SmsVerifyShow } from "./users/verifications/sms/show";
 
 export const getPages = (resource: ResourceValue) => {
   switch (resource) {
-    case "users":
+    case TABLE_NAMES.Users:
       return {
         list: UserList,
         show: UserShow,
@@ -130,11 +131,11 @@ export const getPages = (resource: ResourceValue) => {
         create: CreateUser,
       };
 
-    case "contacts":
+    case TABLE_NAMES.Contacts:
       return { list: ContactList, show: ContactShow, edit: ContactEdit };
     case TABLE_NAMES.MentorProfiles:
       return { list: MentorList, show: MentorShow, edit: MentorEdit };
-    case "profiles":
+    case TABLE_NAMES.Profiles:
       return { list: ProfileList, show: ProfileShow, edit: ProfileEdit };
     case TABLE_NAMES.ResetPasswords:
       return { list: ResetPwList, show: ResetPwShow, edit: ResetPwEdit };
@@ -151,47 +152,47 @@ export const getPages = (resource: ResourceValue) => {
         edit: VerificationEdit,
       };
     // univs
-    case "universities":
+    case TABLE_NAMES.Universities:
       return { list: UnivList, show: UnivShow, edit: UnivEdit };
-    case "acceptance_rates":
+    case TABLE_NAMES.AcceptanceRates:
       return {
         list: AcceptanceRateList,
         show: AcceptanceRateShow,
         edit: AcceptanceRateEdit,
       };
-    case "application_fees":
+    case TABLE_NAMES.ApplicationFees:
       return {
         list: ApplicationFeeList,
         show: ApplicationFeeShow,
         edit: ApplicationFeeEdit,
       };
-    case "deadlines":
+    case TABLE_NAMES.Deadlines:
       return { list: DeadlineList, show: DeadlineShow, edit: DeadlineEdit };
-    case "certifications":
+    case TABLE_NAMES.Certifications:
       return {
         list: CertificationList,
         show: CertificationShow,
         edit: CertificationEdit,
       };
-    case "degrees":
+    case TABLE_NAMES.Degrees:
       return { list: DegreeList, show: DegreeShow, edit: DegreeEdit };
-    case "majors":
+    case TABLE_NAMES.Majors:
       return { list: MajorList, show: MajorShow, edit: MajorEdit };
-    case "rankings":
+    case TABLE_NAMES.Rankings:
       return { list: RankingList, show: RankingShow, edit: RankingEdit };
-    case "required_exams":
+    case TABLE_NAMES.RequiredExams:
       return {
         list: RequiredExamList,
         show: RequiredExamShow,
         edit: RequiredExamEdit,
       };
-    case "scholarships":
+    case TABLE_NAMES.Scholarships:
       return {
         list: ScholarshipList,
         show: ScholarshipShow,
         edit: ScholarshipEdit,
       };
-    case "tuition_fees":
+    case TABLE_NAMES.TuitionFees:
       return {
         list: TuitionFeeList,
         show: TuitionFeeShow,
@@ -201,7 +202,7 @@ export const getPages = (resource: ResourceValue) => {
       return { list: UnivTypeList, show: UnivTypeShow, edit: UnivTypeEdit };
 
     // sesisons
-    case "sessions":
+    case TABLE_NAMES.Sessions:
       return { list: SessionList, show: SessionShow, edit: SessionEdit };
     case TABLE_NAMES.SessionCancels:
       return {
@@ -211,7 +212,7 @@ export const getPages = (resource: ResourceValue) => {
       };
 
     // events
-    case "events":
+    case TABLE_NAMES.Events:
       return { list: EventList, show: EventShow, edit: EventEdit };
     case TABLE_NAMES.AdditionalEventFormsResponses:
       return {
@@ -221,13 +222,13 @@ export const getPages = (resource: ResourceValue) => {
       };
     case TABLE_NAMES.AdditionalEventForms:
       return { list: ExtraFormList, show: ExtraFormShow, edit: ExtraFormEdit };
-    case "applications":
+    case TABLE_NAMES.Applications:
       return {
         list: ApplicationList,
         show: ApplicationShow,
         edit: ApplicationEdit,
       };
-    case "essays":
+    case TABLE_NAMES.Essays:
       return { list: EssayList, show: EssayShow, edit: EssayEdit };
     case TABLE_NAMES.EventForms:
       return { list: EventFormList, show: EventFormShow, edit: EventFormEdit };
@@ -235,19 +236,47 @@ export const getPages = (resource: ResourceValue) => {
       return { list: UserEssayList, show: UserEssayShow, edit: UserEssayEdit };
 
     // misc
-    case "currencies":
+    case TABLE_NAMES.Currencies:
       return { list: CurrencyList, show: CurrencyShow, edit: CurrencyEdit };
-    case "links":
+    case TABLE_NAMES.Links:
       return { list: LinkList, show: LinkShow, edit: LinkEdit };
-    case "locations":
+    case TABLE_NAMES.Locations:
       return { list: LocationList, show: LocationShow, edit: LocationEdit };
-    case "media":
+    case TABLE_NAMES.Media:
       return { list: MediaList, show: MediaShow, edit: MediaEdit };
-    case "reports":
+    case TABLE_NAMES.Reports:
       return { list: ReportList, show: ReportShow, edit: ReportEdit };
-    case "reviews":
+    case TABLE_NAMES.Reviews:
       return { list: ReviewList, show: ReviewShow, edit: ReviewEdit };
 
+    case TABLE_NAMES.Payments:
+      return {
+        list: ListGuesser,
+        show: ShowGuesser,
+        edit: null,
+        create: null,
+      };
+    case TABLE_NAMES.PaymentPlans:
+      return {
+        list: ListGuesser,
+        show: ShowGuesser,
+        edit: null,
+        create: null,
+      };
+    case TABLE_NAMES.Bookings:
+      return {
+        list: ListGuesser,
+        show: ShowGuesser,
+        edit: null,
+        create: null,
+      };
+    case TABLE_NAMES.Blogs:
+      return {
+        list: ListGuesser,
+        show: ShowGuesser,
+        edit: null,
+        create: null,
+      };
     default:
       return { list: null, show: null, edit: null };
   }
