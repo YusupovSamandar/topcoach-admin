@@ -1,16 +1,26 @@
-import { Datagrid, DateField, List, NumberField, TextField } from "react-admin";
+import {
+  Datagrid,
+  DateField,
+  List,
+  NumberField,
+  ReferenceField,
+  TextField,
+} from "react-admin";
 
-export const PaymentPlanList = () => (
+export const PaymentList = () => (
   <List>
     <Datagrid>
       <TextField source="id" />
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
-      <NumberField source="minutes" />
+      <NumberField source="amount" />
+      <TextField source="status" />
+      <ReferenceField source="transactionId" reference="transactions" />
       <TextField source="type" />
-      <NumberField source="prices.expert" />
-      <NumberField source="aiSearchCount" />
+      <ReferenceField source="data._id" reference="data.s" />
+      <TextField source="notes" />
+      <TextField source="method" />
     </Datagrid>
   </List>
 );

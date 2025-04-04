@@ -107,6 +107,15 @@ export const resourceToMethod = {
     create: AdminController.verificationsCreate,
     deleteMany: AdminController.userBatchDelete,
   },
+  [TABLE_NAMES.Bookings]: {
+    getList: AdminController.bookings,
+    getOne: AdminController.bookingsFindOne,
+    update: AdminController.bookingsUpdate,
+    updateMany: AdminController.bookingsBulkUpdate,
+    delete: AdminController.bookingsRemove,
+    create: AdminController.bookingsCreate,
+    deleteMany: AdminController.bookingsRemoveBatch,
+  },
 
   // Unis
   [TABLE_NAMES.Universities]: {
@@ -377,10 +386,27 @@ export const resourceToMethod = {
     deleteMany: AdminController.paymentplansRemoveBatch,
   },
 
+  // Payments
+  [TABLE_NAMES.Payments]: {
+    getList: AdminController.payments,
+    getOne: AdminController.paymentsFindOne,
+    update: AdminController.paymentssUpdate,
+    updateMany: AdminController.paymentsBulkUpdate,
+    delete: AdminController.paymentsRemove,
+    create: AdminController.paymentsCreate,
+    deleteMany: AdminController.userBatchDelete,
+  },
+  [TABLE_NAMES.Blogs]: {
+    getList: AdminController.blogs,
+    getOne: AdminController.blogsFindOne,
+    update: AdminController.blogsUpdate,
+    updateMany: AdminController.blogsBulkUpdate,
+    delete: AdminController.blogsRemove,
+    create: AdminController.blogsCreate,
+    deleteMany: AdminController.blogsRemoveBatch,
+  },
+
   [TABLE_NAMES.BillingCards]: defaultMethods,
   [TABLE_NAMES.UsersPasswords]: defaultMethods,
-  [TABLE_NAMES.Payments]: defaultMethods,
   [TABLE_NAMES.Exams]: defaultMethods,
-  [TABLE_NAMES.Blogs]: defaultMethods,
-  [TABLE_NAMES.Bookings]: defaultMethods,
 };

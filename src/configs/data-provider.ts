@@ -1,7 +1,7 @@
 import { DataProvider, withLifecycleCallbacks } from "react-admin";
-import { MEDIA_TAGS, MediaRelationName, TABLE_NAMES } from "../api/Api";
+import { MEDIA_TAGS, TABLE_NAMES } from "../api/Api";
 import { resourceToMethod } from "../api/method-requests";
-import { CreateMediaWithUpload, UploadImages } from "../api/misc";
+import { UploadImages } from "../api/misc";
 import { ResourceValue } from "../constants";
 import { getMediaEnumType } from "../utils/getMediaEnum";
 

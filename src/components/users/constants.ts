@@ -1,5 +1,6 @@
 import {
   ApplicationStatusEnum,
+  BookingStatusEnum,
   ContinentsEnum,
   EventInputTypeEnum,
   LoginMethod,
@@ -29,13 +30,13 @@ export const ProfileRoleSelect = transformToEnumSelect(UserRole);
 export const SessionTypesSelect = transformToEnumSelect(SessionTypeEnum);
 export const UnivRankSelect = transformToEnumSelect(RankEnum);
 export const ScholarshipsSelect = transformToEnumSelect(ScholarshipsTypesEnum);
-export const PaymentPlanTypeSelect = transformToEnumSelect(PaymentPlanTypeEnum);
 export const EventInputTypeSelect = transformToEnumSelect(EventInputTypeEnum);
 export const MentorStatusSelect = transformToEnumSelect(
   MentorProfileStatusEnum,
 );
 export const MentorLevelSelect = transformToEnumSelect(MentorExperienceLevel);
 
+export const PaymentPlanTypeSelect = transformToEnumSelect(PaymentPlanTypeEnum);
 // Sessions
 export const SessionTypeSelect = transformToEnumSelect(SessionTypeEnum);
 
@@ -47,3 +48,6 @@ export const ApplicationStatusSelect = transformToEnumSelect(
 export const ContinentsSelect = transformToEnumSelect(ContinentsEnum);
 export const MediaTypeSelect = transformToEnumSelect(MediaEnum);
 export const MediaTagsSelect = transformToEnumSelect(MEDIA_TAGS);
+
+// payments
+export const BookingStatusSelect = transformToEnumSelect(BookingStatusEnum);

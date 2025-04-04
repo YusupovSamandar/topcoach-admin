@@ -2,23 +2,24 @@ import {
   DateInput,
   Edit,
   NumberInput,
-  SelectInput,
   SimpleForm,
   TextInput,
 } from "react-admin";
-import { PaymentPlanTypeSelect } from "../users/constants";
 
-export const PaymentPlanEdit = () => (
+export const PaymentEdit = () => (
   <Edit>
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
-      <NumberInput source="minutes" />
-      <SelectInput source="type" choices={PaymentPlanTypeSelect} />
-      <NumberInput source="prices.expert" />
-      <NumberInput source="aiSearchCount" />
-      <TextInput source="currency.name" readOnly />
+      <NumberInput source="amount" readOnly />
+      <TextInput source="status" readOnly />
+      <TextInput source="transactionId" readOnly />
+      <TextInput source="type" readOnly />
+      <TextInput source="notes" />
+      <TextInput source="method" readOnly />
+      <TextInput source="user.id" readOnly />
+      <TextInput source="booking.id" readOnly />
     </SimpleForm>
   </Edit>
 );

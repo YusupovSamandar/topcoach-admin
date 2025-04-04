@@ -32,7 +32,7 @@ export const App = () => {
             list={list ?? ListGuesser}
             edit={edit ?? EditGuesser}
             show={show ?? ShowGuesser}
-            create={create}
+            create={create ?? undefined}
           />
         );
       })}
