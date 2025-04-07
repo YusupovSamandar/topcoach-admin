@@ -106,7 +106,7 @@ export const getDataProvider = () => {
       },
       beforeUpdate: async (params: any) => {
         const newPicture =
-          params.data.picture.rawFile instanceof File
+          params.data.picture?.rawFile instanceof File
             ? params.data.picture.rawFile
             : undefined;
 

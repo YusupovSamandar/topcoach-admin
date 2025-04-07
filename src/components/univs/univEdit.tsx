@@ -10,11 +10,16 @@ import {
   TabbedForm,
   TextInput,
   TranslatableInputs,
+  useGetRecordId,
+  useUpdate,
 } from "react-admin";
 import { localesList } from "../../constants";
 import { ScholarshipsSelect, UnivRankSelect } from "../users/constants";
+import { RichTextInput } from "../others/fields/RichTextInput";
 
 export const UnivEdit = () => {
+  const recordId = useGetRecordId();
+  const [update, { isPending }] = useUpdate();
   return (
     <Edit>
       <TabbedForm syncWithLocation={false}>
@@ -27,7 +32,13 @@ export const UnivEdit = () => {
           </TranslatableInputs>
           <TextInput source="establishedIn" />
         </TabbedForm.Tab>
-        {/* <RichTextInput source="content" /> */}
+        <TabbedForm.Tab label="Content">
+          <RichTextInput
+            source="content"
+            label="University Content"
+            resource="universities" // Add this line to specify the resource
+          />
+        </TabbedForm.Tab>
         <TabbedForm.Tab label="Application fees">
           <ArrayInput source="applicationFees">
             <SimpleFormIterator>

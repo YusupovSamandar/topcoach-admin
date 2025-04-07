@@ -19,7 +19,13 @@ export const getEditor = (
     tools: {
       header: Header,
       raw: RawTool,
-      image: SimpleImage,
+      image: {
+        class: SimpleImage,
+        inlineToolbar: true,
+        config: {
+          placeholder: "paste image url",
+        },
+      },
       embed: Embed,
       quote: Quote,
     },

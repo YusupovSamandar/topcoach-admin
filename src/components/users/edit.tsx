@@ -1,15 +1,20 @@
 import {
+  ArrayInput,
   BooleanInput,
   Edit,
   ImageField,
   ImageInput,
-  required,
+  NumberInput,
   SelectInput,
+  SimpleFormIterator,
   TabbedForm,
   TextInput,
+  useRecordContext,
 } from "react-admin";
 import {
   LoginMethodSelect,
+  MentorLevelSelect,
+  MentorStatusSelect,
   ProfileRoleSelect,
   RoleEnumSelect,
 } from "./constants";
@@ -17,7 +22,7 @@ import {
 export const UserEdit = () => (
   <Edit>
     <TabbedForm syncWithLocation={false}>
-      <TabbedForm.Tab label="Info">
+      <TabbedForm.Tab label="Info" value="info">
         {/* <TextInput source="id" readOnly />
         <DateInput source="createdAt" readOnly />
         <DateInput source="updatedAt" readOnly />
@@ -25,6 +30,7 @@ export const UserEdit = () => (
         <TextInput source="email" />
         <SelectInput source="loginMethod" choices={LoginMethodSelect} />
         <TextInput source="phoneNumber" />
+        <NumberInput source="aiSearchLimit" />
         <SelectInput source="managementRole" choices={RoleEnumSelect} />
         {/* <TextInput source="profile.id" readOnly /> */}
         <TextInput source="profile.name" />
@@ -33,7 +39,7 @@ export const UserEdit = () => (
         <ImageInput
           source="picture"
           label="Profile picture"
-          validate={[required()]}
+          // validate={[required()]}
           accept={{ "image/*": [".png", ".jpg", ".jpeg", ".gif"] }}
         >
           <ImageField source="src" title="title" />
@@ -48,6 +54,13 @@ export const UserEdit = () => (
           </SimpleFormIterator>
         </ArrayInput> */}
         {/* <TextInput source="mentorProfile.id" /> */}
+      </TabbedForm.Tab>
+      <TabbedForm.Tab label="Profile" value="profile">
+        <TextInput source="profile.name" />
+        <NumberInput source="profile.overallRating" />
+      </TabbedForm.Tab>
+      <TabbedForm.Tab label="Mentor Profile" value="mentor_profile">
+        <MentorProfileTab />
       </TabbedForm.Tab>
       {/* <TabbedForm.Tab label="Reviews">
         <ArrayInput source="givenReviews">
@@ -160,3 +173,31 @@ export const UserEdit = () => (
     {/* </SimpleForm> */}
   </Edit>
 );
+
+const MentorProfileTab = () => {
+  const record = useRecordContext();
+
+  // If there's no mentorProfile or it's null, don't render this tab
+  if (!record?.mentorProfile) {
+    return <div>No Mentor Profile</div>;
+  }
+
+  return (
+    <div>
+      <TextInput source="mentorProfile.title" />
+      <TextInput source="mentorProfile.summary" />
+      <TextInput source="mentorProfile.university" />
+      <TextInput source="mentorProfile.major" />
+      <SelectInput source="mentorProfile.level" choices={MentorLevelSelect} />
+      <SelectInput source="mentorProfile.status" choices={MentorStatusSelect} />
+      <BooleanInput source="mentorProfile.force" />
+      <TextInput multiline source="mentorProfile.mentorshipValue" readOnly />
+      <TextInput
+        multiline
+        source="mentorProfile.mentoringExperience"
+        readOnly
+      />
+      <TextInput multiline source="mentorProfile.background" readOnly />
+    </div>
+  );
+};

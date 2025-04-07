@@ -1,4 +1,5 @@
 import {
+  DateField,
   EmailField,
   SelectField,
   SelectInput,
@@ -9,14 +10,29 @@ import { UsersSchema } from "../../api/Api";
 import { ResourceFilterType } from "../../configs/types";
 import { ListWrapper } from "../others/ListWrapper";
 import { defaultSelectFilterStyles } from "../styles";
-import { LoginMethodSelect, RoleEnumSelect } from "./constants";
+import {
+  LoginMethodSelect,
+  MentorStatusSelect,
+  ProfileRoleSelect,
+  RoleEnumSelect,
+} from "./constants";
 
+// TODO: no need for keys, causing issues with nested fields
 const resourceFilters: ResourceFilterType<UsersSchema> = {
+  id: <TextInput label="Name" source="profile.name" />,
   phoneNumber: <TextInput label="Phone" source="phoneNumber" />,
   email: <TextInput label="Email" source="email" />,
+  aiSearchLimit: (
+    <SelectInput
+      label="Mentor Status"
+      source="mentorProfile.status"
+      choices={MentorStatusSelect}
+      sx={defaultSelectFilterStyles}
+    />
+  ),
   managementRole: (
     <SelectInput
-      label="Role"
+      label="Management Role"
       source="managementRole"
       choices={RoleEnumSelect}
       sx={defaultSelectFilterStyles}
@@ -30,18 +46,28 @@ const resourceFilters: ResourceFilterType<UsersSchema> = {
       sx={defaultSelectFilterStyles}
     />
   ),
+  profile: (
+    <SelectInput
+      label="Profile Role"
+      source="profile.role"
+      choices={ProfileRoleSelect}
+      sx={defaultSelectFilterStyles}
+    />
+  ),
 };
 
 export const UserList = () => {
   return (
     <ListWrapper filters={resourceFilters}>
-      {/* <TextField source="id" />
+      <TextField source="id" />
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
-      <DateField source="deletedAt" /> */}
+      <DateField source="deletedAt" />
+      <TextField source="profile.name" />
       <EmailField source="email" />
       <SelectField source="loginMethod" choices={LoginMethodSelect} />
       <TextField source="phoneNumber" />
+      <TextField source="profile.role" />
       <SelectField source="managementRole" choices={RoleEnumSelect} />
     </ListWrapper>
   );

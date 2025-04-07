@@ -1,9 +1,15 @@
-import { TextField } from "react-admin";
+import { TextField, TextInput } from "react-admin";
 import { ListWrapper } from "../others/ListWrapper";
 import { DateFieldFormatted } from "../others/fields/DateField";
+import { UniversitiesSchema } from "../../api/Api";
+import { ResourceFilterType } from "../../configs/types";
+
+const resourceFilters: ResourceFilterType<UniversitiesSchema> = {
+  name: <TextInput label="Name" source="name" />,
+};
 
 export const UnivList = () => (
-  <ListWrapper>
+  <ListWrapper filters={resourceFilters}>
     <TextField source="id" aria-readonly />
     <TextField source="name.en" />
     <TextField source="description.en" />
