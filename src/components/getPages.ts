@@ -81,6 +81,9 @@ import {
   SessionCancelList,
   SessionCancelShow,
   SessionCancelEdit,
+  CalendarList,
+  CalendarEdit,
+  CalendarShow,
 } from "./sessions";
 import {
   UnivList,
@@ -213,6 +216,8 @@ export const getPages = (resource: ResourceValue) => {
     // sesisons
     case TABLE_NAMES.Sessions:
       return { list: SessionList, show: SessionShow, edit: SessionEdit };
+    case TABLE_NAMES.Calendars:
+      return { list: CalendarList, show: CalendarShow, edit: CalendarEdit };
     case TABLE_NAMES.SessionCancels:
       return {
         list: SessionCancelList,

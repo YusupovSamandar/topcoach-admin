@@ -10,16 +10,14 @@ import {
   TabbedForm,
   TextInput,
   TranslatableInputs,
-  useGetRecordId,
-  useUpdate,
 } from "react-admin";
 import { localesList } from "../../constants";
 import { ScholarshipsSelect, UnivRankSelect } from "../users/constants";
 import { RichTextInput } from "../others/fields/RichTextInput";
 
 export const UnivEdit = () => {
-  const recordId = useGetRecordId();
-  const [update, { isPending }] = useUpdate();
+  // const recordId = useGetRecordId();
+  // const [update, { isPending }] = useUpdate();
   return (
     <Edit>
       <TabbedForm syncWithLocation={false}>

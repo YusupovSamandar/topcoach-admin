@@ -1,24 +1,11 @@
-import {
-  ArrayField,
-  ChipField,
-  Datagrid,
-  DateField,
-  List,
-  SingleFieldList,
-  TextField,
-} from "react-admin";
+import { DateField, TextField } from "react-admin";
+import { ListWrapper } from "../../others/ListWrapper";
 export const EventFormList = () => (
-  <List>
-    {" "}
-    <Datagrid>
-      {" "}
-      <TextField source="id" /> <DateField source="createdAt" />{" "}
-      <DateField source="updatedAt" /> <TextField source="deletedAt" />{" "}
-      <ArrayField source="additionalForms">
-        <SingleFieldList>
-          <ChipField source="id" />
-        </SingleFieldList>
-      </ArrayField>{" "}
-    </Datagrid>{" "}
-  </List>
+  <ListWrapper>
+    <TextField source="id" />
+    <TextField source="type" />
+    <DateField source="createdAt" />
+    <DateField source="updatedAt" />
+    <TextField source="deletedAt" />
+  </ListWrapper>
 );

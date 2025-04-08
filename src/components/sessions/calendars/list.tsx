@@ -1,0 +1,17 @@
+import { DateField, ReferenceField, TextField } from "react-admin";
+import { ListWrapper } from "../../others/ListWrapper";
+
+export const CalendarList = () => (
+  <ListWrapper>
+    <TextField source="id" />
+    <DateField source="createdAt" />
+    <DateField source="updatedAt" />
+    <TextField source="deletedAt" />
+    <ReferenceField source="eventId" reference="events" />
+    <TextField source="status" />
+    <TextField source="eventLink" />
+    <TextField source="meetingLink" />
+    <TextField source="summary" />
+    <ReferenceField source="meetingId" reference="meetings" />
+  </ListWrapper>
+);
