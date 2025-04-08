@@ -1,6 +1,7 @@
 import {
   BooleanInput,
   Create,
+  DateInput,
   ImageField,
   ImageInput,
   required,
@@ -13,6 +14,8 @@ import { LoginMethod, RoleEnum, UserRole } from "../../api/Api";
 import {
   ContinentsSelect,
   LoginMethodSelect,
+  MentorLevelSelect,
+  MentorStatusSelect,
   ProfileRoleSelect,
   RoleEnumSelect,
 } from "./constants";
@@ -89,6 +92,21 @@ export function CreateUser() {
             source="profile.contacts.socials.telegram"
             label="Telegram"
           />
+        </TabbedForm.Tab>
+        <TabbedForm.Tab label="Mentor Profile">
+          <TextInput source="title" />
+          <SelectInput source="status" choices={MentorStatusSelect} />
+          <SelectInput source="level" choices={MentorLevelSelect} />
+          <BooleanInput source="force" label={"Static Level"} />
+          <TextInput source="summary" />
+          <TextInput source="university" />
+          <TextInput source="major" />
+          <TextArrayInput source="languages" />
+          <TextInput source="mentorshipValue" />
+          <TextInput source="mentoringExperience" />
+          <TextInput source="background" />
+          <DateInput source="universityStartDate" />
+          <DateInput source="universityEndDate" />
         </TabbedForm.Tab>
         <TabbedForm.Tab label="Locations">
           <TextInput source="profile.location.address" label="Address" />
