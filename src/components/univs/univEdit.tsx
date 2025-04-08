@@ -1,10 +1,12 @@
 import {
   ArrayInput,
+  AutocompleteArrayInput,
   DateInput,
   Edit,
   ImageField,
   ImageInput,
   NumberInput,
+  ReferenceArrayInput,
   SelectInput,
   SimpleFormIterator,
   TabbedForm,
@@ -14,6 +16,8 @@ import {
 import { localesList } from "../../constants";
 import { ScholarshipsSelect, UnivRankSelect } from "../users/constants";
 import { RichTextInput } from "../others/fields/RichTextInput";
+import { TABLE_NAMES } from "../../api/Api";
+import { CustomManyToManyInput } from "../others/inputs/ManyToManyInput";
 
 export const UnivEdit = () => {
   // const recordId = useGetRecordId();
@@ -93,14 +97,11 @@ export const UnivEdit = () => {
           </ArrayInput>
         </TabbedForm.Tab>
         <TabbedForm.Tab label="Degrees">
-          <ArrayInput source="degrees">
-            <SimpleFormIterator>
-              <TranslatableInputs locales={localesList} groupKey="degrees">
-                <TextInput source="name" />
-                <TextInput source="description" />
-              </TranslatableInputs>
-            </SimpleFormIterator>
-          </ArrayInput>
+          <CustomManyToManyInput
+            source="degrees"
+            reference={TABLE_NAMES.Degrees}
+            label="University Degrees"
+          />
         </TabbedForm.Tab>
         {/* <TabbedForm.Tab label="Majors">
           <ArrayInput source="majors">

@@ -15,8 +15,10 @@ export const PaymentPlanEdit = () => (
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
       <NumberInput source="minutes" />
-      <SelectInput source="type" choices={PaymentPlanTypeSelect} />
+      <SelectInput source="type" readOnly choices={PaymentPlanTypeSelect} />
       <NumberInput source="prices.expert" />
+      <NumberInput source="prices.senior" />
+      <NumberInput source="prices.junior" />
       <NumberInput source="aiSearchCount" />
       <TextInput source="currency.name" readOnly />
     </SimpleForm>
