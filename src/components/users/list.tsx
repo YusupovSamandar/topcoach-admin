@@ -1,4 +1,5 @@
 import {
+  BooleanInput,
   DateField,
   EmailField,
   SelectField,
@@ -6,8 +7,6 @@ import {
   TextField,
   TextInput,
 } from "react-admin";
-import { UsersSchema } from "../../api/Api";
-import { ResourceFilterType } from "../../configs/types";
 import { ListWrapper } from "../others/ListWrapper";
 import { defaultSelectFilterStyles } from "../styles";
 import {
@@ -18,8 +17,8 @@ import {
 } from "./constants";
 
 // TODO: no need for keys, causing issues with nested fields
-const resourceFilters: ResourceFilterType<UsersSchema> = {
-  id: <TextInput label="Name" source="profile.name" />,
+const resourceFilters = {
+  name: <TextInput label="Name" source="profile.name" />,
   phoneNumber: <TextInput label="Phone" source="phoneNumber" />,
   email: <TextInput label="Email" source="email" />,
   aiSearchLimit: (
@@ -52,6 +51,13 @@ const resourceFilters: ResourceFilterType<UsersSchema> = {
       source="profile.role"
       choices={ProfileRoleSelect}
       sx={defaultSelectFilterStyles}
+    />
+  ),
+  profileComplete: (
+    <BooleanInput
+      label="Profile Complete"
+      source="profile.profileComplete"
+      defaultValue={false}
     />
   ),
 };
