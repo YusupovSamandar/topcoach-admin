@@ -19,6 +19,36 @@ export enum UserRole {
   Mentor = "Mentor",
 }
 
+export interface SocialsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  instagram?: string | null;
+  facebook?: string | null;
+  twitter?: string | null;
+  whatsapp?: string | null;
+  telegram?: string | null;
+  linkedin?: string | null;
+}
+
+export interface ContactsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  website: string;
+  emails: string[];
+  phoneNumbers: string[];
+  socials: SocialsSchema;
+}
+
 export enum ContinentsEnum {
   Africa = "Africa",
   Antarctica = "Antarctica",
@@ -86,7 +116,7 @@ export interface ProfilesSchema {
    * @max 5
    */
   overallRating: number;
-  contacts: object;
+  contacts: ContactsSchema;
   location: LocationsSchema;
   /** Mentor Profile Images/Videos */
   media: MediaSchema[];
@@ -110,6 +140,7 @@ export enum MentorExperienceLevel {
   Junior = "junior",
   Senior = "senior",
   Expert = "expert",
+  Probono = "probono",
 }
 
 export interface MentorProfilesSchema {
@@ -439,36 +470,6 @@ export interface DeadlinesSchema {
   name: string | null | TranslationDto;
 }
 
-export interface SocialsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  instagram?: string | null;
-  facebook?: string | null;
-  twitter?: string | null;
-  whatsapp?: string | null;
-  telegram?: string | null;
-  linkedin?: string | null;
-}
-
-export interface ContactsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  website: string;
-  emails: string[];
-  phoneNumbers: string[];
-  socials: SocialsSchema;
-}
-
 export interface UniversitiesSchema {
   id: string;
   /** @format date-time */
@@ -719,6 +720,7 @@ export enum TABLE_NAMES {
   Socials = "socials",
   Currencies = "currencies",
   Universities = "universities",
+  UserAiQueries = "user_ai_queries",
   ApplicationFees = "application_fees",
   TuitionFees = "tuition_fees",
   Rankings = "rankings",
@@ -819,6 +821,7 @@ export interface RegisterMentorEmailDto {
   password: string;
   socials?: SocialsDto;
   mentorProfile: MentorProfileBaseDto;
+  selectedUniversities?: string[];
   /** @format binary */
   image: File;
 }
@@ -935,7 +938,9 @@ export interface AdditionalEventFormsResponsesSchema {
 
 export enum EventInputTypeEnum {
   Text = "Text",
+  LargeText = "LargeText",
   File = "File",
+  Image = "Image",
   Date = "Date",
   MultipleChoice = "multipleChoice",
   SingleChoice = "singleChoice",
@@ -949,7 +954,8 @@ export interface AdditionalEventFormsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  label: string;
+  label: object;
+  notes: object;
   inputType: EventInputTypeEnum;
   options: string[];
 }
@@ -970,10 +976,16 @@ export interface ApplicationsSchema {
   /** @format date-time */
   deletedAt: string;
   fullName: string;
-  primaryPhoneNumber: string;
-  secondaryPhoneNumber: string;
   /** @format date-time */
   birthDate: string;
+  jshshir: string;
+  passportNumber: string;
+  passportIssuingAuthority: string;
+  region: string;
+  parentFullName: string;
+  parentPhoneNumber: string;
+  parentEmail: string;
+  emergencyContact: string;
   email: string;
   /** @default "pending" */
   status: ApplicationStatusEnum;
@@ -1003,6 +1015,24 @@ export interface EssaysSchema {
   deletedAt: string;
   title: string;
   maxWordLimit: number;
+}
+
+export enum EventFormTypeEnum {
+  Undergraduate = "undergraduate",
+  Postgraduate = "postgraduate",
+}
+
+export interface EventFormsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  type: EventFormTypeEnum;
+  applications: ApplicationsSchema[];
+  essays: EssaysSchema[];
 }
 
 export interface EventsSchema {
@@ -1047,19 +1077,7 @@ export interface EventsSchema {
     | RichTextTranslationDto;
   /** Locations list */
   locations: any[][];
-  essays: EssaysSchema[];
-  form: object;
-  applications: ApplicationsSchema[];
-}
-
-export interface EventFormsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
+  forms: EventFormsSchema[];
 }
 
 export interface ResetPasswordsSchema {
@@ -1408,11 +1426,17 @@ export interface AddToFavoritesResDto {
 
 export interface CreateApplicationDto {
   fullName: string;
-  primaryPhoneNumber: string;
-  secondaryPhoneNumber: string;
-  email: string;
+  jshshir: string;
+  passportNumber: string;
+  passportIssuingAuthority: string;
+  region: string;
+  parentFullName: string;
+  parentPhoneNumber: string;
+  parentEmail: string;
+  emergencyContact: string;
   birthDate: string;
   additionalResponses: string[];
+  essays: string[];
   isDraft: boolean;
 }
 
@@ -1458,13 +1482,16 @@ export interface EventsResponseDto {
     | RichTextTranslationDto;
   /** Locations list */
   locations: any[][];
-  essays: EssaysSchema[];
-  form: object;
-  applications: ApplicationsSchema[];
+  forms: EventFormsSchema[];
 }
 
 export interface EventSingleParamDto {
   id: string;
+}
+
+export enum CardTypeEnum {
+  Uzcard = "uzcard",
+  Humo = "humo",
 }
 
 export interface BaseCreatePaymentDto {
@@ -1472,6 +1499,11 @@ export interface BaseCreatePaymentDto {
   expireDate: string;
   userId: string;
   save: boolean;
+  cardType: CardTypeEnum;
+}
+
+export interface CreatePaymentDtoResponse {
+  cardToken: string;
 }
 
 export interface InitBookingDto {
@@ -1482,6 +1514,10 @@ export interface InitBookingDto {
   planId: string;
 }
 
+export interface DefaultResponseDto {
+  message: string;
+}
+
 export interface BuySubscriptionDto {
   cardToken: string;
   smsCode: string;
@@ -1489,11 +1525,36 @@ export interface BuySubscriptionDto {
   mentorId: string;
 }
 
+export interface BuySubscriptionResponseDto {
+  paymentStatus: PaymentStatusEnum;
+  message: string;
+  booking: BookingsSchema;
+}
+
 export interface GetRedirectUrlDto {
   sessionId: string;
   returnUrl: string;
   planId: string;
   mentorId: string;
+}
+
+export interface GetRedirectUrlResponseUrlDto {
+  provider: string;
+  url: string;
+}
+
+export interface GetRedirectUrlResponseDto {
+  urls: GetRedirectUrlResponseUrlDto[];
+  booking: BookingsSchema;
+}
+
+export interface CancelPaymentDto {
+  paymentId: string;
+}
+
+export interface GetRedirectUrlSingleResponseDto {
+  url: string;
+  booking: BookingsSchema;
 }
 
 export interface GetPaymentStatusDto {
@@ -1645,7 +1706,7 @@ export class HttpClient<SecurityDataType = unknown> {
   private format?: ResponseType;
 
   constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
-    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost/api" });
+    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost:3000/api" });
     this.secure = secure;
     this.format = format;
     this.securityWorker = securityWorker;
@@ -1737,7 +1798,7 @@ export class HttpClient<SecurityDataType = unknown> {
 /**
  * @title topcoach
  * @version 0.0.1
- * @baseUrl http://localhost/api
+ * @baseUrl http://localhost:3000/api
  * @contact
  *
  * TopCoach backend API
@@ -1915,17 +1976,10 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @secure
      * @response `200` `UserDetailsResponseDto` User Details Fetched
      */
-    getUserById: (
-      id: string,
-      query: {
-        id: string;
-      },
-      params: RequestParams = {},
-    ) =>
+    getUserById: (id: string, params: RequestParams = {}) =>
       this.request<UserDetailsResponseDto, any>({
         path: `/users/user/${id}`,
         method: "GET",
-        query: query,
         secure: true,
         format: "json",
         ...params,
@@ -2091,6 +2145,40 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         query: query,
         secure: true,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name GetAiQuery
+     * @request GET:/users/ai-query/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    getAiQuery: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/users/ai-query/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Users
+     * @name SendTestEmail
+     * @request POST:/users/send-test-email
+     * @secure
+     * @response `201` `void`
+     */
+    sendTestEmail: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/users/send-test-email`,
+        method: "POST",
+        secure: true,
         ...params,
       }),
   };
@@ -4988,6 +5076,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-media
+     * @name MediaRemoveBatch
+     * @request DELETE:/admin/media
+     * @secure
+     * @response `200` `void`
+     */
+    mediaRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/media`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-media
      * @name Media
      * @request GET:/admin/media
      * @secure
@@ -5054,29 +5165,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-media
-     * @name MediaRemoveBatch
-     * @request DELETE:/admin/media
-     * @secure
-     * @response `200` `void`
-     */
-    mediaRemoveBatch: (
-      query: {
-        ids: string;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/admin/media`,
-        method: "DELETE",
-        query: query,
-        secure: true,
         ...params,
       }),
 
@@ -7819,23 +7907,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-users
-     * @name UsersDeleteGoogleTokens
-     * @request DELETE:/admin/users/google/tokens
-     * @secure
-     * @response `200` `void`
-     */
-    usersDeleteGoogleTokens: (params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/users/google/tokens`,
-        method: "DELETE",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-users
      * @name Users
      * @request GET:/admin/users
      * @secure
@@ -7927,6 +7998,23 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-users
+     * @name UsersDeleteGoogleTokens
+     * @request DELETE:/admin/users/google/tokens
+     * @secure
+     * @response `200` `void`
+     */
+    usersDeleteGoogleTokens: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/users/google/tokens`,
+        method: "DELETE",
+        secure: true,
         ...params,
       }),
 
@@ -9415,10 +9503,10 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name InitPayment
      * @request POST:/payments/init/{method}
      * @secure
-     * @response `201` `void`
+     * @response `default` `CreatePaymentDtoResponse`
      */
     initPayment: (method: string, data: BaseCreatePaymentDto, params: RequestParams = {}) =>
-      this.request<void, any>({
+      this.request<any, CreatePaymentDtoResponse>({
         path: `/payments/init/${method}`,
         method: "POST",
         body: data,
@@ -9434,10 +9522,10 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name ValidateAndPay
      * @request POST:/payments/validate/{method}
      * @secure
-     * @response `201` `void`
+     * @response `default` `DefaultResponseDto`
      */
     validateAndPay: (method: string, data: InitBookingDto, params: RequestParams = {}) =>
-      this.request<void, any>({
+      this.request<any, DefaultResponseDto>({
         path: `/payments/validate/${method}`,
         method: "POST",
         body: data,
@@ -9453,11 +9541,49 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name BuySubscription
      * @request POST:/payments/subscription/{method}
      * @secure
-     * @response `201` `void`
+     * @response `default` `BuySubscriptionResponseDto`
      */
     buySubscription: (method: string, data: BuySubscriptionDto, params: RequestParams = {}) =>
-      this.request<void, any>({
+      this.request<any, BuySubscriptionResponseDto>({
         path: `/payments/subscription/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name GetRedirectUrlForAll
+     * @request POST:/payments/redirect/all
+     * @secure
+     * @response `default` `GetRedirectUrlResponseDto`
+     */
+    getRedirectUrlForAll: (data: GetRedirectUrlDto, params: RequestParams = {}) =>
+      this.request<any, GetRedirectUrlResponseDto>({
+        path: `/payments/redirect/all`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name CancelPayment
+     * @request POST:/payments/cancel-test/{method}
+     * @secure
+     * @response `201` `void`
+     */
+    cancelPayment: (method: string, data: CancelPaymentDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/cancel-test/${method}`,
         method: "POST",
         body: data,
         secure: true,
@@ -9472,10 +9598,10 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name GetRedirectUrl
      * @request POST:/payments/redirect/{method}
      * @secure
-     * @response `201` `void`
+     * @response `default` `GetRedirectUrlSingleResponseDto`
      */
     getRedirectUrl: (method: string, data: GetRedirectUrlDto, params: RequestParams = {}) =>
-      this.request<void, any>({
+      this.request<any, GetRedirectUrlSingleResponseDto>({
         path: `/payments/redirect/${method}`,
         method: "POST",
         body: data,

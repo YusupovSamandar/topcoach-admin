@@ -1,14 +1,14 @@
 import {
-  ArrayInput,
   DateInput,
   Edit,
   NumberInput,
   SelectInput,
   SimpleForm,
-  SimpleFormIterator,
   TextInput,
 } from "react-admin";
 import { SessionTypesSelect } from "../users/constants";
+import { CustomManyToManyInput } from "../others/inputs/ManyToManyInput";
+import { TABLE_NAMES } from "../../api/Api";
 
 export const SessionEdit = () => (
   <Edit>
@@ -21,14 +21,13 @@ export const SessionEdit = () => (
       <DateInput source="date" />
       <NumberInput source="maxParticipants" />
       <TextInput source="cancelStatus.id" readOnly />
-      <TextInput source="media" />
-      <TextInput source="mentor" />
-      <ArrayInput source="participants">
-        <SimpleFormIterator>
-          <TextInput source="id" readOnly />
-          <TextInput source="email" />
-        </SimpleFormIterator>
-      </ArrayInput>
+      <CustomManyToManyInput
+        source="participants"
+        reference={TABLE_NAMES.Users}
+        label="Participants"
+        optionText="profile.name"
+        searchParam="profile.name"
+      />
     </SimpleForm>
   </Edit>
 );

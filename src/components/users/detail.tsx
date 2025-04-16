@@ -11,6 +11,8 @@ import {
   useGetOne,
   useGetRecordId,
 } from "react-admin";
+import { TABLE_NAMES } from "../../api/Api";
+import ManyToManyField from "../others/fields/ManyToManyField";
 import { ManyToOneList } from "../others/ManyToOneList";
 import { OneToOneField } from "../others/OneToOneField";
 import {
@@ -21,7 +23,6 @@ import {
   RoleEnumSelect,
   SessionTypeSelect,
 } from "./constants";
-import { TABLE_NAMES } from "../../api/Api";
 
 export const UserShow = () => {
   const userId = useGetRecordId();
@@ -61,6 +62,11 @@ export const UserShow = () => {
             <TextField source="university" />
             <TextField source="major" />
           </OneToOneField>
+          <ManyToManyField
+            data={user.selectedUniversities}
+            label="Selected Universities"
+            labelKey="name.en"
+          />
           <OneToOneField
             label="User Verification"
             resource={TABLE_NAMES.UserVerifications}
@@ -159,6 +165,15 @@ export const UserShow = () => {
             {/* <TextField source="id" /> */}
             <TextField source="comment" />
             <TextField source="reasons" />
+          </ManyToOneList>
+        </TabbedShowLayout.Tab>
+        <TabbedShowLayout.Tab label="Bookings">
+          <ManyToOneList
+            source="studentBookings"
+            resource={TABLE_NAMES.Bookings}
+          >
+            <TextField source="id" />
+            <TextField source="status" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
       </TabbedShowLayout>

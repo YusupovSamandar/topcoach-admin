@@ -13,6 +13,8 @@ import {
   RoleEnum,
   ScholarshipsTypesEnum,
   SessionTypeEnum,
+  PaymentStatusEnum,
+  PaymentMethodEnum,
   UserRole,
 } from "../../api/Api";
 
@@ -28,6 +30,9 @@ export const RoleEnumSelect = transformToEnumSelect(RoleEnum);
 export const LoginMethodSelect = transformToEnumSelect(LoginMethod);
 export const ProfileRoleSelect = transformToEnumSelect(UserRole);
 export const SessionTypesSelect = transformToEnumSelect(SessionTypeEnum);
+export const paymentStatusSelect = transformToEnumSelect(PaymentStatusEnum);
+export const paymentMethodSelect = transformToEnumSelect(PaymentMethodEnum);
+
 export const UnivRankSelect = transformToEnumSelect(RankEnum);
 export const ScholarshipsSelect = transformToEnumSelect(ScholarshipsTypesEnum);
 export const EventInputTypeSelect = transformToEnumSelect(EventInputTypeEnum);

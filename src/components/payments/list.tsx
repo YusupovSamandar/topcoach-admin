@@ -1,8 +1,39 @@
-import { DateField, NumberField, ReferenceField, TextField } from "react-admin";
+import {
+  DateField,
+  NumberField,
+  ReferenceField,
+  SelectInput,
+  TextField,
+} from "react-admin";
 import { ListWrapper } from "../others/ListWrapper";
+import { ResourceFilterType } from "../../configs/types";
+import { PaymentsSchema } from "../../api/Api";
+import { paymentMethodSelect, paymentStatusSelect } from "../users/constants";
+import { defaultSelectFilterStyles } from "../styles";
+
+const resourceFilters: ResourceFilterType<PaymentsSchema> = {
+  id: <TextField source="id" label="ID" />,
+  transactionId: <TextField source="transactionId" label="Transaction Id" />,
+  method: (
+    <SelectInput
+      label="Method"
+      source="method"
+      choices={paymentMethodSelect}
+      sx={defaultSelectFilterStyles}
+    />
+  ),
+  status: (
+    <SelectInput
+      label="Status"
+      source="status"
+      choices={paymentStatusSelect}
+      sx={defaultSelectFilterStyles}
+    />
+  ),
+};
 
 export const PaymentList = () => (
-  <ListWrapper>
+  <ListWrapper filters={resourceFilters}>
     <TextField source="id" />
     <DateField source="createdAt" />
     <DateField source="updatedAt" />

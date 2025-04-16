@@ -1,12 +1,10 @@
 import {
-  ArrayInput,
   BooleanInput,
   Edit,
   ImageField,
   ImageInput,
   NumberInput,
   SelectInput,
-  SimpleFormIterator,
   TabbedForm,
   TextInput,
   useRecordContext,
@@ -18,6 +16,8 @@ import {
   ProfileRoleSelect,
   RoleEnumSelect,
 } from "./constants";
+import { CustomManyToManyInput } from "../others/inputs/ManyToManyInput";
+import { TABLE_NAMES } from "../../api/Api";
 
 export const UserEdit = () => (
   <Edit>
@@ -198,6 +198,12 @@ const MentorProfileTab = () => {
         readOnly
       />
       <TextInput multiline source="mentorProfile.background" readOnly />
+      <CustomManyToManyInput
+        perPage={100}
+        source="selectedUniversities"
+        reference={TABLE_NAMES.Universities}
+        label="University Degrees"
+      />
     </div>
   );
 };

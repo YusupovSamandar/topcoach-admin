@@ -356,7 +356,7 @@ export const resourceToMethod = {
     updateMany: AdminController.mediaBulkUpdate,
     delete: AdminController.mediaRemove,
     create: AdminController.mediaCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: AdminController.mediaRemoveBatch,
   },
   [TABLE_NAMES.Reports]: {
     getList: AdminController.reports,

@@ -1,12 +1,10 @@
 import {
   ArrayInput,
-  AutocompleteArrayInput,
   DateInput,
   Edit,
   ImageField,
   ImageInput,
   NumberInput,
-  ReferenceArrayInput,
   SelectInput,
   SimpleFormIterator,
   TabbedForm,

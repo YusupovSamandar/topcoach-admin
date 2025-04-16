@@ -12,6 +12,8 @@ interface CustomManyToManyInputProps {
   filter?: object;
   optionText?: string;
   fullWidth?: boolean;
+  perPage?: number;
+  searchParam?: string; // Add a new prop to specify the search parameter
 }
 
 /**
@@ -27,7 +29,15 @@ export const CustomManyToManyInput = (props: CustomManyToManyInputProps) => {
     filter = { deletedAt: null },
     optionText = "name.en",
     fullWidth = true,
+    perPage = 25,
+    searchParam = "name", // Default search parameter
   } = props;
+
+  // transform searchParam from "foo.bar" to "foo[bar]"
+  const transformedSearchParam = searchParam.split(".").reduce((acc, part) => {
+    if (acc === "") return part;
+    return `${acc}[${part}]`;
+  }, "");
 
   const record = useRecordContext();
   const [initialized, setInitialized] = useState(false);
@@ -42,14 +52,19 @@ export const CustomManyToManyInput = (props: CustomManyToManyInputProps) => {
 
   return (
     <ReferenceArrayInput
+      perPage={perPage}
       source={source}
       reference={reference}
       filter={filter}
       label={label}
     >
       <AutocompleteArrayInput
+        clearOnBlur={false}
         optionText={optionText}
         fullWidth={fullWidth}
+        filterToQuery={(searchText) => ({
+          [transformedSearchParam]: searchText,
+        })}
         // Transform IDs to objects with ID when saving
         parse={(value) => {
           console.log(`Parsing ${source} for save:`, value);
