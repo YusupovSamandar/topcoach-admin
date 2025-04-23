@@ -19,6 +19,7 @@ export const MentorEdit = () => (
       <TextInput source="summary" />
       <TextInput source="university" />
       <TextInput source="major" />
+      <TextInput source="initialSessions" />
       <TextArrayInput source="languages" />
       <TextInput source="mentorshipValue" />
       <TextInput source="mentoringExperience" />

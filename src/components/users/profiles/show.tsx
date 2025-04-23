@@ -28,6 +28,29 @@ export const ProfileShow = () => {
         <SelectField source="role" choices={ProfileRoleSelect} />
         <TextField source="overallRating" />
         <BooleanField source="profileComplete" />
+        <OneToOneField
+          data={data.user}
+          resource={TABLE_NAMES.Users}
+          label="User"
+        >
+          <TextField source="id" />
+          <TextField source="email" />
+        </OneToOneField>
+        <OneToOneField
+          data={data.contacts}
+          resource={TABLE_NAMES.Contacts}
+          label="Contacts"
+        >
+          <TextField source="id" />
+        </OneToOneField>
+        <OneToOneField
+          data={data.location}
+          resource={TABLE_NAMES.Locations}
+          label="Location"
+        >
+          <TextField source="id" />
+          <TextField source="address" />
+        </OneToOneField>
         <ManyToOneList source="media" resource={TABLE_NAMES.Media}>
           <FunctionField
             label="Preview"
@@ -47,21 +70,6 @@ export const ProfileShow = () => {
           <SelectField source="type" choices={MediaTypeSelect} />
           <TextField source="tags" />
         </ManyToOneList>
-        <OneToOneField
-          data={data.contacts}
-          resource={TABLE_NAMES.Contacts}
-          label="Contacts"
-        >
-          <TextField source="id" />
-        </OneToOneField>
-        <OneToOneField
-          data={data.location}
-          resource={TABLE_NAMES.Locations}
-          label="Location"
-        >
-          <TextField source="id" />
-          <TextField source="address" />
-        </OneToOneField>
       </SimpleShowLayout>
     </Show>
   );

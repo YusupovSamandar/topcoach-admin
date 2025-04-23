@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-nocheck
 import EditorJS from "@editorjs/editorjs";
 import SimpleImage from "@editorjs/simple-image";
@@ -9,7 +10,7 @@ import Quote from "@editorjs/quote";
 export const getEditor = (
   id: string,
   data?: any,
-  readOnly?: boolean = true,
+  readOnly = true,
   onReady?: () => void,
 ) => {
   return new EditorJS({

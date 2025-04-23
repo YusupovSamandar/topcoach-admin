@@ -44,7 +44,7 @@ export const MediaShow = () => {
         />
         <OneToOneField
           data={media.userProfile}
-          resource={TABLE_NAMES.Users}
+          resource={TABLE_NAMES.Profiles}
           label="User"
         >
           <TextField source="id" />

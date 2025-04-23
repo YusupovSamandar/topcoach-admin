@@ -1,4 +1,10 @@
-import { ImageField, SelectField, TextField, UrlField } from "react-admin";
+import {
+  FunctionField,
+  ImageField,
+  SelectField,
+  TextField,
+  UrlField,
+} from "react-admin";
 import { MediaTypeSelect } from "../../users/constants";
 import { ListWrapper } from "../../others/ListWrapper";
 import { MediaSchema } from "../../../api/Api";
@@ -12,7 +18,20 @@ const resourceFilters: ResourceFilterType<MediaSchema> = {
 export const MediaList = () => (
   <ListWrapper filters={resourceFilters}>
     <SelectField source="type" choices={MediaTypeSelect} />
-    <ImageField source="url" />
+    <FunctionField
+      label="Preview"
+      source="media"
+      render={(record: any) => {
+        if (record.type === "video")
+          return (
+            <video
+              src={`${record.url}`}
+              style={{ maxWidth: "100%", maxHeight: "300px" }}
+            />
+          );
+        else return <ImageField source="url" />;
+      }}
+    />
     <TextField source="tags" />
     <UrlField source="url" />
   </ListWrapper>

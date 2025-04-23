@@ -1,11 +1,13 @@
 import {
   DateInput,
   Edit,
+  SelectInput,
   SimpleForm,
   TextInput,
   TranslatableInputs,
 } from "react-admin";
 import { localesList } from "../../../constants";
+import { MajorTypeSelect } from "../../users/constants";
 
 export const MajorEdit = () => (
   <Edit>
@@ -14,6 +16,7 @@ export const MajorEdit = () => (
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
       <TextInput source="deletedAt" readOnly />
+      <SelectInput source="type" choices={MajorTypeSelect} />
       <TranslatableInputs locales={localesList}>
         <TextInput source="name" />
         <TextInput source="description" />

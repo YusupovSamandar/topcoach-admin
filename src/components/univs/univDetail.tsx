@@ -94,8 +94,22 @@ export const UnivShow = () => {
             <TextField source="description.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
-        <TabbedShowLayout.Tab label="Majors">
-          <ManyToOneList source="majors" resource={TABLE_NAMES.Majors}>
+        <TabbedShowLayout.Tab label="Undergraduate Majors">
+          <ManyToOneList
+            source="majors"
+            resource={TABLE_NAMES.Majors}
+            filter={{ type: "undergraduate" }}
+          >
+            <TextField source="name.en" />
+            <TextField source="description.en" />
+          </ManyToOneList>
+        </TabbedShowLayout.Tab>
+        <TabbedShowLayout.Tab label="Graduate Majors">
+          <ManyToOneList
+            source="majors"
+            resource={TABLE_NAMES.Majors}
+            filter={{ type: "graduate" }}
+          >
             <TextField source="name.en" />
             <TextField source="description.en" />
           </ManyToOneList>

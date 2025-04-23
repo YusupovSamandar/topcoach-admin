@@ -7,7 +7,6 @@ export const DegreeList = () => (
     <DateField source="createdAt" />
     <DateField source="updatedAt" />
     <TextField source="deletedAt" />
-    <TextField source="name" />
-    <TextField source="description" />
+    <TextField source="name.en" />
   </ListWrapper>
 );

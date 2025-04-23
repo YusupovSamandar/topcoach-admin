@@ -396,6 +396,11 @@ export interface DegreesSchema {
   description: string | null | TranslationDto;
 }
 
+export enum MajorTypeEnum {
+  Undergraduate = "undergraduate",
+  Graduate = "graduate",
+}
+
 export interface MajorsSchema {
   id: string;
   /** @format date-time */
@@ -408,6 +413,7 @@ export interface MajorsSchema {
   name: string | null | TranslationDto;
   /** Multilingual content (display value) */
   description: string | null | TranslationDto;
+  type: MajorTypeEnum;
 }
 
 export interface CertificationsSchema {
@@ -1417,6 +1423,106 @@ export interface UnivsListDto {
   id: string;
   /** Multilingual content (display value) */
   name: string | null | TranslationDto;
+}
+
+export interface AIAdmissionDTO {
+  rate: number;
+  sat: string;
+  act: string;
+}
+
+export interface AIAcademicsDTO {
+  gpa: string;
+  retention: number;
+  graduation: number;
+}
+
+export interface AIFinanceDTO {
+  cost: string;
+  aid: number;
+  size: number;
+}
+
+export interface AIMajorDTO {
+  name: string;
+  summary: string;
+  match: number;
+  rankings: string[];
+  keyCourses: string[];
+  careerPaths: string[];
+  link: string | null;
+}
+
+export interface AIUnivDataDTO {
+  summary: string;
+  location: string;
+  admission: AIAdmissionDTO;
+  academics: AIAcademicsDTO;
+  finance: AIFinanceDTO;
+  majors: AIMajorDTO[];
+}
+
+export interface AIUnivDTO {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  /** Multilingual content (display value) */
+  name: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  description: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  summary: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  notes: string | null | TranslationDto;
+  establishedIn: string;
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
+  applicationFees: ApplicationFeesSchema[];
+  tuitionFees: TuitionFeesSchema[];
+  rankings: RankingsSchema[];
+  acceptanceRates: AcceptanceRatesSchema[];
+  universityTypes: UniversityTypesSchema[];
+  links: LinksSchema[];
+  degrees: DegreesSchema[];
+  majors: MajorsSchema[];
+  media: MediaSchema[];
+  requiredExams: ReqExamsSchema[];
+  scholarships: ScholarshipsSchema[];
+  deadlines: DeadlinesSchema[];
+  location: LocationsSchema;
+  contacts: ContactsSchema;
+  users: string[];
+  selectedBy: string[];
+  aiData: AIUnivDataDTO | null;
+  aiSummary: string | null;
+}
+
+export interface AIUnivSearchResponseDTO {
+  aiId: string;
+  data: AIUnivDTO[];
+  summary: string;
+  total: number;
 }
 
 export interface AddToFavoritesResDto {
@@ -8937,7 +9043,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @response `500` `void` Internal server error
      */
     findAll: (
-      query?: {
+      query: {
         /** Sort field */
         _sort?: string;
         /** Sort order */
@@ -8969,6 +9075,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         continents?: ContinentsEnum[];
         scholarships?: ScholarshipsTypesEnum[];
         requiredCertificates?: string[] | null;
+        majorType: MajorTypeEnum;
       },
       params: RequestParams = {},
     ) =>
@@ -9050,8 +9157,8 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name GetUnisByPrompt
      * @request GET:/university/query/ai
      * @secure
-     * @response `200` `void`
      * @response `500` `void` Internal server error
+     * @response `default` `AIUnivSearchResponseDTO`
      */
     getUnisByPrompt: (
       query: {
@@ -9060,7 +9167,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       },
       params: RequestParams = {},
     ) =>
-      this.request<void, void>({
+      this.request<any, void | AIUnivSearchResponseDTO>({
         path: `/university/query/ai`,
         method: "GET",
         query: query,

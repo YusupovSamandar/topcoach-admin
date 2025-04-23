@@ -26,6 +26,5 @@ export const SessionList = () => (
     <DateField source="date" />
     <NumberField source="maxParticipants" />
     {/* <TextField source="cancelStatus.id" /> */}
-    <TextField source="calendarInfo" />
   </ListWrapper>
 );

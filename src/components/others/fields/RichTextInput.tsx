@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getEditor } from "../../../configs/rich-text.editor";
 import { useRecordContext, useNotify, useDataProvider } from "react-admin";
-import { Button, Tabs, Tab, Box } from "@mui/material";
+import { Button, Tabs, Tab } from "@mui/material";
 
 interface Props {
   source: string;

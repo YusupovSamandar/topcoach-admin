@@ -44,6 +44,7 @@ export const SessionShow = () => {
             data={session.cancelStatus}
           >
             <TextField source="id" />
+            <TextField source="reason" />
             <DateField source="createdAt" label="Cancelled At" />
           </OneToOneField>
         )}

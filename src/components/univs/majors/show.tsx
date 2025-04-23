@@ -14,6 +14,7 @@ export const MajorShow = () => (
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
+      <TextField source="type" />
       <TranslatableFields locales={localesList} groupKey="notes">
         <TextField source="name" />
         <TextField source="description" />
