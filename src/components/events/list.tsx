@@ -1,13 +1,4 @@
-import {
-  ArrayField,
-  ChipField,
-  Datagrid,
-  DateField,
-  List,
-  NumberField,
-  SingleFieldList,
-  TextField,
-} from "react-admin";
+import { DateField, NumberField, TextField } from "react-admin";
 import { ListWrapper } from "../others/ListWrapper";
 
 export const EventList = () => (
@@ -23,12 +14,5 @@ export const EventList = () => (
     <DateField source="deadline" />
     <NumberField source="price" />
     <DateField source="applicationStartDate" />
-    <ArrayField source="essays">
-      <SingleFieldList>
-        <ChipField source="id" />
-      </SingleFieldList>
-    </ArrayField>
-    <TextField source="form.id" />
-    <TextField source="applications" />
   </ListWrapper>
 );
