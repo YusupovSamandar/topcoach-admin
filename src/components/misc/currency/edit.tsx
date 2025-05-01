@@ -1,20 +1,10 @@
-import {
-  ArrayInput,
-  DateInput,
-  Edit,
-  NumberInput,
-  SimpleForm,
-  SimpleFormIterator,
-  TextInput,
-} from "react-admin";
+import { DateInput, Edit, SimpleForm, TextInput } from "react-admin";
 export const CurrencyEdit = () => (
   <Edit>
-    {" "}
     <SimpleForm>
-      {" "}
-      <TextInput source="id" /> <DateInput source="createdAt" />{" "}
-      <DateInput source="updatedAt" /> <DateInput source="deletedAt" />{" "}
-      <TextInput source="name" /> <TextInput source="symbol" />{" "}
+      <TextInput source="id" /> <DateInput source="createdAt" />
+      <DateInput source="updatedAt" /> <DateInput source="deletedAt" />
+      <TextInput source="name" /> <TextInput source="symbol" />
       {/* <ArrayInput source="applicationFees">
         <SimpleFormIterator>
           <TextInput source="id" />
@@ -25,7 +15,7 @@ export const CurrencyEdit = () => (
           <TextInput source="notes" />
           <TextInput source="currency.id" />
         </SimpleFormIterator>
-      </ArrayInput>{" "} */}
-    </SimpleForm>{" "}
+      </ArrayInput> */}
+    </SimpleForm>
   </Edit>
 );
