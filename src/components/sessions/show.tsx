@@ -55,6 +55,14 @@ export const SessionShow = () => {
         >
           <TextField source="id" />
         </OneToOneField>
+        <OneToOneField
+          label="Mentor"
+          resource={TABLE_NAMES.Users}
+          data={session.mentor}
+        >
+          <TextField source="id" />
+          <TextField source="email" />
+        </OneToOneField>
       </SimpleShowLayout>
     </Show>
   );

@@ -2,6 +2,8 @@ import {
   // ArrayInput,
   DateInput,
   Edit,
+  ImageField,
+  ImageInput,
   NumberInput,
   SimpleForm,
   // SimpleFormIterator,
@@ -37,7 +39,13 @@ export const EventEdit = () => (
           <TextInput source="userEssays" />
         </SimpleFormIterator>
       </ArrayInput> */}
-      <TextInput source="form.id" readOnly />
+      <ImageInput
+        source="picture"
+        label="Event Picture"
+        accept={{ "image/*": [".png", ".jpg", ".jpeg", ".gif"] }}
+      >
+        <ImageField source="src" title="title" />
+      </ImageInput>
     </SimpleForm>
   </Edit>
 );

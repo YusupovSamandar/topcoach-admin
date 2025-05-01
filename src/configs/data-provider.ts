@@ -166,6 +166,37 @@ export const getDataProvider = () => {
         };
       },
     },
+    {
+      resource: TABLE_NAMES.Events,
+      beforeUpdate: async (params: any) => {
+        const newPicture =
+          params.data.picture?.rawFile instanceof File
+            ? params.data.picture.rawFile
+            : undefined;
+
+        // Send formdata to api and get image metadata
+        if (!newPicture) {
+          return params;
+        }
+
+        const res = await UploadImages([params.data.picture.rawFile]);
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            picture: undefined,
+            media: [
+              ...params.data.media,
+              ...res.map((f) => ({
+                type: getMediaEnumType(f.mimetype),
+                url: f.url,
+                tags: [MEDIA_TAGS.General],
+              })),
+            ],
+          },
+        };
+      },
+    },
   ]);
 };
 
