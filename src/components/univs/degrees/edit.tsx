@@ -13,7 +13,7 @@ export const DegreeEdit = () => (
       <TextInput source="id" />
       <DateInput source="createdAt" />
       <DateInput source="updatedAt" />
-      <TextInput source="deletedAt" />
+      <DateInput source="deletedAt" />
       <TranslatableInputs locales={localesList}>
         <TextInput source="name" />
         <TextInput source="description" />

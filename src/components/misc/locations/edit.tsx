@@ -5,7 +5,7 @@ export const LocationEdit = () => (
     <SimpleForm>
       {" "}
       <TextInput source="id" /> <DateInput source="createdAt" />{" "}
-      <DateInput source="updatedAt" /> <TextInput source="deletedAt" />{" "}
+      <DateInput source="updatedAt" /> <DateInput source="deletedAt" />{" "}
       <TextInput source="address" /> <TextInput source="zipcode" />{" "}
       <TextInput source="region" /> <TextInput source="country" />{" "}
       <TextInput source="continent" /> <TextInput source="coordinates" />{" "}

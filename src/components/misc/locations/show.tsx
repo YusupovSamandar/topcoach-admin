@@ -7,20 +7,35 @@ import {
   UrlField,
 } from "react-admin";
 import { localesList } from "../../../constants";
+import { RelationLink } from "../../others/RelationLink";
+import { TABLE_NAMES } from "../../../api/Api";
 export const LocationShow = () => (
   <Show>
-    {" "}
     <SimpleShowLayout>
-      {" "}
-      <TextField source="id" /> <DateField source="createdAt" />{" "}
-      <DateField source="updatedAt" /> <TextField source="deletedAt" />{" "}
+      <TextField source="id" /> <DateField source="createdAt" />
+      <DateField source="updatedAt" /> <TextField source="deletedAt" />
       <TranslatableFields locales={localesList} groupKey="translatableFields">
         <TextField source="address" /> <TextField source="region" />
         <TextField source="country" />
       </TranslatableFields>
       <TextField source="zipcode" />
-      <TextField source="continent" /> <TextField source="coordinates" />{" "}
-      <UrlField source="url" />{" "}
-    </SimpleShowLayout>{" "}
+      <TextField source="continent" /> <TextField source="coordinates" />
+      <UrlField source="url" />
+      <RelationLink
+        source="university"
+        sourceLabel="name.en"
+        resource={TABLE_NAMES.Universities}
+      />
+      <RelationLink
+        source="profile"
+        sourceLabel="name"
+        resource={TABLE_NAMES.Profiles}
+      />
+      <RelationLink
+        source="event"
+        sourceLabel="title.en"
+        resource={TABLE_NAMES.Events}
+      />
+    </SimpleShowLayout>
   </Show>
 );

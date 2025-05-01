@@ -5,6 +5,8 @@ import {
   SimpleShowLayout,
   TextField,
 } from "react-admin";
+import { RelationLink } from "../../others/RelationLink";
+import { TABLE_NAMES } from "../../../api/Api";
 
 export const RankingShow = () => (
   <Show>
@@ -14,6 +16,11 @@ export const RankingShow = () => (
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
       <TextField source="type" />
+      <RelationLink
+        source="university"
+        sourceLabel="name.en"
+        resource={TABLE_NAMES.Universities}
+      />
       <NumberField source="rank" />
     </SimpleShowLayout>
   </Show>

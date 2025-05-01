@@ -116,6 +116,7 @@ export const resourceToMethod = {
     create: AdminController.bookingsCreate,
     deleteMany: AdminController.bookingsRemoveBatch,
   },
+  [TABLE_NAMES.UserAiQueries]: defaultMethods,
 
   // Unis
   [TABLE_NAMES.Universities]: {
@@ -133,7 +134,7 @@ export const resourceToMethod = {
     update: AdminController.accRatesUpdate,
     updateMany: AdminController.accratesBulkUpdate,
     delete: AdminController.accratesRemove,
-    create: AdminController.accratesCreate,
+    create: AdminController.accRatesCreate,
     deleteMany: AdminController.userBatchDelete,
   },
   [TABLE_NAMES.ApplicationFees]: {
@@ -142,7 +143,7 @@ export const resourceToMethod = {
     update: AdminController.appFeesUpdate,
     updateMany: AdminController.appfeesBulkUpdate,
     delete: AdminController.appfeesRemove,
-    create: AdminController.appfeesCreate,
+    create: AdminController.appFeesCreate,
     deleteMany: AdminController.userBatchDelete,
   },
   [TABLE_NAMES.Deadlines]: {
@@ -196,7 +197,7 @@ export const resourceToMethod = {
     update: AdminController.reqExamsUpdate,
     updateMany: AdminController.reqexamsBulkUpdate,
     delete: AdminController.reqexamsRemove,
-    create: AdminController.reqexamsCreate,
+    create: AdminController.reqExamsCreate,
     deleteMany: AdminController.userBatchDelete,
   },
   [TABLE_NAMES.Scholarships]: {
@@ -214,7 +215,7 @@ export const resourceToMethod = {
     update: AdminController.tuitionFeesUpdate,
     updateMany: AdminController.tuitionfeesBulkUpdate,
     delete: AdminController.tuitionfeesRemove,
-    create: AdminController.tuitionfeesCreate,
+    create: AdminController.tuitionFeesCreate,
     deleteMany: AdminController.userBatchDelete,
   },
   [TABLE_NAMES.UniversityTypes]: {

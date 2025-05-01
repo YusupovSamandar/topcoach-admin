@@ -14,7 +14,7 @@ export const AcceptanceRateEdit = () => (
       <TextInput source="id" />
       <DateInput source="createdAt" />
       <DateInput source="updatedAt" />
-      <TextInput source="deletedAt" />
+      <DateInput source="deletedAt" />
       <NumberInput source="rate" />
       <TranslatableInputs locales={localesList}>
         <TextInput source="notes" />

@@ -6,20 +6,12 @@ import {
   SimpleShowLayout,
   TextField,
   UrlField,
-  useGetOne,
-  useGetRecordId,
 } from "react-admin";
-import { MediaTypeSelect } from "../../users/constants";
-import { OneToOneField } from "../../others/OneToOneField";
 import { TABLE_NAMES } from "../../../api/Api";
+import { RelationLink } from "../../others/RelationLink";
+import { MediaTypeSelect } from "../../users/constants";
+
 export const MediaShow = () => {
-  const mediaId = useGetRecordId();
-  const {
-    data: media,
-    isPending,
-    error,
-  } = useGetOne(TABLE_NAMES.Media, { id: mediaId as string });
-  if (isPending || error) return null;
   return (
     <Show>
       <SimpleShowLayout>
@@ -42,34 +34,26 @@ export const MediaShow = () => {
             else return <ImageField source="url" />;
           }}
         />
-        <OneToOneField
-          data={media.userProfile}
+        <RelationLink
+          source="userProfile"
+          sourceLabel="name"
           resource={TABLE_NAMES.Profiles}
-          label="User"
-        >
-          <TextField source="id" />
-        </OneToOneField>
-        <OneToOneField
-          data={media.university}
+        />
+        <RelationLink
+          source="university"
+          sourceLabel="name.en"
           resource={TABLE_NAMES.Universities}
-          label="University"
-        >
-          <TextField source="id" />
-        </OneToOneField>
-        <OneToOneField
-          data={media.session}
+        />
+        <RelationLink
+          source="session"
+          sourceLabel="type"
           resource={TABLE_NAMES.Sessions}
-          label="Session"
-        >
-          <TextField source="id" />
-        </OneToOneField>
-        <OneToOneField
-          data={media.blog}
+        />
+        <RelationLink
+          source="blog"
+          sourceLabel="title.en"
           resource={TABLE_NAMES.Blogs}
-          label="Blog"
-        >
-          <TextField source="id" />
-        </OneToOneField>
+        />
       </SimpleShowLayout>
     </Show>
   );

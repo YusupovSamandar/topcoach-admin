@@ -15,7 +15,7 @@ export const ScholarshipEdit = () => (
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
-      <TextInput source="deletedAt" readOnly />
+      <DateInput source="deletedAt" readOnly />
       <SelectInput source="type" choices={ScholarshipsSelect} />
       <TranslatableInputs locales={localesList}>
         <TextInput source="name" />

@@ -14,6 +14,7 @@ export const MajorList = () => (
     <DateField source="createdAt" />
     <DateField source="updatedAt" />
     <TextField source="deletedAt" />
+    <TextField source="type" />
     <TextField source="name.en" />
     <TextField source="description.en" />
   </ListWrapper>

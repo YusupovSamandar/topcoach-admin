@@ -992,6 +992,7 @@ export interface ApplicationsSchema {
   parentPhoneNumber: string;
   parentEmail: string;
   emergencyContact: string;
+  country: string;
   email: string;
   /** @default "pending" */
   status: ApplicationStatusEnum;
@@ -1026,19 +1027,6 @@ export interface EssaysSchema {
 export enum EventFormTypeEnum {
   Undergraduate = "undergraduate",
   Postgraduate = "postgraduate",
-}
-
-export interface EventFormsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  type: EventFormTypeEnum;
-  applications: ApplicationsSchema[];
-  essays: EssaysSchema[];
 }
 
 export interface EventsSchema {
@@ -1084,6 +1072,22 @@ export interface EventsSchema {
   /** Locations list */
   locations: any[][];
   forms: EventFormsSchema[];
+  media: string[];
+}
+
+export interface EventFormsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  type: EventFormTypeEnum;
+  event: EventsSchema;
+  additionalForms: AdditionalEventFormsSchema[];
+  applications: ApplicationsSchema[];
+  essays: EssaysSchema[];
 }
 
 export interface ResetPasswordsSchema {
@@ -1405,6 +1409,13 @@ export interface UniversitiesResponseDto {
   total: number;
 }
 
+export interface BaseMajorsDto {
+  /** @format uuid */
+  id: string;
+  name: string;
+  type: MajorTypeEnum;
+}
+
 export interface BaseDto {
   /** @format uuid */
   id: string;
@@ -1412,7 +1423,7 @@ export interface BaseDto {
 }
 
 export interface FiltersDto {
-  majors: BaseDto[];
+  majors: BaseMajorsDto[];
   degrees: BaseDto[];
   certifications: BaseDto[];
   scholarships: ScholarshipsTypesEnum[];
@@ -1540,55 +1551,27 @@ export interface CreateApplicationDto {
   parentPhoneNumber: string;
   parentEmail: string;
   emergencyContact: string;
+  country: string;
   birthDate: string;
   additionalResponses: string[];
   essays: string[];
   isDraft: boolean;
 }
 
-export interface EventsResponseDto {
+export interface EventsListResponseDto {
   id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
   /** Multilingual content (display value) */
   title: string | null | TranslationDto;
-  /** Multilingual content (display value) */
-  summary: string | null | TranslationDto;
   /** @format date-time */
   startDate: string;
   /** @format date-time */
   endDate: string;
-  /** @format date-time */
-  deadline: string;
-  price: number;
-  /** @format date-time */
-  applicationStartDate: string;
-  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
-  content:
-    | {
-        time?: string;
-        blocks?: {
-          id?: string;
-          type?: string;
-          data?: {
-            text?: string;
-            level?: number;
-            style?: string;
-            url?: string;
-            caption?: string;
-            alignment?: string;
-          };
-        };
-        version?: string;
-      }
-    | RichTextTranslationDto;
-  /** Locations list */
-  locations: any[][];
-  forms: EventFormsSchema[];
+}
+
+export interface EventsResponseDto {
+  /** List of events */
+  data: EventsListResponseDto[];
+  count: number;
 }
 
 export interface EventSingleParamDto {
@@ -1812,7 +1795,7 @@ export class HttpClient<SecurityDataType = unknown> {
   private format?: ResponseType;
 
   constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
-    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost:3000/api" });
+    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost/api" });
     this.secure = secure;
     this.format = format;
     this.securityWorker = securityWorker;
@@ -1904,7 +1887,7 @@ export class HttpClient<SecurityDataType = unknown> {
 /**
  * @title topcoach
  * @version 0.0.1
- * @baseUrl http://localhost:3000/api
+ * @baseUrl http://localhost/api
  * @contact
  *
  * TopCoach backend API
@@ -2679,16 +2662,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-acceptance-rates
-     * @name AccratesCreate
+     * @name AccRatesCreate
      * @request POST:/admin/acceptance-rates
      * @secure
-     * @response `201` `void`
+     * @response `default` `AcceptanceRatesSchema`
      */
-    accratesCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    accRatesCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, AcceptanceRatesSchema>({
         path: `/admin/acceptance-rates`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -3126,16 +3111,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-app-fees
-     * @name AppfeesCreate
+     * @name AppFeesCreate
      * @request POST:/admin/application-fees
      * @secure
-     * @response `201` `void`
+     * @response `default` `ApplicationFeesSchema`
      */
-    appfeesCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    appFeesCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ApplicationFeesSchema>({
         path: `/admin/application-fees`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -3576,13 +3563,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name CertsCreate
      * @request POST:/admin/certifications
      * @secure
-     * @response `201` `void`
+     * @response `default` `CertificationsSchema`
      */
-    certsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    certsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, CertificationsSchema>({
         path: `/admin/certifications`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -4023,13 +4012,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name DeadlinesCreate
      * @request POST:/admin/deadlines
      * @secure
-     * @response `201` `void`
+     * @response `default` `DeadlinesSchema`
      */
-    deadlinesCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    deadlinesCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, DeadlinesSchema>({
         path: `/admin/deadlines`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -5066,13 +5057,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name MajorsCreate
      * @request POST:/admin/majors
      * @secure
-     * @response `201` `void`
+     * @response `default` `MajorsSchema`
      */
-    majorsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    majorsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, MajorsSchema>({
         path: `/admin/majors`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -5662,13 +5655,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name RankingsCreate
      * @request POST:/admin/rankings
      * @secure
-     * @response `201` `void`
+     * @response `default` `RankingsSchema`
      */
-    rankingsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    rankingsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, RankingsSchema>({
         path: `/admin/rankings`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -6106,16 +6101,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-reqExams
-     * @name ReqexamsCreate
+     * @name ReqExamsCreate
      * @request POST:/admin/reqExams
      * @secure
-     * @response `201` `void`
+     * @response `default` `ReqExamsSchema`
      */
-    reqexamsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    reqExamsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ReqExamsSchema>({
         path: `/admin/reqExams`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -6407,13 +6404,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name ScholarshipsCreate
      * @request POST:/admin/scholarships
      * @secure
-     * @response `201` `void`
+     * @response `default` `ScholarshipsSchema`
      */
-    scholarshipsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    scholarshipsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ScholarshipsSchema>({
         path: `/admin/scholarships`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -7149,16 +7148,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-tuitionFees
-     * @name TuitionfeesCreate
+     * @name TuitionFeesCreate
      * @request POST:/admin/tuitionFees
      * @secure
-     * @response `201` `void`
+     * @response `default` `TuitionFeesSchema`
      */
-    tuitionfeesCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    tuitionFeesCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, TuitionFeesSchema>({
         path: `/admin/tuitionFees`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -9250,42 +9251,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags Events
-     * @name Apply
-     * @request POST:/camps/{id}/apply
-     * @secure
-     * @response `201` `void`
-     */
-    apply: (id: string, data: CreateApplicationDto, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/camps/${id}/apply`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.FormData,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Events
-     * @name GetMyEvents
-     * @request GET:/camps/me
-     * @secure
-     * @response `200` `void`
-     */
-    getMyEvents: (params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/camps/me`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Events
      * @name CampsList
      * @request GET:/camps
      * @secure
@@ -9318,6 +9283,59 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/camps`,
         method: "DELETE",
         query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name GetCurrentActiveEvent
+     * @request GET:/camps/latest
+     * @secure
+     * @response `default` `EventsSchema`
+     */
+    getCurrentActiveEvent: (params: RequestParams = {}) =>
+      this.request<any, EventsSchema>({
+        path: `/camps/latest`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name Apply
+     * @request POST:/camps/{id}/apply
+     * @secure
+     * @response `201` `void`
+     */
+    apply: (id: string, data: CreateApplicationDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/camps/${id}/apply`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name GetMyEvents
+     * @request GET:/camps/me
+     * @secure
+     * @response `200` `void`
+     */
+    getMyEvents: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/camps/me`,
+        method: "GET",
         secure: true,
         ...params,
       }),

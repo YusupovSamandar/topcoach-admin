@@ -5,10 +5,10 @@ import {
   TextField,
   UrlField,
 } from "react-admin";
-import { MediaTypeSelect } from "../../users/constants";
-import { ListWrapper } from "../../others/ListWrapper";
 import { MediaSchema } from "../../../api/Api";
 import { ResourceFilterType } from "../../../configs/types";
+import { ListWrapper } from "../../others/ListWrapper";
+import { MediaTypeSelect } from "../../users/constants";
 
 const resourceFilters: ResourceFilterType<MediaSchema> = {
   id: <TextField source="id" label="ID" />,

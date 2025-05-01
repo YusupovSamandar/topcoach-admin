@@ -3,7 +3,7 @@ export const ApplicationEdit = () => (
   <Edit>
     <SimpleForm>
       <TextInput source="id" /> <DateInput source="createdAt" />
-      <DateInput source="updatedAt" /> <TextInput source="deletedAt" />
+      <DateInput source="updatedAt" /> <DateInput source="deletedAt" />
       <TextInput source="fullName" /> <TextInput source="primaryPhoneNumber" />
       <TextInput source="secondaryPhoneNumber" />
       <DateInput source="birthDate" /> <TextInput source="email" />

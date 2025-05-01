@@ -1,21 +1,18 @@
 import {
   ArrayInput,
-  DateInput,
   Edit,
   ImageField,
   ImageInput,
-  NumberInput,
   SelectInput,
   SimpleFormIterator,
   TabbedForm,
+  TextArrayInput,
   TextInput,
   TranslatableInputs,
 } from "react-admin";
 import { localesList } from "../../constants";
-import { ScholarshipsSelect, UnivRankSelect } from "../users/constants";
 import { RichTextInput } from "../others/fields/RichTextInput";
-import { TABLE_NAMES } from "../../api/Api";
-import { CustomManyToManyInput } from "../others/inputs/ManyToManyInput";
+import { MediaTypeSelect } from "../users/constants";
 
 export const UnivEdit = () => {
   // const recordId = useGetRecordId();
@@ -39,7 +36,7 @@ export const UnivEdit = () => {
             resource="universities" // Add this line to specify the resource
           />
         </TabbedForm.Tab>
-        <TabbedForm.Tab label="Application fees">
+        {/* <TabbedForm.Tab label="Application fees">
           <ArrayInput source="applicationFees">
             <SimpleFormIterator>
               <NumberInput source="fee" />
@@ -51,8 +48,8 @@ export const UnivEdit = () => {
               </TranslatableInputs>
             </SimpleFormIterator>
           </ArrayInput>
-        </TabbedForm.Tab>
-        <TabbedForm.Tab label="Rankings">
+        </TabbedForm.Tab> */}
+        {/* <TabbedForm.Tab label="Rankings">
           <ArrayInput source="rankings">
             <SimpleFormIterator>
               <SelectInput source="type" choices={UnivRankSelect} />
@@ -100,7 +97,7 @@ export const UnivEdit = () => {
             reference={TABLE_NAMES.Degrees}
             label="University Degrees"
           />
-        </TabbedForm.Tab>
+        </TabbedForm.Tab> */}
         {/* <TabbedForm.Tab label="Majors">
           <ArrayInput source="majors">
             <SimpleFormIterator>
@@ -115,7 +112,7 @@ export const UnivEdit = () => {
           <ArrayInput source="media">
             <SimpleFormIterator>
               <ImageField source="url" label="Image" />
-              <TextInput source="type" />
+              <SelectInput source="type" choices={MediaTypeSelect} />
               <TextInput source="url" />
             </SimpleFormIterator>
           </ArrayInput>
@@ -127,7 +124,7 @@ export const UnivEdit = () => {
             <ImageField source="src" title="title" />
           </ImageInput>
         </TabbedForm.Tab>
-        <TabbedForm.Tab label="Required exams">
+        {/* <TabbedForm.Tab label="Required exams">
           <ArrayInput source="requiredExams">
             <SimpleFormIterator>
               <TextInput source="certification.name" />
@@ -161,7 +158,7 @@ export const UnivEdit = () => {
               </TranslatableInputs>
             </SimpleFormIterator>
           </ArrayInput>
-        </TabbedForm.Tab>
+        </TabbedForm.Tab> */}
         <TabbedForm.Tab label="Location">
           <TextInput source="location.continent" />
           <TranslatableInputs locales={localesList} groupKey="location">
@@ -170,6 +167,16 @@ export const UnivEdit = () => {
             <TextInput source="location.country" />
           </TranslatableInputs>
           <TextInput source="location.zipcode" />
+        </TabbedForm.Tab>
+        <TabbedForm.Tab label="Contacts">
+          <TextArrayInput source="contacts.phoneNumbers" />
+          <TextArrayInput source="contacts.emails" />
+          <TextInput source="socials.linkedin" />
+          <TextInput source="socials.facebook" />
+          <TextInput source="socials.instagram" />
+          <TextInput source="socials.telegram" />
+          <TextInput source="socials.twitter" />
+          <TextInput source="socials.whatsapp" />
           <TextInput source="contacts.website" />
         </TabbedForm.Tab>
 

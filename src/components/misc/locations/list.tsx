@@ -6,11 +6,11 @@ export const LocationList = () => (
       <TextField source="id" />
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
-      <TextField source="deletedAt" />
-      <TextField source="address" />
+      <DateField source="deletedAt" />
+      <TextField source="address.en" />
       <TextField source="zipcode" />
-      <TextField source="region" />
-      <TextField source="country" />
+      <TextField source="region.en" />
+      <TextField source="country.en" />
       <TextField source="continent" />
       <TextField source="coordinates" />
       <UrlField source="url" />

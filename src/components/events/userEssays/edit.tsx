@@ -6,7 +6,7 @@ export const UserEssayEdit = () => (
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
-      <TextInput source="deletedAt" readOnly />
+      <DateInput source="deletedAt" readOnly />
       <TextInput source="content" />
       <TextInput source="aiReviewContent" />
       {/* <TextInput source="application" /> */}

@@ -4,21 +4,12 @@ import {
   SimpleShowLayout,
   TextField,
   TranslatableFields,
-  useGetOne,
-  useGetRecordId,
 } from "react-admin";
-import { localesList } from "../../../constants";
-import { OneToOneField } from "../../others/OneToOneField";
 import { TABLE_NAMES } from "../../../api/Api";
+import { localesList } from "../../../constants";
+import { RelationLink } from "../../others/RelationLink";
 
 export const RequiredExamShow = () => {
-  const examId = useGetRecordId();
-  const {
-    data: exam,
-    isPending,
-    error,
-  } = useGetOne(TABLE_NAMES.RequiredExams, { id: examId as string });
-  if (isPending || error) return null;
   return (
     <Show>
       <SimpleShowLayout>
@@ -30,14 +21,16 @@ export const RequiredExamShow = () => {
         <TranslatableFields locales={localesList} groupKey="notes">
           <TextField source="description" />
         </TranslatableFields>
-        <OneToOneField
+        <RelationLink
+          source="university"
+          sourceLabel="name.en"
+          resource={TABLE_NAMES.Universities}
+        />
+        <RelationLink
+          source="certification"
+          sourceLabel="name"
           resource={TABLE_NAMES.Certifications}
-          data={exam.certification}
-          label="Certificates"
-        >
-          <TextField source="id" />
-          <TextField source="name" />
-        </OneToOneField>
+        />
       </SimpleShowLayout>
     </Show>
   );

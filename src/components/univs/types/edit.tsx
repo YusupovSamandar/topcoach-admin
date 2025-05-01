@@ -13,7 +13,7 @@ export const UnivTypeEdit = () => (
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
-      <TextInput source="deletedAt" readOnly />
+      <DateInput source="deletedAt" readOnly />
       <TranslatableInputs locales={localesList}>
         <TextInput source="name" />
         <TextInput source="notes" />

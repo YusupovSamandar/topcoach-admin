@@ -13,7 +13,7 @@ export const EssayEdit = () => (
     <SimpleForm>
       {" "}
       <TextInput source="id" /> <DateInput source="createdAt" />{" "}
-      <DateInput source="updatedAt" /> <TextInput source="deletedAt" />{" "}
+      <DateInput source="updatedAt" /> <DateInput source="deletedAt" />{" "}
       <TextInput source="title" /> <NumberInput source="maxWordLimit" />{" "}
       <TextInput source="event.id" />{" "}
       <ArrayInput source="userEssays">
@@ -21,7 +21,7 @@ export const EssayEdit = () => (
           <TextInput source="id" />
           <DateInput source="createdAt" />
           <DateInput source="updatedAt" />
-          <TextInput source="deletedAt" />
+          <DateInput source="deletedAt" />
           <TextInput source="content" />
           <TextInput source="aiReviewContent" />
         </SimpleFormIterator>

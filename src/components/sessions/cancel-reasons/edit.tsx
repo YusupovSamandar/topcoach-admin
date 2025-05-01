@@ -6,7 +6,7 @@ export const SessionCancelEdit = () => (
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
-      <TextInput source="deletedAt" readOnly />
+      <DateInput source="deletedAt" readOnly />
       <TextInput source="reason" />
       <TextInput source="session.id" readOnly />
     </SimpleForm>

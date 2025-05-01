@@ -1,10 +1,12 @@
 export * from "./acceptance-rates/edit";
 export * from "./acceptance-rates/list";
 export * from "./acceptance-rates/show";
+export * from "./acceptance-rates/create";
 
 export * from "./application-fees/edit";
 export * from "./application-fees/list";
 export * from "./application-fees/show";
+export * from "./application-fees/create";
 
 export * from "./certifications/edit";
 export * from "./certifications/list";

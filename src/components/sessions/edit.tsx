@@ -16,7 +16,7 @@ export const SessionEdit = () => (
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
-      <TextInput source="deletedAt" readOnly />
+      <DateInput source="deletedAt" readOnly />
       <SelectInput source="type" choices={SessionTypesSelect} />
       <DateInput source="date" />
       <NumberInput source="maxParticipants" />

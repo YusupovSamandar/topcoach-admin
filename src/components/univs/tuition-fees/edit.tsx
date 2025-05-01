@@ -12,7 +12,7 @@ export const TuitionFeeEdit = () => (
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
-      <TextInput source="deletedAt" readOnly />
+      <DateInput source="deletedAt" readOnly />
       <NumberInput source="fee" />
       <TextInput source="notes" />
       <TextInput source="currency.id" readOnly />

@@ -122,6 +122,8 @@ import {
   UnivTypeList,
   UnivTypeShow,
   UnivTypeEdit,
+  AcceptanceRateCreate,
+  ApplicationFeeCreate,
 } from "./univs";
 import { SmsVerifyEdit } from "./users/verifications/sms/edit";
 import { SmsVerifyList } from "./users/verifications/sms/list";
@@ -171,12 +173,14 @@ export const getPages = (resource: ResourceValue) => {
         list: AcceptanceRateList,
         show: AcceptanceRateShow,
         edit: AcceptanceRateEdit,
+        create: AcceptanceRateCreate,
       };
     case TABLE_NAMES.ApplicationFees:
       return {
         list: ApplicationFeeList,
         show: ApplicationFeeShow,
         edit: ApplicationFeeEdit,
+        create: ApplicationFeeCreate,
       };
     case TABLE_NAMES.Deadlines:
       return { list: DeadlineList, show: DeadlineShow, edit: DeadlineEdit };

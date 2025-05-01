@@ -75,7 +75,9 @@ export const getDataProvider = () => {
       return { data: params.ids };
     },
 
-    getManyReference() {
+    getManyReference(resource, params) {
+      console.log("resource", resource);
+      console.log("params", params);
       return { data: [] } as any;
     },
   };
@@ -137,7 +139,91 @@ export const getDataProvider = () => {
     },
     {
       resource: TABLE_NAMES.Universities,
-      beforeUpdate: async (params: any) => {
+      beforeUpdate: async (params) => {
+        // const originalRecord = params.previousData;
+        // const currentData = params.data;
+        // const differences = diff(originalRecord, currentData);
+        // if (!differences) {
+        //   return Promise.reject("Nothing changed"); // No changes
+        // }
+
+        // const patchPayload: any = {};
+
+        // // Define M2M fields that should only send IDs
+        // const m2mIdFields = ['majors', 'degrees', 'universityTypes', 'users', 'selectedBy'];
+
+        // differences.forEach(d => {
+        //     // Basic handling: apply change to patchPayload if path doesn't involve M2M data beyond the ID list
+        //     // This logic needs to be robust!
+        //     const path = d.path || [];
+        //     const fieldName = path[0];
+
+        //     if (m2mIdFields.includes(fieldName)) {
+        //          // If the change is within an M2M array (e.g. changing a major's name), IGNORE it for this payload.
+        //          // We only care if the *list itself* changed.
+        //          // A more robust check would see if the diff path is just ['majors'] or ['majors', index] indicating add/remove/reorder.
+        //          // If the list of majors changed, ensure we send the ID list.
+        //         if (!patchPayload[`${fieldName}Ids`]) {
+        //              // Check if currentData[fieldName] exists and is an array
+        //              if (Array.isArray(currentData[fieldName])) {
+        //                 patchPayload[`${fieldName}Ids`] = currentData[fieldName].map(item => item.id).filter(id => !!id);
+        //              } else {
+        //                 patchPayload[`${fieldName}Ids`] = []; // Handle case where it might be null/undefined
+        //              }
+        //         }
+        //     } else if (/* condition for O2M - e.g., applicationFees - if using Option A */ false && fieldName === 'applicationFees') {
+        //          // If any diff occurs in applicationFees, send the whole current array
+        //          if (!patchPayload.applicationFees) {
+        //              patchPayload.applicationFees = currentData.applicationFees;
+        //          }
+        //     } else {
+        //          // For simple fields, JSONB, O2O changes - apply the diff to the payload
+        //          // The applyChange function from deep-diff might help build the nested structure
+        //          // Or manually build:
+        //          let target = patchPayload;
+        //          for (let i = 0; i < path.length - 1; i++) {
+        //              if (!target[path[i]]) target[path[i]] = {};
+        //              target = target[path[i]];
+        //          }
+        //          // Use the change details (d.kind, d.lhs, d.rhs) from deep-diff
+        //          if (d.kind === 'N') { // New property
+        //              target[path[path.length - 1]] = d.rhs;
+        //          } else if (d.kind === 'E') { // Edited property
+        //              target[path[path.length - 1]] = d.rhs;
+        //          } else if (d.kind === 'D') { // Deleted property - need careful handling
+        //             // Maybe set to null, or backend interprets absence as no change? Check backend impl.
+        //             // delete target[path[path.length - 1]]; // This might not be what PATCH expects
+        //          } else if (d.kind === 'A') { // Array change - Complex! Requires specific handling based on relation type
+        //             // For non-M2M/non-O2M arrays handled above, apply array diff if needed
+        //             // Often better to send the whole changed array if diffing arrays gets too complex
+        //             applyChange(patchPayload, currentData, d); // Use with caution, ensure backend understands
+        //          }
+        //     }
+        // });
+
+        //  // Ensure M2M ID arrays exist even if diff didn't explicitly catch list change (e.g., reordering might not diff well)
+        //  m2mIdFields.forEach(fieldName => {
+        //      if (patchPayload.hasOwnProperty(`${fieldName}Ids`)) { // Check if it was already added by diff logic
+        //         // Compare original IDs vs current IDs for a definitive check
+        //         const originalIds = (originalRecord[fieldName] || []).map((item: any) => item.id).sort();
+        //         const currentIds = (currentData[fieldName] || []).map((item: any) => item.id).sort();
+        //         if (JSON.stringify(originalIds) === JSON.stringify(currentIds)) {
+        //             // If IDs haven't actually changed, remove from payload
+        //             delete patchPayload[`${fieldName}Ids`];
+        //         } else {
+        //             // IDs changed, ensure the final list is in the payload
+        //             patchPayload[`${fieldName}Ids`] = currentIds;
+        //         }
+        //      }
+        //  });
+
+        // if (Object.keys(patchPayload).length === 0) {
+        //      console.log("Diff detected, but no changes included in PATCH payload (potentially only ignored relation data changes).");
+        //      return Promise.resolve({ data: currentData });
+        // }
+
+        // console.log("Sending PATCH payload:", patchPayload);
+
         const newPicture =
           params.data.picture?.rawFile instanceof File
             ? params.data.picture.rawFile
@@ -193,6 +279,165 @@ export const getDataProvider = () => {
                 tags: [MEDIA_TAGS.General],
               })),
             ],
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Degrees,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            universities: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Majors,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            universities: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.UniversityTypes,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            universities: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.AcceptanceRates,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.ApplicationFees,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Deadlines,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Certifications,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            requiredExams: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Rankings,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Exams,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+            certification: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Scholarships,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.TuitionFees,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Links,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+          },
+        };
+      },
+    },
+    {
+      resource: TABLE_NAMES.Locations,
+      beforeUpdate: async (params) => {
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            university: undefined,
+            event: undefined,
+            profile: undefined,
           },
         };
       },

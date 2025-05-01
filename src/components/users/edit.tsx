@@ -26,7 +26,7 @@ export const UserEdit = () => (
         {/* <TextInput source="id" readOnly />
         <DateInput source="createdAt" readOnly />
         <DateInput source="updatedAt" readOnly />
-        <TextInput source="deletedAt" readOnly /> */}
+        <DateInput source="deletedAt" readOnly /> */}
         <TextInput source="email" />
         <SelectInput source="loginMethod" choices={LoginMethodSelect} />
         <TextInput source="phoneNumber" />
@@ -49,7 +49,7 @@ export const UserEdit = () => (
             <TextInput source="id" />
             <DateInput source="createdAt" />
             <DateInput source="updatedAt" />
-            <TextInput source="deletedAt" />
+            <DateInput source="deletedAt" />
             <TextInput source="token" />
           </SimpleFormIterator>
         </ArrayInput> */}
@@ -68,7 +68,7 @@ export const UserEdit = () => (
             <TextInput source="id" />
             <DateInput source="createdAt" />
             <DateInput source="updatedAt" />
-            <TextInput source="deletedAt" />
+            <DateInput source="deletedAt" />
             <NumberInput source="rating" />
             <TextInput source="summary" />
           </SimpleFormIterator>
@@ -78,7 +78,7 @@ export const UserEdit = () => (
             <TextInput source="id" />
             <DateInput source="createdAt" />
             <DateInput source="updatedAt" />
-            <TextInput source="deletedAt" />
+            <DateInput source="deletedAt" />
             <NumberInput source="rating" />
             <TextInput source="summary" />
           </SimpleFormIterator>
@@ -90,7 +90,7 @@ export const UserEdit = () => (
             <TextInput source="id" />
             <DateInput source="createdAt" />
             <DateInput source="updatedAt" />
-            <TextInput source="deletedAt" />
+            <DateInput source="deletedAt" />
             <TextInput source="type" />
             <DateInput source="date" />
             <NumberInput source="maxParticipants" />
@@ -103,7 +103,7 @@ export const UserEdit = () => (
             <TextInput source="id" />
             <DateInput source="createdAt" />
             <DateInput source="updatedAt" />
-            <TextInput source="deletedAt" />
+            <DateInput source="deletedAt" />
             <TextInput source="type" />
             <DateInput source="date" />
             <NumberInput source="maxParticipants" />
@@ -118,7 +118,7 @@ export const UserEdit = () => (
             <TextInput source="id" />
             <DateInput source="createdAt" />
             <DateInput source="updatedAt" />
-            <TextInput source="deletedAt" />
+            <DateInput source="deletedAt" />
             <TextInput source="comment" />
             <TextInput source="reasons" />
           </SimpleFormIterator>
@@ -128,7 +128,7 @@ export const UserEdit = () => (
             <TextInput source="id" />
             <DateInput source="createdAt" />
             <DateInput source="updatedAt" />
-            <TextInput source="deletedAt" />
+            <DateInput source="deletedAt" />
             <TextInput source="comment" />
             <TextInput source="reasons" />
           </SimpleFormIterator>
@@ -140,7 +140,7 @@ export const UserEdit = () => (
             <TextInput source="id" />
             <DateInput source="createdAt" />
             <DateInput source="updatedAt" />
-            <TextInput source="deletedAt" />
+            <DateInput source="deletedAt" />
             <TextInput source="fullName" />
             <TextInput source="primaryPhoneNumber" />
             <TextInput source="secondaryPhoneNumber" />
@@ -153,7 +153,7 @@ export const UserEdit = () => (
                 <TextInput source="id" />
                 <DateInput source="createdAt" />
                 <DateInput source="updatedAt" />
-                <TextInput source="deletedAt" />
+                <DateInput source="deletedAt" />
                 <TextInput source="value" />
                 <TextInput source="multipleValues" />
               </SimpleFormIterator>

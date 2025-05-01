@@ -5,7 +5,9 @@ import {
   TextField,
   TranslatableFields,
 } from "react-admin";
+import { TABLE_NAMES } from "../../../api/Api";
 import { localesList } from "../../../constants";
+import { ManyToOneList } from "../../others/ManyToOneList";
 
 export const DegreeShow = () => (
   <Show>
@@ -18,6 +20,9 @@ export const DegreeShow = () => (
         <TextField source="name" />
         <TextField source="description" />
       </TranslatableFields>
+      <ManyToOneList source="universities" resource={TABLE_NAMES.Universities}>
+        <TextField source="name.en" />
+      </ManyToOneList>
     </SimpleShowLayout>
   </Show>
 );

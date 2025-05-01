@@ -3,7 +3,7 @@ export const ReportEdit = () => (
   <Edit>
     <SimpleForm>
       <TextInput source="id" /> <DateInput source="createdAt" />{" "}
-      <DateInput source="updatedAt" /> <TextInput source="deletedAt" />{" "}
+      <DateInput source="updatedAt" /> <DateInput source="deletedAt" />{" "}
       <TextInput source="comment" /> <TextInput source="reasons" />{" "}
       <TextInput source="reporter.id" /> <TextInput source="subject.id" />{" "}
     </SimpleForm>{" "}
