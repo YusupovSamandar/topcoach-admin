@@ -26,20 +26,10 @@ export const EventShow = () => (
       <DateField source="deadline" />
       <NumberField source="price" />
       <DateField source="applicationStartDate" />
-      <ManyToOneList source="essays" resource={TABLE_NAMES.Essays}>
-        <TextField source="id" />
-        <DateField source="createdAt" />
-        <DateField source="updatedAt" />
-        <TextField source="deletedAt" />
-        <TextField source="title" />
-        <NumberField source="maxWordLimit" />
-        <TextField source="userEssays" />
-      </ManyToOneList>
       <TextField source="form.id" />
-      <ManyToOneList source="applications" resource={TABLE_NAMES.Applications}>
-        <TextField source="fullName" />
-        <TextField source="primaryPhoneNumber" />
-        <TextField source="email" />
+      <ManyToOneList source="forms" resource={TABLE_NAMES.EventForms}>
+        <TextField source="id" />
+        <TextField source="type" />
       </ManyToOneList>
     </SimpleShowLayout>
   </Show>

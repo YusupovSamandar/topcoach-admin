@@ -22,16 +22,18 @@ export const ApplicationShow = () => {
   return (
     <Show>
       <SimpleShowLayout>
-        <TextField source="id" /> <DateField source="createdAt" />
-        <DateField source="updatedAt" /> <TextField source="deletedAt" />
+        <TextField source="id" />
+        <DateField source="createdAt" />
+        <DateField source="updatedAt" />
+        <TextField source="deletedAt" />
         <TextField source="fullName" />
         <TextField source="country" />
         <TextField source="email" />
         <TextField source="emergencyContact" />
         <DateField source="birthDate" />
-        <DateField source="jshshir" />
-        <DateField source="parentEmail" />
-        <DateField source="parentFullName" />
+        <TextField source="jshshir" />
+        <TextField source="parentEmail" />
+        <TextField source="parentFullName" />
         <TextField source="parentPhoneNumber" />
         <TextField source="passportIssuingAuthority" />
         <TextField source="passportNumber" />
