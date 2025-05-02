@@ -4,6 +4,7 @@ import {
   Labeled,
   NumberInput,
   ReferenceInput,
+  required,
   SimpleForm,
   TextInput,
   TranslatableInputs,
@@ -15,7 +16,7 @@ export const AcceptanceRateCreate = () => (
   <Create redirect="show">
     <SimpleForm>
       <Labeled label="Rate in %">
-        <NumberInput source="rate" max={100} min={0} />
+        <NumberInput source="rate" max={100} min={0} validate={required()} />
       </Labeled>
       <TranslatableInputs locales={localesList}>
         <TextInput source="notes" />
@@ -23,15 +24,14 @@ export const AcceptanceRateCreate = () => (
       <ReferenceInput
         source="university.id"
         reference={TABLE_NAMES.Universities}
-        perPage={200}
       >
         <AutocompleteInput
           optionText="name.en"
           optionValue="id"
           parse={(value) => {
-            console.log("value", value);
             return value === "not defined" ? null : value;
           }}
+          filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>
     </SimpleForm>

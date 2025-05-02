@@ -3714,13 +3714,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name ContactsCreate
      * @request POST:/admin/contacts
      * @secure
-     * @response `201` `void`
+     * @response `default` `ContactsSchema`
      */
-    contactsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    contactsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ContactsSchema>({
         path: `/admin/contacts`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -3860,16 +3862,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-currencies
-     * @name CurrencyCreate
+     * @name CurrenciesCreate
      * @request POST:/admin/currencies
      * @secure
-     * @response `201` `void`
+     * @response `default` `CurrenciesSchema`
      */
-    currencyCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    currenciesCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, CurrenciesSchema>({
         path: `/admin/currencies`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -4163,13 +4167,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name DegreesCreate
      * @request POST:/admin/degrees
      * @secure
-     * @response `201` `void`
+     * @response `default` `DegreesSchema`
      */
-    degreesCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    degreesCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, DegreesSchema>({
         path: `/admin/degrees`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -4312,13 +4318,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name EssaysCreate
      * @request POST:/admin/essays
      * @secure
-     * @response `201` `void`
+     * @response `default` `EssaysSchema`
      */
-    essaysCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    essaysCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EssaysSchema>({
         path: `/admin/essays`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -4461,13 +4469,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name EventsCreate
      * @request POST:/admin/events
      * @secure
-     * @response `201` `void`
+     * @response `default` `EventsSchema`
      */
-    eventsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    eventsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EventsSchema>({
         path: `/admin/events`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -4759,13 +4769,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name LinksCreate
      * @request POST:/admin/links
      * @secure
-     * @response `201` `void`
+     * @response `default` `LinksSchema`
      */
-    linksCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    linksCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, LinksSchema>({
         path: `/admin/links`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -4908,13 +4920,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name LocationsCreate
      * @request POST:/admin/locations
      * @secure
-     * @response `201` `void`
+     * @response `default` `LocationsSchema`
      */
-    locationsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    locationsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, LocationsSchema>({
         path: `/admin/locations`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -5806,13 +5820,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name ReportsCreate
      * @request POST:/admin/reports
      * @secure
-     * @response `201` `void`
+     * @response `default` `ReportsSchema`
      */
-    reportsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    reportsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ReportsSchema>({
         path: `/admin/reports`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -5955,13 +5971,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name ReviewsCreate
      * @request POST:/admin/reviews
      * @secure
-     * @response `201` `void`
+     * @response `default` `ReviewsSchema`
      */
-    reviewsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    reviewsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ReviewsSchema>({
         path: `/admin/reviews`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -6704,13 +6722,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name SessionsCreate
      * @request POST:/admin/sessions
      * @secure
-     * @response `201` `void`
+     * @response `default` `SessionsSchema`
      */
-    sessionsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    sessionsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, SessionsSchema>({
         path: `/admin/sessions`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -7299,16 +7319,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-univTypes
-     * @name UnivtypesCreate
+     * @name UnivTypesCreate
      * @request POST:/admin/univs/types
      * @secure
-     * @response `201` `void`
+     * @response `default` `UniversityTypesSchema`
      */
-    univtypesCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    univTypesCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, UniversityTypesSchema>({
         path: `/admin/univs/types`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -7448,16 +7470,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-userEssays
-     * @name UseressaysCreate
+     * @name UserEssaysCreate
      * @request POST:/admin/userEssays
      * @secure
-     * @response `201` `void`
+     * @response `default` `UserEssaysSchema`
      */
-    useressaysCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    userEssaysCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, UserEssaysSchema>({
         path: `/admin/userEssays`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -7865,6 +7889,59 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-univs
+     * @name UnivsFindOne
+     * @request GET:/admin/universities/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    univsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/universities/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsUpdate
+     * @request PUT:/admin/universities/{id}
+     * @secure
+     * @response `default` `UniversitiesSchema`
+     */
+    univsUpdate: (id: string, data: UpdateUnivsDto, params: RequestParams = {}) =>
+      this.request<any, UniversitiesSchema>({
+        path: `/admin/universities/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsRemove
+     * @request DELETE:/admin/universities/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    univsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/universities/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
      * @name Univs
      * @request GET:/admin/universities
      * @secure
@@ -7898,13 +7975,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name UnivsCreate
      * @request POST:/admin/universities
      * @secure
-     * @response `201` `void`
+     * @response `default` `UniversitiesSchema`
      */
-    univsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    univsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, UniversitiesSchema>({
         path: `/admin/universities`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -7953,59 +8032,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/admin/universities`,
         method: "DELETE",
         query: query,
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-univs
-     * @name UnivsUpdate
-     * @request PUT:/admin/universities/{id}
-     * @secure
-     * @response `default` `UniversitiesSchema`
-     */
-    univsUpdate: (id: string, data: UpdateUnivsDto, params: RequestParams = {}) =>
-      this.request<any, UniversitiesSchema>({
-        path: `/admin/universities/${id}`,
-        method: "PUT",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-univs
-     * @name UnivsFindOne
-     * @request GET:/admin/universities/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    univsFindOne: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/universities/${id}`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-univs
-     * @name UnivsRemove
-     * @request DELETE:/admin/universities/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    univsRemove: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/universities/${id}`,
-        method: "DELETE",
         secure: true,
         ...params,
       }),
@@ -8361,16 +8387,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-paymentPlans
-     * @name PaymentplansCreate
+     * @name PaymentPlansCreate
      * @request POST:/admin/paymentPlans
      * @secure
-     * @response `201` `void`
+     * @response `default` `PaymentPlansSchema`
      */
-    paymentplansCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    paymentPlansCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, PaymentPlansSchema>({
         path: `/admin/paymentPlans`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -8513,13 +8541,15 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name BookingsCreate
      * @request POST:/admin/bookings
      * @secure
-     * @response `201` `void`
+     * @response `default` `BookingsSchema`
      */
-    bookingsCreate: (params: RequestParams = {}) =>
-      this.request<void, any>({
+    bookingsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, BookingsSchema>({
         path: `/admin/bookings`,
         method: "POST",
+        body: data,
         secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 

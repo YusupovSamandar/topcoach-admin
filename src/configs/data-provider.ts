@@ -302,7 +302,7 @@ export const getDataProvider = () => {
           ...params,
           data: {
             ...params.data,
-            universities: undefined,
+            // universities: undefined,
           },
         };
       },

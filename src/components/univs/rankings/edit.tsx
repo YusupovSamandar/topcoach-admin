@@ -19,8 +19,10 @@ export const RankingEdit = () => (
       <DateInput source="updatedAt" readOnly />
       <DateInput source="deletedAt" readOnly />
       <SelectInput source="type" choices={UnivRankSelect} />
+      <NumberInput source="rank" />
+
       <ReferenceInput
-        source="university"
+        source="university.id"
         reference={TABLE_NAMES.Universities}
         perPage={200}
       >
@@ -28,12 +30,11 @@ export const RankingEdit = () => (
           optionText="name.en"
           optionValue="id"
           parse={(value) => {
-            console.log("value", value);
             return value === "not defined" ? null : value;
           }}
+          filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>
-      <NumberInput source="rank" />
     </SimpleForm>
   </Edit>
 );

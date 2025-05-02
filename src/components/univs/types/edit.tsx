@@ -6,6 +6,13 @@ import {
   TranslatableInputs,
 } from "react-admin";
 import { localesList } from "../../../constants";
+import { CustomMultiSelect } from "../../others/inputs/inputs/CustomMultiSelect";
+import {
+  validateSelection,
+  searchUniversities,
+  fetchUniversitiesByIds,
+  transformToIdObjects,
+} from "../majors/utils";
 
 export const UnivTypeEdit = () => (
   <Edit>
@@ -18,6 +25,19 @@ export const UnivTypeEdit = () => (
         <TextInput source="name" />
         <TextInput source="notes" />
       </TranslatableInputs>
+      <CustomMultiSelect
+        source="universities"
+        label="Select Universities"
+        validate={validateSelection}
+        fetchOptionsFunction={searchUniversities}
+        fetchByIds={fetchUniversitiesByIds}
+        optionTextField="name.en"
+        transformOutput={transformToIdObjects}
+        placeholder="Search and select universities..."
+        debounceTime={400}
+        fullWidth
+        helperText="Select one or more universities"
+      />
     </SimpleForm>
   </Edit>
 );

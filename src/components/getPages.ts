@@ -124,6 +124,16 @@ import {
   UnivTypeEdit,
   AcceptanceRateCreate,
   ApplicationFeeCreate,
+  MajorCreate2,
+  CertificationCreate,
+  DeadlineCreate,
+  DegreeCreate,
+  RankingCreate,
+  RequiredExamCreate,
+  ScholarshipCreate,
+  TuitionFeeCreate,
+  UnivTypeCreate,
+  UnivCreate,
 } from "./univs";
 import { SmsVerifyEdit } from "./users/verifications/sms/edit";
 import { SmsVerifyList } from "./users/verifications/sms/list";
@@ -167,7 +177,12 @@ export const getPages = (resource: ResourceValue) => {
       };
     // univs
     case TABLE_NAMES.Universities:
-      return { list: UnivList, show: UnivShow, edit: UnivEdit };
+      return {
+        list: UnivList,
+        show: UnivShow,
+        edit: UnivEdit,
+        create: UnivCreate,
+      };
     case TABLE_NAMES.AcceptanceRates:
       return {
         list: AcceptanceRateList,
@@ -183,39 +198,68 @@ export const getPages = (resource: ResourceValue) => {
         create: ApplicationFeeCreate,
       };
     case TABLE_NAMES.Deadlines:
-      return { list: DeadlineList, show: DeadlineShow, edit: DeadlineEdit };
+      return {
+        list: DeadlineList,
+        show: DeadlineShow,
+        edit: DeadlineEdit,
+        create: DeadlineCreate,
+      };
     case TABLE_NAMES.Certifications:
       return {
         list: CertificationList,
         show: CertificationShow,
         edit: CertificationEdit,
+        create: CertificationCreate,
       };
     case TABLE_NAMES.Degrees:
-      return { list: DegreeList, show: DegreeShow, edit: DegreeEdit };
+      return {
+        list: DegreeList,
+        show: DegreeShow,
+        edit: DegreeEdit,
+        create: DegreeCreate,
+      };
     case TABLE_NAMES.Majors:
-      return { list: MajorList, show: MajorShow, edit: MajorEdit };
+      return {
+        list: MajorList,
+        show: MajorShow,
+        edit: MajorEdit,
+        create: MajorCreate2,
+      };
     case TABLE_NAMES.Rankings:
-      return { list: RankingList, show: RankingShow, edit: RankingEdit };
+      return {
+        list: RankingList,
+        show: RankingShow,
+        edit: RankingEdit,
+        create: RankingCreate,
+      };
     case TABLE_NAMES.RequiredExams:
       return {
         list: RequiredExamList,
         show: RequiredExamShow,
         edit: RequiredExamEdit,
+        create: RequiredExamCreate,
       };
     case TABLE_NAMES.Scholarships:
       return {
         list: ScholarshipList,
         show: ScholarshipShow,
         edit: ScholarshipEdit,
+        create: ScholarshipCreate,
       };
     case TABLE_NAMES.TuitionFees:
       return {
         list: TuitionFeeList,
         show: TuitionFeeShow,
         edit: TuitionFeeEdit,
+        create: TuitionFeeCreate,
       };
     case TABLE_NAMES.UniversityTypes:
-      return { list: UnivTypeList, show: UnivTypeShow, edit: UnivTypeEdit };
+      return {
+        list: UnivTypeList,
+        show: UnivTypeShow,
+        edit: UnivTypeEdit,
+        create: UnivTypeCreate,
+      };
 
     // sesisons
     case TABLE_NAMES.Sessions:

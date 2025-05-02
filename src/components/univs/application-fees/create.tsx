@@ -3,6 +3,7 @@ import {
   Create,
   NumberInput,
   ReferenceInput,
+  required,
   SimpleForm,
   TextInput,
   TranslatableInputs,
@@ -13,7 +14,7 @@ import { localesList } from "../../../constants";
 export const ApplicationFeeCreate = () => (
   <Create redirect="show">
     <SimpleForm>
-      <NumberInput source="fee" />
+      <NumberInput source="fee" validate={required()} />
       <TranslatableInputs locales={localesList}>
         <TextInput source="notes" />
       </TranslatableInputs>
@@ -28,6 +29,7 @@ export const ApplicationFeeCreate = () => (
             console.log("value", value);
             return value === "not defined" ? null : value;
           }}
+          filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>
       <ReferenceInput source="currency.id" reference={TABLE_NAMES.Currencies}>
