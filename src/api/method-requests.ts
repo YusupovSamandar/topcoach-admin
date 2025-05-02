@@ -224,7 +224,7 @@ export const resourceToMethod = {
     update: AdminController.univTypesUpdate,
     updateMany: AdminController.univtypesBulkUpdate,
     delete: AdminController.univtypesRemove,
-    create: AdminController.univtypesCreate,
+    create: AdminController.univTypesCreate,
     deleteMany: AdminController.userBatchDelete,
   },
 
@@ -318,7 +318,7 @@ export const resourceToMethod = {
     update: AdminController.userEssaysUpdate,
     updateMany: AdminController.useressaysBulkUpdate,
     delete: AdminController.useressaysRemove,
-    create: AdminController.useressaysCreate,
+    create: AdminController.userEssaysCreate,
     deleteMany: AdminController.userBatchDelete,
   },
 
@@ -329,7 +329,7 @@ export const resourceToMethod = {
     update: AdminController.currenciesUpdate,
     updateMany: AdminController.currencyBulkUpdate,
     delete: AdminController.currencyRemove,
-    create: AdminController.currencyCreate,
+    create: AdminController.currenciesCreate,
     deleteMany: AdminController.userBatchDelete,
   },
   [TABLE_NAMES.Links]: {
@@ -383,7 +383,7 @@ export const resourceToMethod = {
     update: AdminController.paymentPlansUpdate,
     updateMany: AdminController.paymentplansBulkUpdate,
     delete: AdminController.paymentplansRemove,
-    create: AdminController.paymentplansCreate,
+    create: AdminController.paymentPlansCreate,
     deleteMany: AdminController.paymentplansRemoveBatch,
   },
 
