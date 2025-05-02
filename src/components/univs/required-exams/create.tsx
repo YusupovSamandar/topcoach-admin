@@ -25,9 +25,6 @@ export const RequiredExamCreate = () => (
         <AutocompleteInput
           optionText="name.en"
           optionValue="id"
-          parse={(value) => {
-            return value === "not defined" ? null : value;
-          }}
           filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>
@@ -38,9 +35,6 @@ export const RequiredExamCreate = () => (
         <AutocompleteInput
           optionText="name"
           optionValue="id"
-          parse={(value) => {
-            return value === "not defined" ? null : value;
-          }}
           filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>

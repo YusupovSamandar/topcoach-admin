@@ -1,4 +1,5 @@
 import {
+  DateField,
   FunctionField,
   ImageField,
   SelectField,
@@ -34,5 +35,9 @@ export const MediaList = () => (
     />
     <TextField source="tags" />
     <UrlField source="url" />
+    <TextField source="id" />
+    <DateField source="createdAt" />
+    <DateField source="updatedAt" />
+    <DateField source="deletedAt" />
   </ListWrapper>
 );

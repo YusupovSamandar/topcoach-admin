@@ -29,9 +29,6 @@ export const RankingEdit = () => (
         <AutocompleteInput
           optionText="name.en"
           optionValue="id"
-          parse={(value) => {
-            return value === "not defined" ? null : value;
-          }}
           filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>

@@ -24,13 +24,11 @@ export const DeadlineEdit = () => (
       <ReferenceInput
         source="university.id"
         reference={TABLE_NAMES.Universities}
+        perPage={200}
       >
         <AutocompleteInput
           optionText="name.en"
           optionValue="id"
-          parse={(value) => {
-            return value === "not defined" ? null : value;
-          }}
           filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>

@@ -42,7 +42,7 @@ export const resourceToMethod = {
     updateMany: AdminController.contactsBulkUpdate,
     delete: AdminController.contactsRemove,
     create: AdminController.contactsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.MentorProfiles]: {
     getList: AdminController.mentorprofiles,
@@ -51,7 +51,7 @@ export const resourceToMethod = {
     updateMany: AdminController.mentorprofilesBulkUpdate,
     delete: AdminController.mentorprofilesRemove,
     create: AdminController.mentorprofilesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Profiles]: {
     getList: AdminController.profiles,
@@ -60,7 +60,7 @@ export const resourceToMethod = {
     updateMany: AdminController.profilesBulkUpdate,
     delete: AdminController.profilesRemove,
     create: AdminController.profilesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.ResetPasswords]: {
     getList: AdminController.resetpasswords,
@@ -69,7 +69,7 @@ export const resourceToMethod = {
     updateMany: AdminController.resetpasswordsBulkUpdate,
     delete: AdminController.resetpasswordsRemove,
     create: AdminController.resetpasswordsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.SmsVerifications]: {
     getList: AdminController.smsverify,
@@ -78,7 +78,7 @@ export const resourceToMethod = {
     updateMany: AdminController.smsverifyBulkUpdate,
     delete: AdminController.smsverifyRemove,
     create: AdminController.smsverifyCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Socials]: {
     getList: AdminController.socials,
@@ -87,7 +87,7 @@ export const resourceToMethod = {
     updateMany: AdminController.socialsBulkUpdate,
     delete: AdminController.socialsRemove,
     create: AdminController.socialsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.UserTokens]: {
     getList: AdminController.usertokens,
@@ -96,7 +96,7 @@ export const resourceToMethod = {
     updateMany: AdminController.usertokensBulkUpdate,
     delete: AdminController.usertokensRemove,
     create: AdminController.usertokensCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.UserVerifications]: {
     getList: AdminController.verifications,
@@ -105,7 +105,7 @@ export const resourceToMethod = {
     updateMany: AdminController.verificationsBulkUpdate,
     delete: AdminController.verificationsRemove,
     create: AdminController.verificationsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Bookings]: {
     getList: AdminController.bookings,
@@ -126,7 +126,7 @@ export const resourceToMethod = {
     updateMany: AdminController.univsBulkUpdate,
     delete: AdminController.univsRemove,
     create: AdminController.univsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.AcceptanceRates]: {
     getList: AdminController.accrates,
@@ -135,7 +135,7 @@ export const resourceToMethod = {
     updateMany: AdminController.accratesBulkUpdate,
     delete: AdminController.accratesRemove,
     create: AdminController.accRatesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.ApplicationFees]: {
     getList: AdminController.appfees,
@@ -144,7 +144,7 @@ export const resourceToMethod = {
     updateMany: AdminController.appfeesBulkUpdate,
     delete: AdminController.appfeesRemove,
     create: AdminController.appFeesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Deadlines]: {
     getList: AdminController.deadlines,
@@ -153,7 +153,7 @@ export const resourceToMethod = {
     updateMany: AdminController.deadlinesBulkUpdate,
     delete: AdminController.deadlinesRemove,
     create: AdminController.deadlinesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Certifications]: {
     getList: AdminController.certs,
@@ -162,7 +162,7 @@ export const resourceToMethod = {
     updateMany: AdminController.certsBulkUpdate,
     delete: AdminController.certsRemove,
     create: AdminController.certsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Degrees]: {
     getList: AdminController.degrees,
@@ -171,7 +171,7 @@ export const resourceToMethod = {
     updateMany: AdminController.degreesBulkUpdate,
     delete: AdminController.degreesRemove,
     create: AdminController.degreesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Majors]: {
     getList: AdminController.majors,
@@ -180,7 +180,7 @@ export const resourceToMethod = {
     updateMany: AdminController.majorsBulkUpdate,
     delete: AdminController.majorsRemove,
     create: AdminController.majorsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Rankings]: {
     getList: AdminController.rankings,
@@ -189,7 +189,7 @@ export const resourceToMethod = {
     updateMany: AdminController.rankingsBulkUpdate,
     delete: AdminController.rankingsRemove,
     create: AdminController.rankingsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.RequiredExams]: {
     getList: AdminController.reqexams,
@@ -198,7 +198,7 @@ export const resourceToMethod = {
     updateMany: AdminController.reqexamsBulkUpdate,
     delete: AdminController.reqexamsRemove,
     create: AdminController.reqExamsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Scholarships]: {
     getList: AdminController.scholarships,
@@ -207,7 +207,7 @@ export const resourceToMethod = {
     updateMany: AdminController.scholarshipsBulkUpdate,
     delete: AdminController.scholarshipsRemove,
     create: AdminController.scholarshipsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.TuitionFees]: {
     getList: AdminController.tuitionfees,
@@ -216,7 +216,7 @@ export const resourceToMethod = {
     updateMany: AdminController.tuitionfeesBulkUpdate,
     delete: AdminController.tuitionfeesRemove,
     create: AdminController.tuitionFeesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.UniversityTypes]: {
     getList: AdminController.univtypes,
@@ -225,7 +225,7 @@ export const resourceToMethod = {
     updateMany: AdminController.univtypesBulkUpdate,
     delete: AdminController.univtypesRemove,
     create: AdminController.univTypesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
 
   // Sessions
@@ -236,7 +236,7 @@ export const resourceToMethod = {
     updateMany: AdminController.sessionsBulkUpdate,
     delete: AdminController.sessionsRemove,
     create: AdminController.sessionsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.SessionCancels]: {
     getList: AdminController.sessioncancels,
@@ -245,7 +245,7 @@ export const resourceToMethod = {
     updateMany: AdminController.sessioncancelsBulkUpdate,
     delete: AdminController.sessioncancelsRemove,
     create: AdminController.sessioncancelsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
 
   // Events
@@ -256,7 +256,7 @@ export const resourceToMethod = {
     updateMany: AdminController.eventsBulkUpdate,
     delete: AdminController.eventsRemove,
     create: AdminController.eventsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.AdditionalEventFormsResponses]: {
     getList: AdminController.addresponses,
@@ -265,7 +265,7 @@ export const resourceToMethod = {
     updateMany: AdminController.addresponsesBulkUpdate,
     delete: AdminController.addresponsesRemove,
     create: AdminController.addresponsesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.AdditionalEventForms]: {
     getList: AdminController.additionalform,
@@ -274,7 +274,7 @@ export const resourceToMethod = {
     updateMany: AdminController.additionalformBulkUpdate,
     delete: AdminController.additionalformRemove,
     create: AdminController.additionalformCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Applications]: {
     getList: AdminController.applications,
@@ -283,7 +283,7 @@ export const resourceToMethod = {
     updateMany: AdminController.applicationsBulkUpdate,
     delete: AdminController.applicationsRemove,
     create: AdminController.applicationsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Calendars]: {
     getList: AdminController.calendars,
@@ -292,7 +292,7 @@ export const resourceToMethod = {
     updateMany: AdminController.calendarsBulkUpdate,
     delete: AdminController.calendarsRemove,
     create: AdminController.calendarsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Essays]: {
     getList: AdminController.essays,
@@ -301,7 +301,7 @@ export const resourceToMethod = {
     updateMany: AdminController.essaysBulkUpdate,
     delete: AdminController.essaysRemove,
     create: AdminController.essaysCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.EventForms]: {
     getList: AdminController.forms,
@@ -310,7 +310,7 @@ export const resourceToMethod = {
     updateMany: AdminController.formsBulkUpdate,
     delete: AdminController.formsRemove,
     create: AdminController.formsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.UserEssays]: {
     getList: AdminController.useressays,
@@ -319,7 +319,7 @@ export const resourceToMethod = {
     updateMany: AdminController.useressaysBulkUpdate,
     delete: AdminController.useressaysRemove,
     create: AdminController.userEssaysCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
 
   // Others
@@ -330,7 +330,7 @@ export const resourceToMethod = {
     updateMany: AdminController.currencyBulkUpdate,
     delete: AdminController.currencyRemove,
     create: AdminController.currenciesCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Links]: {
     getList: AdminController.links,
@@ -339,7 +339,7 @@ export const resourceToMethod = {
     updateMany: AdminController.linksBulkUpdate,
     delete: AdminController.linksRemove,
     create: AdminController.linksCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Locations]: {
     getList: AdminController.locations,
@@ -348,7 +348,7 @@ export const resourceToMethod = {
     updateMany: AdminController.locationsBulkUpdate,
     delete: AdminController.locationsRemove,
     create: AdminController.locationsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Media]: {
     getList: AdminController.media,
@@ -366,7 +366,7 @@ export const resourceToMethod = {
     updateMany: AdminController.reportsBulkUpdate,
     delete: AdminController.reportsRemove,
     create: AdminController.reportsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Reviews]: {
     getList: AdminController.reviews,
@@ -375,7 +375,7 @@ export const resourceToMethod = {
     updateMany: AdminController.reviewsBulkUpdate,
     delete: AdminController.reviewsRemove,
     create: AdminController.reviewsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.PaymentPlans]: {
     getList: AdminController.paymentplans,
@@ -395,7 +395,7 @@ export const resourceToMethod = {
     updateMany: AdminController.paymentsBulkUpdate,
     delete: AdminController.paymentsRemove,
     create: AdminController.paymentsCreate,
-    deleteMany: AdminController.userBatchDelete,
+    deleteMany: defaultMethods.deleteMany,
   },
   [TABLE_NAMES.Blogs]: {
     getList: AdminController.blogs,

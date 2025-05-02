@@ -290,7 +290,7 @@ export const getDataProvider = () => {
           ...params,
           data: {
             ...params.data,
-            universities: undefined,
+            // universities: undefined,
           },
         };
       },
@@ -314,7 +314,7 @@ export const getDataProvider = () => {
           ...params,
           data: {
             ...params.data,
-            universities: undefined,
+            // universities: undefined,
           },
         };
       },
@@ -350,7 +350,7 @@ export const getDataProvider = () => {
           ...params,
           data: {
             ...params.data,
-            university: undefined,
+            // university: undefined,
           },
         };
       },
@@ -374,7 +374,7 @@ export const getDataProvider = () => {
           ...params,
           data: {
             ...params.data,
-            university: undefined,
+            // university: undefined,
           },
         };
       },
@@ -386,8 +386,6 @@ export const getDataProvider = () => {
           ...params,
           data: {
             ...params.data,
-            university: undefined,
-            certification: undefined,
           },
         };
       },
@@ -399,7 +397,7 @@ export const getDataProvider = () => {
           ...params,
           data: {
             ...params.data,
-            university: undefined,
+            // university: undefined,
           },
         };
       },
@@ -411,7 +409,7 @@ export const getDataProvider = () => {
           ...params,
           data: {
             ...params.data,
-            university: undefined,
+            // university: undefined,
           },
         };
       },

@@ -22,9 +22,6 @@ export const TuitionFeeEdit = () => (
         <AutocompleteInput
           optionText="name"
           optionValue="id"
-          parse={(value) => {
-            return value === "not defined" ? null : value;
-          }}
           filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>
@@ -38,9 +35,6 @@ export const TuitionFeeEdit = () => (
           optionValue="id"
           inputText={(record) => record?.name?.en || ""} // For displaying the selected value
           matchSuggestion={() => true} // Usually needed with inputText function
-          // parse={(value) => {
-          //   return value === "not defined" ? null : value;
-          // }}
           filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>

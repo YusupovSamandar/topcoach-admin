@@ -23,14 +23,7 @@ export const ApplicationFeeEdit = () => (
         <TextInput source="notes" />
       </TranslatableInputs>
       <ReferenceInput source="currency.id" reference={TABLE_NAMES.Currencies}>
-        <AutocompleteInput
-          optionText="name"
-          optionValue="id"
-          parse={(value) => {
-            console.log("value", value);
-            return value === "not defined" ? null : value;
-          }}
-        />
+        <AutocompleteInput optionText="name" optionValue="id" />
       </ReferenceInput>
     </SimpleForm>
   </Edit>

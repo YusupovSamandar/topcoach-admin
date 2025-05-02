@@ -19,9 +19,6 @@ export const TuitionFeeCreate = () => (
           optionText="name"
           optionValue="id"
           validate={required()}
-          parse={(value) => {
-            return value === "not defined" ? null : value;
-          }}
           filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>
@@ -33,9 +30,6 @@ export const TuitionFeeCreate = () => (
           optionText="name.en"
           optionValue="id"
           validate={required()}
-          parse={(value) => {
-            return value === "not defined" ? null : value;
-          }}
           filterToQuery={(searchText) => ({ name: searchText })}
         />
       </ReferenceInput>
