@@ -113,7 +113,7 @@ export const UnivEdit = () => {
             <SimpleFormIterator>
               <ImageField source="url" label="Image" />
               <SelectInput source="type" choices={MediaTypeSelect} />
-              <TextInput source="url" />
+              <TextInput source="url" readOnly />
             </SimpleFormIterator>
           </ArrayInput>
           <ImageInput

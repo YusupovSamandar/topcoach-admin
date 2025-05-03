@@ -17,6 +17,7 @@ import {
   PaymentMethodEnum,
   UserRole,
   MajorTypeEnum,
+  EventFormTypeEnum,
 } from "../../api/Api";
 
 export const transformToEnumSelect = (enumObj: Record<string, any>) =>
@@ -58,3 +59,5 @@ export const MediaTagsSelect = transformToEnumSelect(MEDIA_TAGS);
 
 // payments
 export const BookingStatusSelect = transformToEnumSelect(BookingStatusEnum);
+
+export const EventFormTypeSelect = transformToEnumSelect(EventFormTypeEnum);

@@ -102,7 +102,7 @@ export const EventsGroupResources = [
   { path: TABLE_NAMES.Events, label: "Events", icon: LocalActivityIcon },
   {
     path: TABLE_NAMES.AdditionalEventFormsResponses,
-    label: "Additional Form Responses",
+    label: "Form Responses",
     icon: NoteIcon,
   },
   {

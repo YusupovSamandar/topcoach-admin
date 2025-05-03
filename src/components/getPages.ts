@@ -144,6 +144,7 @@ import { PaymentEdit } from "./payments/edit";
 import { BookingEdit } from "./payments/bookings/edit";
 import { BookingList } from "./payments/bookings/list";
 import { BookingShow } from "./payments/bookings/detail";
+import { MediaCreate } from "./events/create";
 
 export const getPages = (resource: ResourceValue) => {
   switch (resource) {
@@ -275,7 +276,12 @@ export const getPages = (resource: ResourceValue) => {
 
     // events
     case TABLE_NAMES.Events:
-      return { list: EventList, show: EventShow, edit: EventEdit };
+      return {
+        list: EventList,
+        show: EventShow,
+        edit: EventEdit,
+        create: MediaCreate,
+      };
     case TABLE_NAMES.AdditionalEventFormsResponses:
       return {
         list: ExtraFormResponseList,
