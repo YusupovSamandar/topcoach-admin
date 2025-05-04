@@ -1,0 +1,60 @@
+/* Style for selected text within Editor.js */
+.codex-editor ::selection {
+  background-color: #3b82f6; /* Example: A medium blue background */
+  color: #ffffff; /* White text color for contrast */
+}
+
+/* Firefox specific */
+.codex-editor ::-moz-selection {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.codex-editor .cdx-input, /* General Editor.js input class */
+.codex-editor .ce-inline-tool-input /* Specific class for inline tool inputs */ {
+  background-color: #ffffff !important; /* Ensure background is white */
+  color: #000000 !important; /* Set text color to black */
+  border: 1px solid #cccccc; /* Add a subtle border for visibility */
+  padding: 4px 8px; /* Add some padding */
+  border-radius: 4px; /* Slightly rounded corners */
+}
+
+/* Style for placeholder text in Editor.js inputs */
+.codex-editor .cdx-input::placeholder,
+.codex-editor .ce-inline-tool-input::placeholder {
+  color: #888888; /* Lighter gray for placeholder text */
+}
+
+.codex-editor .ce-toolbar__plus,
+.codex-editor .ce-toolbar__settings-btn,
+.codex-editor .ce-inline-tool, /* Style inline toolbar buttons too */
+.codex-editor .cdx-settings-button /* Style settings panel buttons */ {
+  background-color: #f9fafb; /* Very light gray background */
+  color: #1f2937; /* Dark gray for icon/text */
+  border: 1px solid #d1d5db; /* Light gray border */
+  border-radius: 4px; /* Match input style */
+  display: inline-flex; /* Ensure proper alignment */
+  align-items: center;
+  justify-content: center;
+  padding: 4px; /* Add some padding */
+  margin: 0 2px; /* Add slight margin between buttons */
+  box-shadow: none; /* Remove any default shadows */
+}
+
+/* Ensure SVGs inside buttons inherit the color */
+.codex-editor .ce-toolbar__plus svg,
+.codex-editor .ce-toolbar__settings-btn svg,
+.codex-editor .ce-inline-tool svg,
+.codex-editor .cdx-settings-button svg {
+  fill: currentColor; /* Make SVG use the button's text color */
+}
+
+/* Style for hover state */
+.codex-editor .ce-toolbar__plus:hover,
+.codex-editor .ce-toolbar__settings-btn:hover,
+.codex-editor .ce-inline-tool:hover,
+.codex-editor .cdx-settings-button:hover {
+  background-color: #f3f4f6; /* Slightly darker gray on hover */
+  border-color: #9ca3af; /* Darker border on hover */
+  color: #111827; /* Slightly darker text/icon on hover */
+}

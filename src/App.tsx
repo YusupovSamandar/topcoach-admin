@@ -12,6 +12,7 @@ import { getAuthProvider } from "./configs/auth.provider";
 import { Layout } from "./components/others/Layout";
 import { getPages } from "./components/getPages";
 import { TABLE_NAMES } from "./api/Api";
+import "./styles.css";
 
 const authProvider = getAuthProvider();
 export const App = () => {

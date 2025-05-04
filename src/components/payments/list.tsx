@@ -33,7 +33,7 @@ const resourceFilters: ResourceFilterType<PaymentsSchema> = {
 };
 
 export const PaymentList = () => (
-  <ListWrapper filters={resourceFilters}>
+  <ListWrapper noCreate filters={resourceFilters}>
     <TextField source="id" />
     <DateField source="createdAt" />
     <DateField source="updatedAt" />

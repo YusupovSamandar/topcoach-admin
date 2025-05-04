@@ -9,7 +9,7 @@ import {
 import { ListWrapper } from "../../others/ListWrapper";
 
 export const EssayList = () => (
-  <ListWrapper>
+  <ListWrapper noCreate>
     <TextField source="id" />
     <DateField source="createdAt" />
     <DateField source="updatedAt" />

@@ -12,13 +12,18 @@ import { ListActions } from "./ListActions";
 
 interface Props<T> extends PropsWithChildren {
   filters?: ResourceFilterType<T>;
+  noCreate?: boolean;
 }
-export function ListWrapper<T>({ filters, children }: Props<T>) {
+export function ListWrapper<T>({
+  filters,
+  children,
+  noCreate = false,
+}: Props<T>) {
   const listFilters = Object.values(
     filters ?? [<TextInput label="Id" source="id" key={"id"} />],
   ) as ReactElement[];
   return (
-    <List actions={<ListActions />} filters={listFilters}>
+    <List actions={<ListActions noCreate={noCreate} />} filters={listFilters}>
       <DatagridConfigurable>
         {children}
         <WrapperField label="Actions">

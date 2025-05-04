@@ -21,6 +21,7 @@ export const EventFormShow = () => {
       <SimpleShowLayout>
         <TextField source="id" /> <DateField source="createdAt" />
         <DateField source="updatedAt" /> <TextField source="deletedAt" />
+        <TextField source="type" />
         <ManyToOneList
           source="additionalForms"
           resource={TABLE_NAMES.AdditionalEventForms}

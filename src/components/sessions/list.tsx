@@ -17,7 +17,7 @@ const resourceFilters: ResourceFilterType<SessionsSchema> = {
 };
 
 export const SessionList = () => (
-  <ListWrapper filters={resourceFilters}>
+  <ListWrapper noCreate filters={resourceFilters}>
     <TextField source="id" />
     <DateField source="createdAt" />
     <DateField source="updatedAt" />

@@ -18,7 +18,7 @@ const resourceFilters: ResourceFilterType<BookingsSchema> = {
 };
 
 export const BookingList = () => (
-  <ListWrapper filters={resourceFilters}>
+  <ListWrapper noCreate filters={resourceFilters}>
     <TextField source="id" />
     <DateField source="createdAt" />
     <DateField source="updatedAt" />

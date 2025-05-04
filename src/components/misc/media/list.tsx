@@ -17,7 +17,7 @@ const resourceFilters: ResourceFilterType<MediaSchema> = {
 };
 
 export const MediaList = () => (
-  <ListWrapper filters={resourceFilters}>
+  <ListWrapper noCreate filters={resourceFilters}>
     <SelectField source="type" choices={MediaTypeSelect} />
     <FunctionField
       label="Preview"

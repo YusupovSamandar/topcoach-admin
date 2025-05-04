@@ -1,5 +1,7 @@
 import {
   DateField,
+  FunctionField,
+  ImageField,
   NumberField,
   Show,
   TabbedShowLayout,
@@ -45,7 +47,21 @@ export const EventShow = () => {
             <TextField source="type" />
           </ManyToOneList>
           <ManyToOneList source="media" resource={TABLE_NAMES.Media}>
-            <TextField source="id" />
+            <FunctionField
+              label="Preview"
+              source="media"
+              render={(record: any) => {
+                if (record.type === "video")
+                  return (
+                    <video
+                      controls
+                      src={`${record.url}`}
+                      style={{ maxWidth: "100%", maxHeight: "300px" }}
+                    />
+                  );
+                else return <ImageField source="url" />;
+              }}
+            />
             <TextField source="type" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>

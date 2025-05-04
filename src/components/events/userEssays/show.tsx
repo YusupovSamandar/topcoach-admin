@@ -29,7 +29,7 @@ export const UserEssayShow = () => {
         <OneToOneField
           resource={TABLE_NAMES.Applications}
           data={userEssays.application}
-          label="Applications"
+          label="Application"
         >
           <TextField source="id" />
           <TextField source="fullName" />
@@ -37,7 +37,7 @@ export const UserEssayShow = () => {
         <OneToOneField
           resource={TABLE_NAMES.Essays}
           data={userEssays.essay}
-          label="Essays"
+          label="Essay"
         >
           <TextField source="id" />
           <TextField source="title" />

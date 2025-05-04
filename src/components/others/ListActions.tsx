@@ -6,11 +6,11 @@ import {
   TopToolbar,
 } from "react-admin";
 
-export const ListActions = () => (
+export const ListActions = ({ noCreate = false }: { noCreate?: boolean }) => (
   <TopToolbar>
     <SelectColumnsButton />
     <FilterButton />
-    <CreateButton />
+    {noCreate ? null : <CreateButton />}
     <ExportButton />
   </TopToolbar>
 );

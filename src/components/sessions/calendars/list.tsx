@@ -2,7 +2,7 @@ import { DateField, ReferenceField, TextField } from "react-admin";
 import { ListWrapper } from "../../others/ListWrapper";
 
 export const CalendarList = () => (
-  <ListWrapper>
+  <ListWrapper noCreate>
     <TextField source="id" />
     <DateField source="createdAt" />
     <DateField source="updatedAt" />
