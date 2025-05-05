@@ -300,6 +300,7 @@ export const getDataProvider = () => {
             ...params.data,
             picture: undefined,
             media: [
+              ...(params.data.media ?? []),
               ...res.map((f) => ({
                 type: getMediaEnumType(f.mimetype),
                 url: f.url,

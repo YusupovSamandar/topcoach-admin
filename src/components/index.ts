@@ -7,6 +7,8 @@ export * from "./users/edit";
 export * from "./users/detail";
 export * from "./users/create";
 
+export * from "./events";
+
 export * from "./users/mentors/list";
 export * from "./users/mentors/edit";
 export * from "./users/mentors/show";
