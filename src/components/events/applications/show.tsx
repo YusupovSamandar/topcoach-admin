@@ -1,72 +1,64 @@
 import {
   DateField,
+  SelectField,
   Show,
-  SimpleShowLayout,
+  TabbedShowLayout,
   TextField,
-  useGetOne,
-  useGetRecordId,
 } from "react-admin";
-import { ManyToOneList } from "../../others/ManyToOneList";
 import { TABLE_NAMES } from "../../../api/Api";
-import { OneToOneField } from "../../others/OneToOneField";
+import { ManyToOneList } from "../../others/ManyToOneList";
+import { RelationLink } from "../../others/RelationLink";
+import { ApplicationStatusSelect } from "../../users/constants";
 export const ApplicationShow = () => {
-  const applcId = useGetRecordId();
-  const {
-    data: data,
-    isPending,
-    error,
-  } = useGetOne(TABLE_NAMES.Applications, {
-    id: applcId as string,
-  });
-  if (isPending || error) return null;
   return (
     <Show>
-      <SimpleShowLayout>
-        <TextField source="id" />
-        <DateField source="createdAt" />
-        <DateField source="updatedAt" />
-        <TextField source="deletedAt" />
-        <TextField source="fullName" />
-        <TextField source="country" />
-        <TextField source="email" />
-        <TextField source="emergencyContact" />
-        <DateField source="birthDate" />
-        <TextField source="jshshir" />
-        <TextField source="parentEmail" />
-        <TextField source="parentFullName" />
-        <TextField source="parentPhoneNumber" />
-        <TextField source="passportIssuingAuthority" />
-        <TextField source="passportNumber" />
-        <TextField source="region" />
-        <TextField source="status" />
-        <OneToOneField
-          data={data.eventForm}
-          resource={TABLE_NAMES.EventForms}
-          label="Event Form"
-        >
+      <TabbedShowLayout syncWithLocation={false}>
+        <TabbedShowLayout.Tab label="Info">
           <TextField source="id" />
-          <TextField source="type" />
-        </OneToOneField>
-        <OneToOneField
-          data={data.user}
-          resource={TABLE_NAMES.Users}
-          label="User"
-        >
-          <TextField source="id" />
+          <DateField source="createdAt" />
+          <DateField source="updatedAt" />
+          <DateField source="deletedAt" />
+          <TextField source="fullName" />
+          <TextField source="country" />
           <TextField source="email" />
-        </OneToOneField>
-        <ManyToOneList source="useressays" resource={TABLE_NAMES.UserEssays}>
-          <TextField source="id" />
-        </ManyToOneList>
-        <ManyToOneList
-          source="additionalFormResponses"
-          resource={TABLE_NAMES.AdditionalEventFormsResponses}
-        >
-          <TextField source="additionalEventForm.label.en" label="Question" />
-          <TextField source="value" label="Response" />
-          <TextField source="multipleValues" />
-        </ManyToOneList>
-      </SimpleShowLayout>
+          <TextField source="emergencyContact" />
+          <DateField source="birthDate" />
+          <TextField source="jshshir" />
+          <TextField source="parentEmail" />
+          <TextField source="parentFullName" />
+          <TextField source="parentPhoneNumber" />
+          <TextField source="passportIssuingAuthority" />
+          <TextField source="passportNumber" />
+          <TextField source="region" />
+          <SelectField source="status" choices={ApplicationStatusSelect} />
+          <RelationLink
+            source="eventForm"
+            sourceLabel="type"
+            resource={TABLE_NAMES.EventForms}
+          />
+          <RelationLink
+            source="user"
+            sourceLabel="email"
+            resource={TABLE_NAMES.Users}
+          />
+        </TabbedShowLayout.Tab>
+        <TabbedShowLayout.Tab label="User Essays">
+          <ManyToOneList source="useressays" resource={TABLE_NAMES.UserEssays}>
+            <TextField source="id" />
+            <TextField source="content" />
+          </ManyToOneList>
+        </TabbedShowLayout.Tab>
+        <TabbedShowLayout.Tab label="Question Responses">
+          <ManyToOneList
+            source="additionalFormResponses"
+            resource={TABLE_NAMES.AdditionalEventFormsResponses}
+          >
+            <TextField source="additionalEventForm.label.en" label="Question" />
+            <TextField source="value" label="Response" />
+            <TextField source="multipleValues" />
+          </ManyToOneList>
+        </TabbedShowLayout.Tab>
+      </TabbedShowLayout>
     </Show>
   );
 };

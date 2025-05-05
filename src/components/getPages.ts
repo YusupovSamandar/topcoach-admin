@@ -50,6 +50,7 @@ import {
   UserEssayList,
   UserEssayShow,
   UserEssayEdit,
+  EventCreate,
 } from "./events";
 import {
   CurrencyList,
@@ -70,6 +71,7 @@ import {
   ReviewShow,
   ReviewEdit,
   MediaList,
+  LocationCreate,
 } from "./misc";
 import { PaymentPlanShow } from "./payments/paymentPlans/detail";
 import { PaymentPlanEdit } from "./payments/paymentPlans/edit";
@@ -275,7 +277,12 @@ export const getPages = (resource: ResourceValue) => {
 
     // events
     case TABLE_NAMES.Events:
-      return { list: EventList, show: EventShow, edit: EventEdit };
+      return {
+        list: EventList,
+        show: EventShow,
+        edit: EventEdit,
+        create: EventCreate,
+      };
     case TABLE_NAMES.AdditionalEventFormsResponses:
       return {
         list: ExtraFormResponseList,
@@ -303,7 +310,12 @@ export const getPages = (resource: ResourceValue) => {
     case TABLE_NAMES.Links:
       return { list: LinkList, show: LinkShow, edit: LinkEdit };
     case TABLE_NAMES.Locations:
-      return { list: LocationList, show: LocationShow, edit: LocationEdit };
+      return {
+        list: LocationList,
+        show: LocationShow,
+        edit: LocationEdit,
+        create: LocationCreate,
+      };
     case TABLE_NAMES.Media:
       return { list: MediaList, show: MediaShow, edit: MediaEdit };
     case TABLE_NAMES.Reports:
