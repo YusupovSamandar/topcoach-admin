@@ -3232,6 +3232,59 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-applications
+     * @name ApplicationsFindOne
+     * @request GET:/admin/applications/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    applicationsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/applications/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
+     * @name ApplicationsUpdate
+     * @request PUT:/admin/applications/{id}
+     * @secure
+     * @response `default` `ApplicationsSchema`
+     */
+    applicationsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, ApplicationsSchema>({
+        path: `/admin/applications/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
+     * @name ApplicationsRemove
+     * @request DELETE:/admin/applications/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    applicationsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/applications/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-applications
      * @name Applications
      * @request GET:/admin/applications
      * @secure
@@ -3320,59 +3373,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/admin/applications`,
         method: "DELETE",
         query: query,
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-applications
-     * @name ApplicationsUpdate
-     * @request PUT:/admin/applications/{id}
-     * @secure
-     * @response `default` `ApplicationsSchema`
-     */
-    applicationsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
-      this.request<any, ApplicationsSchema>({
-        path: `/admin/applications/${id}`,
-        method: "PUT",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-applications
-     * @name ApplicationsFindOne
-     * @request GET:/admin/applications/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    applicationsFindOne: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/applications/${id}`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-applications
-     * @name ApplicationsRemove
-     * @request DELETE:/admin/applications/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    applicationsRemove: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/applications/${id}`,
-        method: "DELETE",
         secure: true,
         ...params,
       }),
@@ -4436,6 +4436,78 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-events
+     * @name EventsFindOne
+     * @request GET:/admin/events/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    eventsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/events/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name EventsUpdate
+     * @request PUT:/admin/events/{id}
+     * @secure
+     * @response `default` `EventsSchema`
+     */
+    eventsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EventsSchema>({
+        path: `/admin/events/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name EventsRemove
+     * @request DELETE:/admin/events/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    eventsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/events/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
+     * @name EventsCreate
+     * @request POST:/admin/events
+     * @secure
+     * @response `default` `EventsSchema`
+     */
+    eventsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EventsSchema>({
+        path: `/admin/events`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-events
      * @name Events
      * @request GET:/admin/events
      * @secure
@@ -4459,25 +4531,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         method: "GET",
         query: query,
         secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-events
-     * @name EventsCreate
-     * @request POST:/admin/events
-     * @secure
-     * @response `default` `EventsSchema`
-     */
-    eventsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
-      this.request<any, EventsSchema>({
-        path: `/admin/events`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
         ...params,
       }),
 
@@ -4526,59 +4579,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/admin/events`,
         method: "DELETE",
         query: query,
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-events
-     * @name EventsUpdate
-     * @request PUT:/admin/events/{id}
-     * @secure
-     * @response `default` `EventsSchema`
-     */
-    eventsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
-      this.request<any, EventsSchema>({
-        path: `/admin/events/${id}`,
-        method: "PUT",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-events
-     * @name EventsFindOne
-     * @request GET:/admin/events/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    eventsFindOne: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/events/${id}`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-events
-     * @name EventsRemove
-     * @request DELETE:/admin/events/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    eventsRemove: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/events/${id}`,
-        method: "DELETE",
         secure: true,
         ...params,
       }),
@@ -9360,10 +9360,10 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @name GetMyEvents
      * @request GET:/camps/me
      * @secure
-     * @response `200` `void`
+     * @response `default` `(ApplicationsSchema)[]` List of events
      */
     getMyEvents: (params: RequestParams = {}) =>
-      this.request<void, any>({
+      this.request<any, ApplicationsSchema[]>({
         path: `/camps/me`,
         method: "GET",
         secure: true,

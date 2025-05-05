@@ -27,7 +27,7 @@ export const EventCreate = () => (
       <TabbedForm.Tab label="General">
         <TranslatableInputs locales={localesList}>
           <TextInput source="title" />
-          <TextInput source="summary" />
+          <TextInput source="summary" multiline />
         </TranslatableInputs>
         <DateInput source="startDate" validate={required()} fullWidth={false} />
         <DateInput source="endDate" validate={required()} fullWidth={false} />
@@ -57,6 +57,7 @@ export const EventCreate = () => (
           source="picture"
           label="Event Picture"
           accept={{ "image/*": [".png", ".jpg", ".jpeg", ".gif"] }}
+          validate={[required()]}
         >
           <ImageField source="src" title="title" />
         </ImageInput>
@@ -92,16 +93,6 @@ export const EventCreate = () => (
             <NumberInput source="maxWordLimit" />
           </OneToManyInput>
         </OneToManyInput>
-      </TabbedForm.Tab>
-      <TabbedForm.Tab label="Media">
-        <ImageInput
-          source="picture"
-          label="Event Picture"
-          accept={{ "image/*": [".png", ".jpg", ".jpeg", ".gif"] }}
-          validate={[required()]}
-        >
-          <ImageField source="src" title="title" />
-        </ImageInput>
       </TabbedForm.Tab>
     </TabbedForm>
   </Create>

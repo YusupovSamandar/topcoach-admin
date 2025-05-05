@@ -3,6 +3,7 @@ import {
   DateField,
   EmailField,
   FunctionField,
+  ImageField,
   NumberField,
   SelectField,
   Show,
@@ -18,6 +19,7 @@ import { OneToOneField } from "../others/OneToOneField";
 import {
   ApplicationStatusSelect,
   LoginMethodSelect,
+  MediaTypeSelect,
   MentorStatusSelect,
   ProfileRoleSelect,
   RoleEnumSelect,
@@ -37,7 +39,7 @@ export const UserShow = () => {
     <Show>
       <TabbedShowLayout syncWithLocation={false}>
         <TabbedShowLayout.Tab label="Info">
-          {/* <TextField source="id" /> */}
+          <TextField source="id" />
           <EmailField source="email" />
           <SelectField source="loginMethod" choices={LoginMethodSelect} />
           <TextField source="phoneNumber" />
@@ -64,9 +66,29 @@ export const UserShow = () => {
           </OneToOneField>
           <ManyToManyField
             data={user.selectedUniversities}
-            label="Selected Universities"
+            label="Mentor Universities"
             labelKey="name.en"
+            resource={TABLE_NAMES.Universities}
           />
+          <ManyToOneList source="profile.media" resource={TABLE_NAMES.Media}>
+            <FunctionField
+              label="Preview"
+              source="media"
+              render={(record: any) => {
+                if (record.type === "video")
+                  return (
+                    <video
+                      controls
+                      src={`${record.url}`}
+                      style={{ maxWidth: "100%", maxHeight: "300px" }}
+                    />
+                  );
+                else return <ImageField source="url" />;
+              }}
+            />
+            <SelectField source="type" choices={MediaTypeSelect} />
+            <TextField source="tags" />
+          </ManyToOneList>
           <OneToOneField
             label="User Verification"
             resource={TABLE_NAMES.UserVerifications}

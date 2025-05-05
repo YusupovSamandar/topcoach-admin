@@ -44,7 +44,7 @@ export const ApplicationShow = () => {
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="User Essays">
           <ManyToOneList source="useressays" resource={TABLE_NAMES.UserEssays}>
-            <TextField source="id" />
+            <TextField source="essay.title" />
             <TextField source="content" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>

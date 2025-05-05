@@ -1,37 +1,43 @@
 import {
   ArrayInput,
-  DateInput,
   Edit,
   NumberInput,
   SelectInput,
   SimpleForm,
   SimpleFormIterator,
+  TextArrayInput,
   TextInput,
+  TranslatableInputs,
 } from "react-admin";
-import { EventInputTypeSelect } from "../../users/constants";
+import { localesList } from "../../../constants";
+import {
+  EventFormTypeSelect,
+  EventInputTypeSelect,
+} from "../../users/constants";
 export const EventFormEdit = () => (
   <Edit>
     <SimpleForm>
-      <TextInput source="id" readOnly />
-      <DateInput source="createdAt" readOnly />
-      <DateInput source="updatedAt" readOnly />
-      <DateInput source="deletedAt" readOnly />
-      <TextInput source="event.id" />
-      <ArrayInput source="additionalForms">
-        <SimpleFormIterator>
-          <TextInput source="label" />
+      <SelectInput source="type" choices={EventFormTypeSelect} />
+      <ArrayInput source="additionalForms" label="Questions">
+        <SimpleFormIterator fullWidth={false}>
+          <TranslatableInputs locales={localesList} groupKey="Form-tr">
+            <TextInput source="label" />
+          </TranslatableInputs>
           <SelectInput source="inputType" choices={EventInputTypeSelect} />
-          <TextInput
+          <TextArrayInput
             source="options"
-            required={false}
-            helperText="Enter comma-separated values if you chose Multiple/Single Choice above (e.g., 'option1,option2,option3')"
-            parse={(value) =>
-              value ? value.split(",").map((item: any) => item.trim()) : []
-            }
-            format={(value) => (Array.isArray(value) ? value.join(", ") : "")}
+            helperText="Choices for SingleSelect/MultiSelect input type"
           />
         </SimpleFormIterator>
       </ArrayInput>
+      <div
+        style={{
+          height: 2,
+          width: "100%",
+          marginBottom: 30,
+          backgroundColor: "ButtonHighlight",
+        }}
+      />
       <ArrayInput source="essays">
         <SimpleFormIterator>
           <NumberInput source="maxWordLimit" />
