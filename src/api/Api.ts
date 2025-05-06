@@ -1143,6 +1143,18 @@ export interface UsersVerificationSchema {
   deletedAt: string;
 }
 
+export interface AddDegreeToUnivDto {
+  degreeIds: string[];
+}
+
+export interface AddMajorToUnivDto {
+  majorIds: string[];
+}
+
+export interface AddTypesToUnivDto {
+  typeIds: string[];
+}
+
 export interface UpdateUnivsDto {
   id?: string;
   /** @format date-time */
@@ -5044,7 +5056,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @response `200` `void`
      */
     majors: (
-      query?: {
+      query: {
         /** Sort field */
         _sort?: string;
         /** Sort order */
@@ -5053,6 +5065,18 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         _start?: number;
         /** Pagination end index */
         _end?: number;
+        id: string;
+        /** @format date-time */
+        createdAt: any;
+        /** @format date-time */
+        updatedAt: any;
+        /** @format date-time */
+        deletedAt: any;
+        /** Multilingual content (display value) */
+        name: string | null | TranslationDto;
+        /** Multilingual content (display value) */
+        description: string | null | TranslationDto;
+        type: MajorTypeEnum;
       },
       params: RequestParams = {},
     ) =>
@@ -7935,6 +7959,135 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/admin/universities/${id}`,
         method: "DELETE",
         secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsRemoveDegreesFromUniversity
+     * @request DELETE:/admin/universities/{universityId}/degrees
+     * @secure
+     * @response `200` `void`
+     */
+    univsRemoveDegreesFromUniversity: (
+      universityId: string,
+      query: {
+        degreeIds: string[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/universities/${universityId}/degrees`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsAddDegreesToUniversity
+     * @request POST:/admin/universities/{universityId}/degrees
+     * @secure
+     * @response `201` `void`
+     */
+    univsAddDegreesToUniversity: (universityId: string, data: AddDegreeToUnivDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/universities/${universityId}/degrees`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsRemoveMajorsFromUniversity
+     * @request DELETE:/admin/universities/{universityId}/majors
+     * @secure
+     * @response `200` `void`
+     */
+    univsRemoveMajorsFromUniversity: (
+      universityId: string,
+      query: {
+        majorIds: string[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/universities/${universityId}/majors`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsAddMajorsToUniversity
+     * @request POST:/admin/universities/{universityId}/majors
+     * @secure
+     * @response `201` `void`
+     */
+    univsAddMajorsToUniversity: (universityId: string, data: AddMajorToUnivDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/universities/${universityId}/majors`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsRemoveTypesFromUniversity
+     * @request DELETE:/admin/universities/{universityId}/types
+     * @secure
+     * @response `200` `void`
+     */
+    univsRemoveTypesFromUniversity: (
+      universityId: string,
+      query: {
+        typeIds: string[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/universities/${universityId}/types`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-univs
+     * @name UnivsAddTypesToUniversity
+     * @request POST:/admin/universities/{universityId}/types
+     * @secure
+     * @response `201` `void`
+     */
+    univsAddTypesToUniversity: (universityId: string, data: AddTypesToUnivDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/universities/${universityId}/types`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 

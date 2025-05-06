@@ -12,7 +12,9 @@ import {
 import { ManyToOneList } from "../others/ManyToOneList";
 import { OneToOneField } from "../others/OneToOneField";
 import { RichTextField } from "../others/fields/RichText";
-import { TABLE_NAMES } from "../../api/Api";
+import { MajorTypeEnum, TABLE_NAMES } from "../../api/Api";
+import { ApiClient } from "../../api/client";
+import { AddItemButton } from "../others/buttons/AddItemButton";
 
 export const UnivShow = () => {
   const recordId = useGetRecordId();
@@ -76,10 +78,33 @@ export const UnivShow = () => {
           <ManyToOneList
             source="universityTypes"
             resource={TABLE_NAMES.UniversityTypes}
+            bulkRemoveOptions={{
+              color: "error",
+              label: "Delete Selected Rows",
+              onBulkRemove(ids) {
+                console.log("Type Removing ids", ids);
+                return ApiClient.admin.univsRemoveTypesFromUniversity(
+                  recordId as string,
+                  { typeIds: ids },
+                );
+              },
+              key: "UnivTypesDelete",
+            }}
           >
             <TextField source="name.en" />
             <TextField source="notes" />
           </ManyToOneList>
+          <AddItemButton
+            targetResource={TABLE_NAMES.UniversityTypes}
+            labelPrefix="Add"
+            onAddItem={(universityId, typeIds) =>
+              ApiClient.admin.univsAddTypesToUniversity(universityId, {
+                typeIds,
+              })
+            }
+            targetLabelField="name.en"
+            queryKey="name"
+          />
           <ManyToOneList source="deadlines" resource={TABLE_NAMES.Deadlines}>
             <DateField source="date" />
             <TextField source="name.en" />
@@ -89,26 +114,100 @@ export const UnivShow = () => {
           <RichTextField data={data.content} />
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Degrees">
-          <ManyToOneList source="degrees" resource={TABLE_NAMES.Degrees}>
+          <AddItemButton
+            targetResource={TABLE_NAMES.Degrees}
+            labelPrefix="Add"
+            onAddItem={(universityId, degreeIds) =>
+              ApiClient.admin.univsAddDegreesToUniversity(universityId, {
+                degreeIds,
+              })
+            }
+            targetLabelField="name.en"
+            queryKey="name"
+          />
+          <ManyToOneList
+            source="degrees"
+            resource={TABLE_NAMES.Degrees}
+            bulkRemoveOptions={{
+              color: "error",
+              label: "Delete Selected Rows",
+              onBulkRemove(ids) {
+                console.log("Degree Removing ids", ids);
+                return ApiClient.admin.univsRemoveDegreesFromUniversity(
+                  recordId as string,
+                  { degreeIds: ids },
+                );
+              },
+              key: "UnivDegreeDelete",
+            }}
+          >
             <TextField source="name.en" />
             <TextField source="description.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Undergraduate Majors">
+          <AddItemButton
+            targetResource={TABLE_NAMES.Majors}
+            labelPrefix="Add Undergraduate"
+            onAddItem={(universityId, majorIds) =>
+              ApiClient.admin.univsAddMajorsToUniversity(universityId, {
+                majorIds,
+              })
+            }
+            targetLabelField="name.en"
+            queryKey="name"
+            additionalFilters={{ type: MajorTypeEnum.Undergraduate }}
+          />
           <ManyToOneList
             source="majors"
             resource={TABLE_NAMES.Majors}
             filter={{ type: "undergraduate" }}
+            bulkRemoveOptions={{
+              color: "error",
+              label: "Delete Selected Rows",
+              onBulkRemove(ids) {
+                console.log("Major Removing ids", ids);
+                return ApiClient.admin.univsRemoveMajorsFromUniversity(
+                  recordId as string,
+                  { majorIds: ids },
+                );
+              },
+              key: "UnivUndergradMajorDelete",
+            }}
           >
             <TextField source="name.en" />
             <TextField source="description.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Graduate Majors">
+          <AddItemButton
+            targetResource={TABLE_NAMES.Majors}
+            labelPrefix="Add Graduate"
+            onAddItem={(universityId, majorIds) =>
+              ApiClient.admin.univsAddMajorsToUniversity(universityId, {
+                majorIds,
+              })
+            }
+            targetLabelField="name.en"
+            queryKey="name"
+            additionalFilters={{ type: MajorTypeEnum.Graduate }}
+          />
           <ManyToOneList
             source="majors"
             resource={TABLE_NAMES.Majors}
             filter={{ type: "graduate" }}
+            bulkRemoveOptions={{
+              color: "error",
+              label: "Delete Selected Rows",
+              onBulkRemove(ids) {
+                console.log("Major Removing ids", ids);
+                return ApiClient.admin.univsRemoveMajorsFromUniversity(
+                  recordId as string,
+                  { majorIds: ids },
+                );
+              },
+              key: "UnivGradMajorDelete",
+            }}
           >
             <TextField source="name.en" />
             <TextField source="description.en" />
