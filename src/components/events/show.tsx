@@ -3,6 +3,7 @@ import {
   FunctionField,
   ImageField,
   NumberField,
+  SelectField,
   Show,
   TabbedShowLayout,
   TextField,
@@ -14,6 +15,7 @@ import { localesList } from "../../constants";
 import { ManyToOneList } from "../others/ManyToOneList";
 import { TABLE_NAMES } from "../../api/Api";
 import { RichTextField } from "../others/fields/RichText";
+import { EventFormTypeSelect } from "../users/constants";
 
 export const EventShow = () => {
   const recordId = useGetRecordId();
@@ -43,8 +45,7 @@ export const EventShow = () => {
           <NumberField source="price" />
           <DateField source="applicationStartDate" />
           <ManyToOneList source="forms" resource={TABLE_NAMES.EventForms}>
-            <TextField source="id" />
-            <TextField source="type" />
+            <SelectField source="type" choices={EventFormTypeSelect} />
           </ManyToOneList>
           <ManyToOneList source="media" resource={TABLE_NAMES.Media}>
             <FunctionField

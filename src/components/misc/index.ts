@@ -9,6 +9,7 @@ export * from "./links/list";
 export * from "./locations/show";
 export * from "./locations/edit";
 export * from "./locations/list";
+export * from "./locations/create";
 
 export * from "./media/show";
 export * from "./media/edit";

@@ -1,16 +1,51 @@
-import { DateInput, Edit, SimpleForm, TextInput } from "react-admin";
+import {
+  AutocompleteInput,
+  Edit,
+  ReferenceInput,
+  SimpleForm,
+  TextArrayInput,
+  TextInput,
+  TranslatableInputs,
+} from "react-admin";
+import { TABLE_NAMES } from "../../../api/Api";
+import { localesList } from "../../../constants";
+
 export const LocationEdit = () => (
   <Edit>
-    {" "}
     <SimpleForm>
-      {" "}
-      <TextInput source="id" /> <DateInput source="createdAt" />{" "}
-      <DateInput source="updatedAt" /> <DateInput source="deletedAt" />{" "}
-      <TextInput source="address" /> <TextInput source="zipcode" />{" "}
-      <TextInput source="region" /> <TextInput source="country" />{" "}
-      <TextInput source="continent" /> <TextInput source="coordinates" />{" "}
-      <TextInput source="url" /> <TextInput source="profile" />{" "}
-      <TextInput source="event" /> <TextInput source="university.id" />{" "}
-    </SimpleForm>{" "}
+      <TranslatableInputs locales={localesList} groupKey="Info-fields">
+        <TextInput source="address" />
+        <TextInput source="region" />
+        <TextInput source="country" />
+      </TranslatableInputs>
+      <TextInput source="zipcode" />
+      <TextInput source="continent" />
+      <TextInput source="url" />
+      <TextArrayInput source="coordinates" />
+      <ReferenceInput
+        source="university.id"
+        reference={TABLE_NAMES.Universities}
+      >
+        <AutocompleteInput
+          optionText="name.en"
+          optionValue="id"
+          filterToQuery={(searchText) => ({ name: searchText })}
+        />
+      </ReferenceInput>
+      <ReferenceInput source="profile.id" reference={TABLE_NAMES.Profiles}>
+        <AutocompleteInput
+          optionText="name"
+          optionValue="id"
+          filterToQuery={(searchText) => ({ name: searchText })}
+        />
+      </ReferenceInput>
+      <ReferenceInput source="event.id" reference={TABLE_NAMES.Events}>
+        <AutocompleteInput
+          optionText="title.en"
+          optionValue="id"
+          filterToQuery={(searchText) => ({ title: searchText })}
+        />
+      </ReferenceInput>
+    </SimpleForm>
   </Edit>
 );
