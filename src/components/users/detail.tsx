@@ -95,7 +95,7 @@ export const UserShow = () => {
           <ManyToOneList source="sessions" resource={TABLE_NAMES.Sessions}>
             {/* <TextField source="id" /> */}
             <SelectField source="type" choices={SessionTypeSelect} />
-            <DateField source="date" />
+            <DateField showTime source="date" />
             <NumberField source="maxParticipants" />
             <FunctionField
               label="Canceled"
@@ -113,7 +113,7 @@ export const UserShow = () => {
           >
             {/* <TextField source="id" /> */}
             <SelectField source="type" choices={SessionTypeSelect} />
-            <DateField source="date" />
+            <DateField showTime source="date" />
             <NumberField source="maxParticipants" />
             <FunctionField
               label="Canceled"

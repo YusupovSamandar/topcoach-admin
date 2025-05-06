@@ -27,7 +27,7 @@ export const SessionShow = () => {
         <DateField source="updatedAt" />
         <TextField source="deletedAt" />
         <TextField source="type" />
-        <DateField source="date" />
+        <DateField showTime source="date" />
         <NumberField source="maxParticipants" />
         <FunctionField
           source="cancelStatus"

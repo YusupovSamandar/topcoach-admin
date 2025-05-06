@@ -16,7 +16,7 @@ export const DeadlineShow = () => (
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
       <TextField source="deletedAt" />
-      <DateField source="date" />
+      <DateField showTime source="date" />
       <TranslatableFields locales={localesList} groupKey="notes">
         <TextField source="name" />
       </TranslatableFields>

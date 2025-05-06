@@ -81,7 +81,7 @@ export const UnivShow = () => {
             <TextField source="notes" />
           </ManyToOneList>
           <ManyToOneList source="deadlines" resource={TABLE_NAMES.Deadlines}>
-            <DateField source="date" />
+            <DateField showTime source="date" />
             <TextField source="name.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
