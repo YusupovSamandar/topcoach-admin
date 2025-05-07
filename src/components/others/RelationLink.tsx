@@ -8,13 +8,15 @@ interface Props {
 }
 export function RelationLink({ resource, source, sourceLabel }: Props) {
   const record = useRecordContext();
-  if (!record || !record[source]?.id) return null;
-  const link = `/${resource}/${record[source]?.id}/show`;
+  const idPath = source + "." + "id";
   const path = source + "." + sourceLabel;
+  const id = get(record, idPath);
+  if (!record || !id) return null;
+  const link = `/${resource}/${id}/show`;
   const label = get(record, path);
   return (
     <Link to={link}>
-      <span>{label ?? record[source]?.id}</span>
+      <span>{label ?? id}</span>
     </Link>
   );
 }

@@ -8,7 +8,10 @@ import {
 import { TABLE_NAMES } from "../../../api/Api";
 import { ManyToOneList } from "../../others/ManyToOneList";
 import { RelationLink } from "../../others/RelationLink";
-import { ApplicationStatusSelect } from "../../users/constants";
+import {
+  ApplicationStatusSelect,
+  EventInputTypeSelect,
+} from "../../users/constants";
 export const ApplicationShow = () => {
   return (
     <Show>
@@ -54,8 +57,13 @@ export const ApplicationShow = () => {
             resource={TABLE_NAMES.AdditionalEventFormsResponses}
           >
             <TextField source="additionalEventForm.label.en" label="Question" />
+            <SelectField
+              source="additionalEventForm.inputType"
+              label="Question Type"
+              choices={EventInputTypeSelect}
+            />
             <TextField source="value" label="Response" />
-            <TextField source="multipleValues" />
+            <TextField source="multipleValues" label="Select Values" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
       </TabbedShowLayout>
