@@ -18,7 +18,6 @@ export const PaymentEdit = () => (
       <TextInput source="type" readOnly />
       <TextInput source="notes" />
       <TextInput source="method" readOnly />
-      <TextInput source="user.id" readOnly />
       <TextInput source="booking.id" readOnly />
     </SimpleForm>
   </Edit>

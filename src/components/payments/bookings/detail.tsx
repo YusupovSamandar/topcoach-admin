@@ -1,22 +1,17 @@
 import {
   DateField,
   NumberField,
+  SelectField,
   Show,
   SimpleShowLayout,
   TextField,
-  useGetOne,
-  useGetRecordId,
 } from "react-admin";
-import { OneToOneField } from "../../others/OneToOneField";
 import { TABLE_NAMES } from "../../../api/Api";
 import { ManyToOneList } from "../../others/ManyToOneList";
+import { RelationLink } from "../../others/RelationLink";
+import { SessionTypeSelect } from "../../users/constants";
 
 export const BookingShow = () => {
-  const dataId = useGetRecordId();
-  const { data, isPending, error } = useGetOne(TABLE_NAMES.Bookings, {
-    id: dataId as string,
-  });
-  if (isPending || error) return null;
   return (
     <Show>
       <SimpleShowLayout>
@@ -27,32 +22,29 @@ export const BookingShow = () => {
         <TextField source="status" />
         <NumberField source="totalMinutes" />
         <DateField source="usedMinutes" />
-        <OneToOneField
-          data={data.mentor}
+        <RelationLink
+          source="mentor"
+          sourceLabel="email"
           resource={TABLE_NAMES.Users}
-          label="Mentor"
-        >
-          <TextField source="id" />
-          <TextField source="email" />
-        </OneToOneField>
-        <OneToOneField
-          data={data.student}
+        />
+        <RelationLink
+          source="student"
+          sourceLabel="email"
           resource={TABLE_NAMES.Users}
-          label="Student"
-        >
-          <TextField source="id" />
-          <TextField source="email" />
-        </OneToOneField>
-        <OneToOneField
-          data={data.paymentPlan}
+        />
+        <RelationLink
+          source="paymentPlan"
+          sourceLabel="type"
           resource={TABLE_NAMES.PaymentPlans}
-          label="Payment Plan"
-        >
-          <TextField source="id" />
-        </OneToOneField>
+        />
         <ManyToOneList source="payments" resource={TABLE_NAMES.Payments}>
-          <TextField source="id" />
+          <TextField source="transactionId" />
+          <TextField source="method" />
           <TextField source="amount" />
+        </ManyToOneList>
+        <ManyToOneList source="sessions" resource={TABLE_NAMES.Sessions}>
+          <SelectField source="type" choices={SessionTypeSelect} />
+          <DateField showTime source="date" />
         </ManyToOneList>
       </SimpleShowLayout>
     </Show>
