@@ -4152,7 +4152,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @response `200` `void`
      */
     degrees: (
-      query?: {
+      query: {
         /** Sort field */
         _sort?: string;
         /** Sort order */
@@ -4161,6 +4161,17 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         _start?: number;
         /** Pagination end index */
         _end?: number;
+        id: string;
+        /** @format date-time */
+        createdAt: any;
+        /** @format date-time */
+        updatedAt: any;
+        /** @format date-time */
+        deletedAt: any;
+        /** Multilingual content (display value) */
+        name: string | null | TranslationDto;
+        /** Multilingual content (display value) */
+        description: string | null | TranslationDto;
       },
       params: RequestParams = {},
     ) =>
@@ -7319,7 +7330,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @response `200` `void`
      */
     univtypes: (
-      query?: {
+      query: {
         /** Sort field */
         _sort?: string;
         /** Sort order */
@@ -7328,6 +7339,17 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         _start?: number;
         /** Pagination end index */
         _end?: number;
+        id: string;
+        /** @format date-time */
+        createdAt: any;
+        /** @format date-time */
+        updatedAt: any;
+        /** @format date-time */
+        deletedAt: any;
+        /** Multilingual content (display value) */
+        name: string | null | TranslationDto;
+        /** Multilingual content (display value) */
+        notes: string | null | TranslationDto;
       },
       params: RequestParams = {},
     ) =>
@@ -8391,6 +8413,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-payments
+     * @name PaymentsRemoveBatch
+     * @request DELETE:/admin/payments
+     * @secure
+     * @response `200` `void`
+     */
+    paymentsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/payments`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
      * @name PaymentsCreate
      * @request POST:/admin/payments
      * @secure
@@ -8434,29 +8479,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-payments
-     * @name PaymentsRemoveBatch
-     * @request DELETE:/admin/payments
-     * @secure
-     * @response `200` `void`
-     */
-    paymentsRemoveBatch: (
-      query: {
-        ids: string;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/admin/payments`,
-        method: "DELETE",
-        query: query,
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-payments
      * @name PaymentssUpdate
      * @request PUT:/admin/payments/{id}
      * @secure
@@ -8476,23 +8498,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-payments
-     * @name PaymentsFindOne
-     * @request GET:/admin/payments/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    paymentsFindOne: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/payments/${id}`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-payments
      * @name PaymentsRemove
      * @request DELETE:/admin/payments/{id}
      * @secure
@@ -8502,6 +8507,23 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<void, any>({
         path: `/admin/payments/${id}`,
         method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-payments
+     * @name PaymentsFindOne
+     * @request GET:/admin/payments/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    paymentsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/payments/${id}`,
+        method: "GET",
         secure: true,
         ...params,
       }),
@@ -8559,6 +8581,29 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-paymentPlans
+     * @name PaymentplansRemoveBatch
+     * @request DELETE:/admin/paymentPlans
+     * @secure
+     * @response `200` `void`
+     */
+    paymentplansRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/paymentPlans`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
      * @name PaymentplansBulkUpdate
      * @request PUT:/admin/paymentPlans
      * @secure
@@ -8585,29 +8630,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-paymentPlans
-     * @name PaymentplansRemoveBatch
-     * @request DELETE:/admin/paymentPlans
-     * @secure
-     * @response `200` `void`
-     */
-    paymentplansRemoveBatch: (
-      query: {
-        ids: string;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/admin/paymentPlans`,
-        method: "DELETE",
-        query: query,
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-paymentPlans
      * @name PaymentPlansUpdate
      * @request PUT:/admin/paymentPlans/{id}
      * @secure
@@ -8627,23 +8649,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags admin-paymentPlans
-     * @name PaymentplansFindOne
-     * @request GET:/admin/paymentPlans/{id}
-     * @secure
-     * @response `200` `void`
-     */
-    paymentplansFindOne: (id: string, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/admin/paymentPlans/${id}`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags admin-paymentPlans
      * @name PaymentplansRemove
      * @request DELETE:/admin/paymentPlans/{id}
      * @secure
@@ -8653,6 +8658,23 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
       this.request<void, any>({
         path: `/admin/paymentPlans/${id}`,
         method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-paymentPlans
+     * @name PaymentplansFindOne
+     * @request GET:/admin/paymentPlans/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    paymentplansFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/paymentPlans/${id}`,
+        method: "GET",
         secure: true,
         ...params,
       }),
