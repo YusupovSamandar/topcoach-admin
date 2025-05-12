@@ -20,6 +20,8 @@ export const CreateRichTextInput = (props: Props) => {
 
   const editorId = `editorjs-${source.replace(/\./g, "-")}-${currentLocale}`;
   const ejInstance = useRef<any>(null);
+  const initialized = useRef(false); // Ref to track initialization for the current locale instance
+
   // const notify = useNotify(); // notify is not used, can be removed if not needed elsewhere
   // const record = useRecordContext(); // record is not used, can be removed if not needed elsewhere
 
@@ -59,49 +61,57 @@ export const CreateRichTextInput = (props: Props) => {
   };
 
   useEffect(() => {
-    // This guard prevents re-initialization if an instance for the current editorId already exists
-    // and its associated onChange handler (handleEditorJsChange) hasn't changed identity.
-    if (ejInstance.current) {
-      // If currentLocale changed, editorId would change, and this effect would re-run.
-      // The cleanup would destroy the old instance.
-      // If handleEditorJsChange changed identity, this effect would re-run.
-      // The cleanup would destroy the old instance (bound to old handler).
-      // So, if we are here and ejInstance.current exists, it's likely for the current setup.
-      return;
-    }
+    // Initialize if no editor instance exists for the current holder AND
+    // this specific locale instance hasn't been marked as initialized yet.
+    if (!ejInstance.current && !initialized.current) {
+      initialized.current = true; // Mark that we are attempting to initialize this locale instance
 
-    const editorDataForLocale = allLocaleContent[currentLocale] || {};
-    let editor: any = null; // Define editor here to be accessible in onReady
-    try {
-      editor = getEditor(
-        // Assign to the outer scope variable
-        editorId,
-        { ...editorDataForLocale },
-        false,
-        () => {
-          ejInstance.current = editor; // Use the editor instance from the outer scope
-        },
-        // handleEditorJsChange,
-      );
-      if (!editor) {
-        console.error("getEditor returned null for locale:", currentLocale);
+      const editorDataForLocale = (allLocaleContent || {})[currentLocale] || {};
+      let editor: any = null;
+      try {
+        console.log(
+          `CreateRichText: Initializing editor for ${editorId} (initialized.current was false)`,
+        );
+        editor = getEditor(
+          editorId,
+          { ...editorDataForLocale },
+          false, // readOnly
+          () => {
+            // onReady
+            ejInstance.current = editor;
+          },
+        );
+        if (!editor) {
+          console.error(
+            "CreateRichText: getEditor returned null for locale:",
+            currentLocale,
+          );
+          initialized.current = false; // Reset if getEditor itself failed, to allow retry
+        }
+      } catch (error) {
+        console.error(
+          "CreateRichText: Error initializing editor for locale:",
+          currentLocale,
+          error,
+        );
+        initialized.current = false; // Reset on error to allow retry
       }
-    } catch (error) {
-      console.error(
-        "Error initializing editor for locale:",
-        currentLocale,
-        error,
-      );
     }
 
     return () => {
+      // Cleanup function
       if (ejInstance.current) {
+        // This cleanup runs when currentLocale changes (destroying old editor) or component unmounts
+        console.log(
+          `CreateRichText: Destroying editor for ${ejInstance.current.holder}`,
+        );
         try {
           ejInstance.current.destroy();
         } catch (error) {
-          console.error("Error destroying editor on unmount/cleanup:", error);
+          console.error("CreateRichText: Error destroying editor:", error);
         }
         ejInstance.current = null;
+        initialized.current = false; // Reset initialization state
       }
     };
   }, [editorId, currentLocale, allLocaleContent]); // Added allLocaleContent back here for initial data load
