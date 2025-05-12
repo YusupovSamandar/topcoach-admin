@@ -1,5 +1,5 @@
 import { Card, CardContent, Typography } from "@mui/material";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Button,
   NumberInput,
@@ -39,7 +39,7 @@ const CustomToolbar = (props: any) => (
 export const ExchangeRateUpdate = () => {
   const notify = useNotify();
   const redirect = useRedirect();
-  // const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
   const { mutate, isPending } = useMutation({
     mutationFn: (variables: any) =>
@@ -47,7 +47,9 @@ export const ExchangeRateUpdate = () => {
     onSuccess: () => {
       notify("Exchange rate updated successfully!", { type: "success" });
       redirect("/currencies");
-      // queryClient.invalidateQueries({ queryKey: ["exchange-rates", "all-usd"] })
+      queryClient.invalidateQueries({
+        queryKey: ["exchange-rates", "all-usd"],
+      });
     },
     onError: (error: any) => {
       notify(`Error updating rate: ${error.message || "Unknown error"}`, {
