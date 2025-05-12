@@ -6,6 +6,7 @@ import {
   ShowGuesser,
   radiantLightTheme,
   radiantDarkTheme,
+  CustomRoutes,
 } from "react-admin";
 import { dataProvider } from "./configs/data-provider";
 import { getAuthProvider } from "./configs/auth.provider";
@@ -13,6 +14,8 @@ import { Layout } from "./components/others/Layout";
 import { getPages } from "./components/getPages";
 import { TABLE_NAMES } from "./api/Api";
 import "./styles.css";
+import { Route } from "react-router";
+import { ExchangeRateUpdate } from "./components/misc/currency/rates/ExchangeRatesUpdate";
 
 const authProvider = getAuthProvider();
 export const App = () => {
@@ -37,6 +40,9 @@ export const App = () => {
           />
         );
       })}
+      <CustomRoutes>
+        <Route path="/exchange-rates/update" element={<ExchangeRateUpdate />} />
+      </CustomRoutes>
     </Admin>
   );
 };

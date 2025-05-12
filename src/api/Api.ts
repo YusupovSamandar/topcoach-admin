@@ -889,27 +889,34 @@ export interface ResetPasswordConfirmDto {
   password: string;
 }
 
-export enum SortOrderEnum {
-  ASC = "ASC",
-  DESC = "DESC",
+export enum EventFormTypeEnum {
+  Undergraduate = "undergraduate",
+  Postgraduate = "postgraduate",
 }
 
-export interface PartialTypeClass {
-  id?: string;
+export interface EventsSchema {
+  id: string;
   /** @format date-time */
-  createdAt?: string;
+  createdAt: string;
   /** @format date-time */
-  updatedAt?: string;
+  updatedAt: string;
   /** @format date-time */
-  deletedAt?: string;
+  deletedAt: string;
   /** Multilingual content (display value) */
-  title?: string | null | TranslationDto;
+  title: string | null | TranslationDto;
   /** Multilingual content (display value) */
-  subtitle?: string | null | TranslationDto;
+  summary: string | null | TranslationDto;
   /** @format date-time */
-  publishedDate?: string;
+  startDate: string;
+  /** @format date-time */
+  endDate: string;
+  /** @format date-time */
+  deadline: string;
+  price: number;
+  /** @format date-time */
+  applicationStartDate: string;
   /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
-  content?:
+  content:
     | {
         time?: string;
         blocks?: {
@@ -927,19 +934,10 @@ export interface PartialTypeClass {
         version?: string;
       }
     | RichTextTranslationDto;
-  media?: any[][];
-}
-
-export interface AdditionalEventFormsResponsesSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  value: string;
-  multipleValues: string[];
+  /** Locations list */
+  locations: any[][];
+  forms: EventFormsSchema[];
+  media: string[];
 }
 
 export enum EventInputTypeEnum {
@@ -1000,18 +998,6 @@ export interface ApplicationsSchema {
   additionalFormResponses: string[];
 }
 
-export interface UpdateCurrencyDto {
-  id?: string;
-  /** @format date-time */
-  createdAt?: string;
-  /** @format date-time */
-  updatedAt?: string;
-  /** @format date-time */
-  deletedAt?: string;
-  name?: string;
-  symbol?: string;
-}
-
 export interface EssaysSchema {
   id: string;
   /** @format date-time */
@@ -1024,12 +1010,7 @@ export interface EssaysSchema {
   maxWordLimit: number;
 }
 
-export enum EventFormTypeEnum {
-  Undergraduate = "undergraduate",
-  Postgraduate = "postgraduate",
-}
-
-export interface EventsSchema {
+export interface EventFormsSchema {
   id: string;
   /** @format date-time */
   createdAt: string;
@@ -1037,21 +1018,71 @@ export interface EventsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
+  type: EventFormTypeEnum;
+  event: EventsSchema;
+  additionalForms: AdditionalEventFormsSchema[];
+  applications: ApplicationsSchema[];
+  essays: EssaysSchema[];
+}
+
+export interface CreateApplicationDto {
+  fullName: string;
+  jshshir: string;
+  passportNumber: string;
+  passportIssuingAuthority: string;
+  region: string;
+  parentFullName: string;
+  parentPhoneNumber: string;
+  parentEmail: string;
+  emergencyContact: string;
+  country: string;
+  birthDate: string;
+  additionalResponses: string[];
+  essays: string[];
+  isDraft: boolean;
+}
+
+export interface EventsListResponseDto {
+  id: string;
   /** Multilingual content (display value) */
   title: string | null | TranslationDto;
-  /** Multilingual content (display value) */
-  summary: string | null | TranslationDto;
   /** @format date-time */
   startDate: string;
   /** @format date-time */
   endDate: string;
+}
+
+export interface EventsResponseDto {
+  /** List of events */
+  data: EventsListResponseDto[];
+  count: number;
+}
+
+export interface EventSingleParamDto {
+  id: string;
+}
+
+export enum SortOrderEnum {
+  ASC = "ASC",
+  DESC = "DESC",
+}
+
+export interface PartialTypeClass {
+  id?: string;
   /** @format date-time */
-  deadline: string;
-  price: number;
+  createdAt?: string;
   /** @format date-time */
-  applicationStartDate: string;
+  updatedAt?: string;
+  /** @format date-time */
+  deletedAt?: string;
+  /** Multilingual content (display value) */
+  title?: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  subtitle?: string | null | TranslationDto;
+  /** @format date-time */
+  publishedDate?: string;
   /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
-  content:
+  content?:
     | {
         time?: string;
         blocks?: {
@@ -1069,13 +1100,10 @@ export interface EventsSchema {
         version?: string;
       }
     | RichTextTranslationDto;
-  /** Locations list */
-  locations: any[][];
-  forms: EventFormsSchema[];
-  media: string[];
+  media?: any[][];
 }
 
-export interface EventFormsSchema {
+export interface AdditionalEventFormsResponsesSchema {
   id: string;
   /** @format date-time */
   createdAt: string;
@@ -1083,11 +1111,35 @@ export interface EventFormsSchema {
   updatedAt: string;
   /** @format date-time */
   deletedAt: string;
-  type: EventFormTypeEnum;
-  event: EventsSchema;
-  additionalForms: AdditionalEventFormsSchema[];
-  applications: ApplicationsSchema[];
-  essays: EssaysSchema[];
+  value: string;
+  multipleValues: string[];
+}
+
+export interface SetManualRateDto {
+  /**
+   * The 3-letter code of the target currency (e.g., UZS, EUR). Cannot be USD.
+   * @minLength 3
+   * @maxLength 3
+   * @example "UZS"
+   */
+  targetCurrencyCode: string;
+  /**
+   * The new exchange rate for 1 USD to the target currency.
+   * @example 12850.75
+   */
+  newRate: number;
+}
+
+export interface UpdateCurrencyDto {
+  id?: string;
+  /** @format date-time */
+  createdAt?: string;
+  /** @format date-time */
+  updatedAt?: string;
+  /** @format date-time */
+  deletedAt?: string;
+  name?: string;
+  symbol?: string;
 }
 
 export interface ResetPasswordsSchema {
@@ -1358,6 +1410,99 @@ export interface RateSessionDto {
   comment: string;
 }
 
+export enum CardTypeEnum {
+  Uzcard = "uzcard",
+  Humo = "humo",
+}
+
+export interface BaseCreatePaymentDto {
+  cardNumber: string;
+  expireDate: string;
+  userId: string;
+  save: boolean;
+  cardType: CardTypeEnum;
+}
+
+export interface CreatePaymentDtoResponse {
+  cardToken: string;
+}
+
+export interface InitBookingDto {
+  cardToken: string;
+  smsCode: string;
+  sessionId: string;
+  mentorId: string;
+  planId: string;
+}
+
+export interface DefaultResponseDto {
+  message: string;
+}
+
+export interface BuySubscriptionDto {
+  cardToken: string;
+  smsCode: string;
+  planId: string;
+  mentorId: string;
+}
+
+export interface BuySubscriptionResponseDto {
+  paymentStatus: PaymentStatusEnum;
+  message: string;
+  booking: BookingsSchema;
+}
+
+export interface GetRedirectUrlDto {
+  sessionId: string;
+  returnUrl: string;
+  planId: string;
+  mentorId: string;
+}
+
+export interface GetRedirectUrlResponseUrlDto {
+  provider: string;
+  url: string;
+}
+
+export interface GetRedirectUrlResponseDto {
+  urls: GetRedirectUrlResponseUrlDto[];
+  booking: BookingsSchema;
+}
+
+export interface CancelPaymentDto {
+  paymentId: string;
+}
+
+export interface GetRedirectUrlSingleResponseDto {
+  url: string;
+  booking: BookingsSchema;
+}
+
+export interface GetPaymentStatusDto {
+  paymentId: string;
+}
+
+export interface GetAllExchangeRatesResponseDto {
+  /** @example "USD" */
+  base: string;
+  /**
+   * An object mapping target currency codes to their rate data.
+   * @example {"UZS":{"rate":12850.75,"updatedAt":"2025-05-13T00:02:10.000Z"},"EUR":{"rate":0.92,"updatedAt":"2025-05-13T00:02:10.000Z"}}
+   */
+  rates: Record<string, GetExchangeRateResponseDetailDto>;
+}
+
+export interface GetExchangeRateResponseDetailDto {
+  rate: number;
+  updatedAt: string;
+}
+
+export interface GetExchangeRateResponseDto {
+  base: string;
+  target: string;
+  rate: GetExchangeRateResponseDetailDto;
+}
+
 export interface UniversitiesItemDto {
   id: string;
   /** @format date-time */
@@ -1551,115 +1696,6 @@ export interface AIUnivSearchResponseDTO {
 export interface AddToFavoritesResDto {
   /** University added to favorite */
   message: string;
-}
-
-export interface CreateApplicationDto {
-  fullName: string;
-  jshshir: string;
-  passportNumber: string;
-  passportIssuingAuthority: string;
-  region: string;
-  parentFullName: string;
-  parentPhoneNumber: string;
-  parentEmail: string;
-  emergencyContact: string;
-  country: string;
-  birthDate: string;
-  additionalResponses: string[];
-  essays: string[];
-  isDraft: boolean;
-}
-
-export interface EventsListResponseDto {
-  id: string;
-  /** Multilingual content (display value) */
-  title: string | null | TranslationDto;
-  /** @format date-time */
-  startDate: string;
-  /** @format date-time */
-  endDate: string;
-}
-
-export interface EventsResponseDto {
-  /** List of events */
-  data: EventsListResponseDto[];
-  count: number;
-}
-
-export interface EventSingleParamDto {
-  id: string;
-}
-
-export enum CardTypeEnum {
-  Uzcard = "uzcard",
-  Humo = "humo",
-}
-
-export interface BaseCreatePaymentDto {
-  cardNumber: string;
-  expireDate: string;
-  userId: string;
-  save: boolean;
-  cardType: CardTypeEnum;
-}
-
-export interface CreatePaymentDtoResponse {
-  cardToken: string;
-}
-
-export interface InitBookingDto {
-  cardToken: string;
-  smsCode: string;
-  sessionId: string;
-  mentorId: string;
-  planId: string;
-}
-
-export interface DefaultResponseDto {
-  message: string;
-}
-
-export interface BuySubscriptionDto {
-  cardToken: string;
-  smsCode: string;
-  planId: string;
-  mentorId: string;
-}
-
-export interface BuySubscriptionResponseDto {
-  paymentStatus: PaymentStatusEnum;
-  message: string;
-  booking: BookingsSchema;
-}
-
-export interface GetRedirectUrlDto {
-  sessionId: string;
-  returnUrl: string;
-  planId: string;
-  mentorId: string;
-}
-
-export interface GetRedirectUrlResponseUrlDto {
-  provider: string;
-  url: string;
-}
-
-export interface GetRedirectUrlResponseDto {
-  urls: GetRedirectUrlResponseUrlDto[];
-  booking: BookingsSchema;
-}
-
-export interface CancelPaymentDto {
-  paymentId: string;
-}
-
-export interface GetRedirectUrlSingleResponseDto {
-  url: string;
-  booking: BookingsSchema;
-}
-
-export interface GetPaymentStatusDto {
-  paymentId: string;
 }
 
 export enum MediaRelationName {
@@ -2614,6 +2650,134 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Auth
+     * @name CheckFileAccess
+     * @request GET:/auth/file-access
+     * @secure
+     * @response `200` `void`
+     */
+    checkFileAccess: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/auth/file-access`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+  };
+  camps = {
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name CampsList
+     * @request GET:/camps
+     * @secure
+     * @response `default` `(EventsResponseDto)[]` List of events
+     */
+    campsList: (params: RequestParams = {}) =>
+      this.request<any, EventsResponseDto[]>({
+        path: `/camps`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name RemoveBatch
+     * @request DELETE:/camps
+     * @secure
+     * @response `200` `void`
+     */
+    removeBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/camps`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name GetCurrentActiveEvent
+     * @request GET:/camps/latest
+     * @secure
+     * @response `default` `EventsSchema`
+     */
+    getCurrentActiveEvent: (params: RequestParams = {}) =>
+      this.request<any, EventsSchema>({
+        path: `/camps/latest`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name Apply
+     * @request POST:/camps/{id}/apply
+     * @secure
+     * @response `201` `void`
+     */
+    apply: (id: string, data: CreateApplicationDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/camps/${id}/apply`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.FormData,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name GetMyEvents
+     * @request GET:/camps/me
+     * @secure
+     * @response `default` `(ApplicationsSchema)[]` List of events
+     */
+    getMyEvents: (params: RequestParams = {}) =>
+      this.request<any, ApplicationsSchema[]>({
+        path: `/camps/me`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Events
+     * @name CampsDetail
+     * @request GET:/camps/{id}
+     * @secure
+     * @response `default` `EventsResponseDto` Event
+     */
+    campsDetail: (id: EventSingleParamDto, params: RequestParams = {}) =>
+      this.request<any, EventsResponseDto>({
+        path: `/camps/${id}`,
+        method: "GET",
+        secure: true,
         ...params,
       }),
   };
@@ -3837,6 +4001,30 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/admin/contacts/${id}`,
         method: "DELETE",
         secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-currencies
+     * @name UpdateExchangeRate
+     * @summary Manually set USD-based exchange rate and update plans
+     * @request POST:/admin/currencies/exchange-rate
+     * @secure
+     * @response `200` `void` Rate updated and plans processed successfully.
+     * @response `400` `void` Invalid input data (Bad Request).
+     * @response `401` `void` Unauthorized.
+     * @response `404` `void` Target currency not found.
+     * @response `500` `void` Internal server error during update.
+     */
+    updateExchangeRate: (data: SetManualRateDto, params: RequestParams = {}) =>
+      this.request<void, void>({
+        path: `/admin/currencies/exchange-rate`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -9237,6 +9425,234 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         ...params,
       }),
   };
+  payments = {
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name InitPayment
+     * @request POST:/payments/init/{method}
+     * @secure
+     * @response `default` `CreatePaymentDtoResponse`
+     */
+    initPayment: (method: string, data: BaseCreatePaymentDto, params: RequestParams = {}) =>
+      this.request<any, CreatePaymentDtoResponse>({
+        path: `/payments/init/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name ValidateAndPay
+     * @request POST:/payments/validate/{method}
+     * @secure
+     * @response `default` `DefaultResponseDto`
+     */
+    validateAndPay: (method: string, data: InitBookingDto, params: RequestParams = {}) =>
+      this.request<any, DefaultResponseDto>({
+        path: `/payments/validate/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name BuySubscription
+     * @request POST:/payments/subscription/{method}
+     * @secure
+     * @response `default` `BuySubscriptionResponseDto`
+     */
+    buySubscription: (method: string, data: BuySubscriptionDto, params: RequestParams = {}) =>
+      this.request<any, BuySubscriptionResponseDto>({
+        path: `/payments/subscription/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name GetRedirectUrlForAll
+     * @request POST:/payments/redirect/all
+     * @secure
+     * @response `default` `GetRedirectUrlResponseDto`
+     */
+    getRedirectUrlForAll: (data: GetRedirectUrlDto, params: RequestParams = {}) =>
+      this.request<any, GetRedirectUrlResponseDto>({
+        path: `/payments/redirect/all`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name CancelPayment
+     * @request POST:/payments/cancel-test/{method}
+     * @secure
+     * @response `201` `void`
+     */
+    cancelPayment: (method: string, data: CancelPaymentDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/cancel-test/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name GetRedirectUrl
+     * @request POST:/payments/redirect/{method}
+     * @secure
+     * @response `default` `GetRedirectUrlSingleResponseDto`
+     */
+    getRedirectUrl: (method: string, data: GetRedirectUrlDto, params: RequestParams = {}) =>
+      this.request<any, GetRedirectUrlSingleResponseDto>({
+        path: `/payments/redirect/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name ClickCallback
+     * @request POST:/payments/callback/click
+     * @secure
+     * @response `201` `void`
+     */
+    clickCallback: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/callback/click`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name PaymeCallback
+     * @request POST:/payments/callback/payme
+     * @secure
+     * @response `200` `void`
+     */
+    paymeCallback: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/callback/payme`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name GetPaymentPlans
+     * @request GET:/payments/plans
+     * @secure
+     * @response `default` `(PaymentPlansSchema)[]`
+     */
+    getPaymentPlans: (
+      query: {
+        currency: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<any, PaymentPlansSchema[]>({
+        path: `/payments/plans`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name CheckPaymentStatus
+     * @request POST:/payments/status/check
+     * @secure
+     * @response `201` `void`
+     */
+    checkPaymentStatus: (data: GetPaymentStatusDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/status/check`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name GetAllUsdRates
+     * @summary Get all available USD-based exchange rates
+     * @request GET:/payments/rates/usd/all
+     * @secure
+     * @response `200` `GetAllExchangeRatesResponseDto` Map of target currencies to their rate data.
+     */
+    getAllUsdRates: (params: RequestParams = {}) =>
+      this.request<GetAllExchangeRatesResponseDto, any>({
+        path: `/payments/rates/usd/all`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name GetExchangeRate
+     * @summary Get an exchange rate based on base & target
+     * @request GET:/payments/rates/{base}/{target}
+     * @secure
+     * @response `default` `GetExchangeRateResponseDto`
+     */
+    getExchangeRate: (base: string, target: string, params: RequestParams = {}) =>
+      this.request<any, GetExchangeRateResponseDto>({
+        path: `/payments/rates/${base}/${target}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+  };
   university = {
     /**
      * No description
@@ -9448,117 +9864,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         method: "GET",
         secure: true,
         format: "json",
-        ...params,
-      }),
-  };
-  camps = {
-    /**
-     * No description
-     *
-     * @tags Events
-     * @name CampsList
-     * @request GET:/camps
-     * @secure
-     * @response `default` `(EventsResponseDto)[]` List of events
-     */
-    campsList: (params: RequestParams = {}) =>
-      this.request<any, EventsResponseDto[]>({
-        path: `/camps`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Events
-     * @name RemoveBatch
-     * @request DELETE:/camps
-     * @secure
-     * @response `200` `void`
-     */
-    removeBatch: (
-      query: {
-        ids: string;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/camps`,
-        method: "DELETE",
-        query: query,
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Events
-     * @name GetCurrentActiveEvent
-     * @request GET:/camps/latest
-     * @secure
-     * @response `default` `EventsSchema`
-     */
-    getCurrentActiveEvent: (params: RequestParams = {}) =>
-      this.request<any, EventsSchema>({
-        path: `/camps/latest`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Events
-     * @name Apply
-     * @request POST:/camps/{id}/apply
-     * @secure
-     * @response `201` `void`
-     */
-    apply: (id: string, data: CreateApplicationDto, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/camps/${id}/apply`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.FormData,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Events
-     * @name GetMyEvents
-     * @request GET:/camps/me
-     * @secure
-     * @response `default` `(ApplicationsSchema)[]` List of events
-     */
-    getMyEvents: (params: RequestParams = {}) =>
-      this.request<any, ApplicationsSchema[]>({
-        path: `/camps/me`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags Events
-     * @name CampsDetail
-     * @request GET:/camps/{id}
-     * @secure
-     * @response `default` `EventsResponseDto` Event
-     */
-    campsDetail: (id: EventSingleParamDto, params: RequestParams = {}) =>
-      this.request<any, EventsResponseDto>({
-        path: `/camps/${id}`,
-        method: "GET",
-        secure: true,
         ...params,
       }),
   };
@@ -9822,197 +10127,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/blogs/${id}`,
         method: "DELETE",
         secure: true,
-        ...params,
-      }),
-  };
-  payments = {
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name InitPayment
-     * @request POST:/payments/init/{method}
-     * @secure
-     * @response `default` `CreatePaymentDtoResponse`
-     */
-    initPayment: (method: string, data: BaseCreatePaymentDto, params: RequestParams = {}) =>
-      this.request<any, CreatePaymentDtoResponse>({
-        path: `/payments/init/${method}`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name ValidateAndPay
-     * @request POST:/payments/validate/{method}
-     * @secure
-     * @response `default` `DefaultResponseDto`
-     */
-    validateAndPay: (method: string, data: InitBookingDto, params: RequestParams = {}) =>
-      this.request<any, DefaultResponseDto>({
-        path: `/payments/validate/${method}`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name BuySubscription
-     * @request POST:/payments/subscription/{method}
-     * @secure
-     * @response `default` `BuySubscriptionResponseDto`
-     */
-    buySubscription: (method: string, data: BuySubscriptionDto, params: RequestParams = {}) =>
-      this.request<any, BuySubscriptionResponseDto>({
-        path: `/payments/subscription/${method}`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name GetRedirectUrlForAll
-     * @request POST:/payments/redirect/all
-     * @secure
-     * @response `default` `GetRedirectUrlResponseDto`
-     */
-    getRedirectUrlForAll: (data: GetRedirectUrlDto, params: RequestParams = {}) =>
-      this.request<any, GetRedirectUrlResponseDto>({
-        path: `/payments/redirect/all`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name CancelPayment
-     * @request POST:/payments/cancel-test/{method}
-     * @secure
-     * @response `201` `void`
-     */
-    cancelPayment: (method: string, data: CancelPaymentDto, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/payments/cancel-test/${method}`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name GetRedirectUrl
-     * @request POST:/payments/redirect/{method}
-     * @secure
-     * @response `default` `GetRedirectUrlSingleResponseDto`
-     */
-    getRedirectUrl: (method: string, data: GetRedirectUrlDto, params: RequestParams = {}) =>
-      this.request<any, GetRedirectUrlSingleResponseDto>({
-        path: `/payments/redirect/${method}`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name ClickCallback
-     * @request POST:/payments/callback/click
-     * @secure
-     * @response `201` `void`
-     */
-    clickCallback: (params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/payments/callback/click`,
-        method: "POST",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name PaymeCallback
-     * @request POST:/payments/callback/payme
-     * @secure
-     * @response `200` `void`
-     */
-    paymeCallback: (params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/payments/callback/payme`,
-        method: "POST",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name GetPaymentPlans
-     * @request GET:/payments/plans
-     * @secure
-     * @response `default` `(PaymentPlansSchema)[]`
-     */
-    getPaymentPlans: (
-      query: {
-        currency: string;
-      },
-      params: RequestParams = {},
-    ) =>
-      this.request<any, PaymentPlansSchema[]>({
-        path: `/payments/plans`,
-        method: "GET",
-        query: query,
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
-     * @name CheckPaymentStatus
-     * @request POST:/payments/status/check
-     * @secure
-     * @response `201` `void`
-     */
-    checkPaymentStatus: (data: GetPaymentStatusDto, params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/payments/status/check`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
         ...params,
       }),
   };

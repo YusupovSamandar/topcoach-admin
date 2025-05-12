@@ -5,14 +5,15 @@ import {
   EmailField,
   SingleFieldList,
   TextField,
+  TextInput,
 } from "react-admin";
 import { ListWrapper } from "../../others/ListWrapper";
 import { ResourceFilterType } from "../../../configs/types";
 import { ApplicationsSchema } from "../../../api/Api";
 
 const resourceFilters: ResourceFilterType<ApplicationsSchema> = {
-  id: <TextField source="id" label="ID" />,
-  fullName: <TextField source="fullName" label="Full Name" />,
+  id: <TextInput source="id" label="ID" />,
+  fullName: <TextInput source="fullName" label="Full Name" />,
 };
 
 export const ApplicationList = () => (
