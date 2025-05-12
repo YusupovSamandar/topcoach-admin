@@ -12,8 +12,8 @@ import {
   TranslatableInputs,
 } from "react-admin";
 import { localesList } from "../../constants";
-import { RichTextInput } from "../others/fields/RichTextInput";
 import { ContinentsSelect, MediaTypeSelect } from "../users/constants";
+import { CreateRichTextInput } from "../others/fields/createRichText";
 
 export const UnivCreate = () => {
   // const recordId = useGetRecordId();
@@ -31,11 +31,7 @@ export const UnivCreate = () => {
           <TextInput source="establishedIn" validate={required()} />
         </TabbedForm.Tab>
         <TabbedForm.Tab label="Content">
-          <RichTextInput
-            source="content"
-            label="University Content"
-            resource="universities" // Add this line to specify the resource
-          />
+          <CreateRichTextInput source="content" label="University Content" />
         </TabbedForm.Tab>
         {/* <TabbedForm.Tab label="Application fees">
           <ArrayInput source="applicationFees">

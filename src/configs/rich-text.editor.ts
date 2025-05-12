@@ -12,6 +12,12 @@ export const getEditor = (
   data?: any,
   readOnly = true,
   onReady?: () => void,
+  onChange?: (
+    api: API,
+    event:
+      | BlockMutationEventMap[keyof BlockMutationEventMap]
+      | CustomEvent<any>,
+  ) => void,
 ) => {
   return new EditorJS({
     holder: id,
@@ -32,6 +38,7 @@ export const getEditor = (
     },
     data,
     onReady,
+    onChange,
   });
 };
 
