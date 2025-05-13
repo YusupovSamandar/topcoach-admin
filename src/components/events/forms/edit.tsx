@@ -15,7 +15,7 @@ import {
   EventInputTypeSelect,
 } from "../../users/constants";
 export const EventFormEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <SelectInput source="type" choices={EventFormTypeSelect} />
       <ArrayInput source="additionalForms" label="Questions">

@@ -29,7 +29,7 @@ export const MajorCreate2: React.FC = () => {
 
         <TranslatableInputs locales={localesList}>
           <TextInput source="name" validate={required()} />
-          <TextInput source="description" multiline />
+          <TextInput source="description" multiline maxRows={3} />
         </TranslatableInputs>
         <CustomMultiSelect
           source="universities"

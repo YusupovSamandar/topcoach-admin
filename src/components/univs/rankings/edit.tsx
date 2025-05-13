@@ -12,7 +12,7 @@ import { UnivRankSelect } from "../../users/constants";
 import { TABLE_NAMES } from "../../../api/Api";
 
 export const RankingEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />

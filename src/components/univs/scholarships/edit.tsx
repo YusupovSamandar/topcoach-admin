@@ -13,7 +13,7 @@ import { ScholarshipsSelect } from "../../users/constants";
 import { TABLE_NAMES } from "../../../api/Api";
 
 export const ScholarshipEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
@@ -21,7 +21,7 @@ export const ScholarshipEdit = () => (
       <DateInput source="deletedAt" readOnly />
       <SelectInput source="type" choices={ScholarshipsSelect} />
       <TranslatableInputs locales={localesList}>
-        <TextInput source="name" />
+        <TextInput source="name" multiline maxRows={6} />
       </TranslatableInputs>
       <TextInput source="url" />
       <ReferenceInput

@@ -26,7 +26,7 @@ export const ApplicationEdit = () => {
     ? { event: { id: data?.eventForm?.event?.id } }
     : undefined;
   return (
-    <Edit>
+    <Edit redirect="show">
       <TabbedForm syncWithLocation={false}>
         <TabbedForm.Tab label="General">
           <Labeled label="Event" sx={{ marginBottom: 2 }}>

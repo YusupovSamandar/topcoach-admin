@@ -9,7 +9,7 @@ import {
 import { MediaEnum, TABLE_NAMES } from "../../../api/Api";
 import { MediaTypeSelect } from "../../users/constants";
 export const MediaEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="url" />
       <TextInput source="tags" />

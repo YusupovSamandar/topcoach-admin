@@ -15,11 +15,11 @@ import {
 } from "../majors/utils";
 
 export const UnivTypeCreate = () => (
-  <Create>
+  <Create redirect="show">
     <SimpleForm>
       <TranslatableInputs locales={localesList}>
         <TextInput source="name" validate={required()} />
-        <TextInput source="notes" />
+        <TextInput source="notes" multiline maxRows={3} />
       </TranslatableInputs>
       <CustomMultiSelect
         source="universities"

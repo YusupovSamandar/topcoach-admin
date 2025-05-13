@@ -14,7 +14,7 @@ import { localesList } from "../../../constants";
 import { ContinentsSelect } from "../../users/constants";
 
 export const LocationCreate = () => (
-  <Create>
+  <Create redirect="show">
     <SimpleForm>
       <TranslatableInputs locales={localesList} groupKey="Info-fields">
         <TextInput source="address" />

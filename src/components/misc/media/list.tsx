@@ -3,17 +3,20 @@ import {
   FunctionField,
   ImageField,
   SelectField,
+  SelectInput,
   TextField,
+  TextInput,
   UrlField,
 } from "react-admin";
 import { MediaSchema } from "../../../api/Api";
 import { ResourceFilterType } from "../../../configs/types";
 import { ListWrapper } from "../../others/ListWrapper";
-import { MediaTypeSelect } from "../../users/constants";
+import { MediaTagsSelect, MediaTypeSelect } from "../../users/constants";
 
 const resourceFilters: ResourceFilterType<MediaSchema> = {
-  id: <TextField source="id" label="ID" />,
-  url: <TextField source="url" label="URL" />,
+  id: <TextInput source="id" label="ID" />,
+  url: <TextInput source="url" label="URL" />,
+  tags: <SelectInput source="tags" label="Tags" choices={MediaTagsSelect} />,
 };
 
 export const MediaList = () => (

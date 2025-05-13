@@ -11,7 +11,7 @@ import { localesList } from "../../../constants";
 import { TABLE_NAMES } from "../../../api/Api";
 
 export const RequiredExamEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
@@ -19,7 +19,7 @@ export const RequiredExamEdit = () => (
       <DateInput source="deletedAt" readOnly />
       <TextInput source="name" />
       <TranslatableInputs locales={localesList}>
-        <TextInput source="description" />
+        <TextInput source="description" multiline maxRows={6} />
       </TranslatableInputs>
       <ReferenceInput
         source="university.id"

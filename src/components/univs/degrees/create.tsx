@@ -21,7 +21,7 @@ export const DegreeCreate: React.FC = () => {
       <SimpleForm>
         <TranslatableInputs locales={localesList}>
           <TextInput source="name" validate={required()} />
-          <TextInput source="description" />
+          <TextInput source="description" multiline maxRows={3} />
         </TranslatableInputs>
         <CustomMultiSelect
           source="universities"

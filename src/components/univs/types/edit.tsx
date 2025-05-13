@@ -15,7 +15,7 @@ import {
 } from "../majors/utils";
 
 export const UnivTypeEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
@@ -23,7 +23,7 @@ export const UnivTypeEdit = () => (
       <DateInput source="deletedAt" readOnly />
       <TranslatableInputs locales={localesList}>
         <TextInput source="name" />
-        <TextInput source="notes" />
+        <TextInput source="notes" multiline maxRows={3} />
       </TranslatableInputs>
       <CustomMultiSelect
         source="universities"

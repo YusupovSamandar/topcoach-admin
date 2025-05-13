@@ -68,7 +68,7 @@ export const ExchangeRateUpdate = () => {
   };
 
   return (
-    // Using <Create> component for structure, title, and actions, even though we aren't creating a standard resource
+    // Using <Create redirect="show"> component for structure, title, and actions, even though we aren't creating a standard resource
     <Card sx={{ marginTop: 2 }}>
       {/* Use React Admin's Title component for consistency */}
       <Title title="Update Exchange Rate (USD Base)" />

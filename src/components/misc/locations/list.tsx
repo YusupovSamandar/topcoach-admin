@@ -1,19 +1,39 @@
-import { Datagrid, DateField, List, TextField, UrlField } from "react-admin";
+import {
+  DateField,
+  SelectField,
+  SelectInput,
+  TextField,
+  TextInput,
+  UrlField,
+} from "react-admin";
+import { ListWrapper } from "../../others/ListWrapper";
+import { ResourceFilterType } from "../../../configs/types";
+import { LocationsSchema } from "../../../api/Api";
+import { ContinentsSelect } from "../../users/constants";
+
+const resourceFilters: ResourceFilterType<LocationsSchema> = {
+  id: <TextInput source="id" label="ID" />,
+  continent: (
+    <SelectInput
+      source="continent"
+      label="Continent"
+      choices={ContinentsSelect}
+    />
+  ),
+};
 
 export const LocationList = () => (
-  <List>
-    <Datagrid>
-      <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <DateField source="deletedAt" />
-      <TextField source="address.en" />
-      <TextField source="zipcode" />
-      <TextField source="region.en" />
-      <TextField source="country.en" />
-      <TextField source="continent" />
-      <TextField source="coordinates" />
-      <UrlField source="url" />
-    </Datagrid>
-  </List>
+  <ListWrapper filters={resourceFilters}>
+    <TextField source="id" />
+    <DateField source="createdAt" />
+    <DateField source="updatedAt" />
+    <DateField source="deletedAt" />
+    <TextField source="address.en" />
+    <TextField source="zipcode" />
+    <TextField source="region.en" />
+    <TextField source="country.en" />
+    <SelectField source="continent" choices={ContinentsSelect} />
+    <TextField source="coordinates" />
+    <UrlField source="url" />
+  </ListWrapper>
 );

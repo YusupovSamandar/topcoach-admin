@@ -9,6 +9,13 @@ import {
   TextInput,
   useRecordContext,
 } from "react-admin";
+import { CustomMultiSelect } from "../others/inputs/inputs/CustomMultiSelect";
+import {
+  fetchUniversitiesByIds,
+  searchUniversities,
+  transformToIdObjects,
+  validateSelection,
+} from "../univs/majors/utils";
 import {
   LoginMethodSelect,
   MentorLevelSelect,
@@ -16,11 +23,9 @@ import {
   ProfileRoleSelect,
   RoleEnumSelect,
 } from "./constants";
-import { CustomManyToManyInput } from "../others/inputs/ManyToManyInput";
-import { TABLE_NAMES } from "../../api/Api";
 
 export const UserEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <TabbedForm syncWithLocation={false}>
       <TabbedForm.Tab label="Info" value="info">
         {/* <TextInput source="id" readOnly />
@@ -198,12 +203,25 @@ const MentorProfileTab = () => {
         readOnly
       />
       <TextInput multiline source="mentorProfile.background" readOnly />
-      <CustomManyToManyInput
+      <CustomMultiSelect
+        source="selectedUniversities"
+        label="Select Universities"
+        validate={validateSelection}
+        fetchOptionsFunction={searchUniversities}
+        fetchByIds={fetchUniversitiesByIds}
+        optionTextField="name.en"
+        transformOutput={transformToIdObjects}
+        placeholder="Search and select universities..."
+        debounceTime={400}
+        fullWidth
+        helperText="Select one or more universities"
+      />
+      {/* <CustomManyToManyInput
         perPage={100}
         source="selectedUniversities"
         reference={TABLE_NAMES.Universities}
         label="University Degrees"
-      />
+      /> */}
     </div>
   );
 };

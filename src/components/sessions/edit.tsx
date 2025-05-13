@@ -11,7 +11,7 @@ import { CustomManyToManyInput } from "../others/inputs/ManyToManyInput";
 import { TABLE_NAMES } from "../../api/Api";
 
 export const SessionEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />

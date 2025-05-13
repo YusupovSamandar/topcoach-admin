@@ -10,7 +10,7 @@ import { localesList } from "../../../constants";
 import { EventInputTypeSelect } from "../../users/constants";
 
 export const ExtraFormEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />

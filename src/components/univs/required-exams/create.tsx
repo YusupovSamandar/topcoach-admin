@@ -11,11 +11,11 @@ import { TABLE_NAMES } from "../../../api/Api";
 import { localesList } from "../../../constants";
 
 export const RequiredExamCreate = () => (
-  <Create>
+  <Create redirect="show">
     <SimpleForm>
       <TextInput source="name" validate={required()} />
       <TranslatableInputs locales={localesList}>
-        <TextInput source="description" />
+        <TextInput source="description" multiline maxRows={6} />
       </TranslatableInputs>
       <ReferenceInput
         source="university.id"

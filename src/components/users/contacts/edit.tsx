@@ -1,6 +1,6 @@
 import { Edit, SimpleForm, TextArrayInput, TextInput } from "react-admin";
 export const ContactEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="website" />
       <TextArrayInput source="emails" />

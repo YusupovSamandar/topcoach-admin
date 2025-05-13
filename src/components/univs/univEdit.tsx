@@ -18,7 +18,7 @@ export const UnivEdit = () => {
   // const recordId = useGetRecordId();
   // const [update, { isPending }] = useUpdate();
   return (
-    <Edit>
+    <Edit redirect="show">
       <TabbedForm syncWithLocation={false}>
         <TabbedForm.Tab label="Basics">
           <TranslatableInputs locales={localesList} groupKey="Info-fields">

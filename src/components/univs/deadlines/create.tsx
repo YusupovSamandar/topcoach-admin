@@ -12,11 +12,11 @@ import { localesList } from "../../../constants";
 import { TABLE_NAMES } from "../../../api/Api";
 
 export const DeadlineCreate = () => (
-  <Create>
+  <Create redirect="show">
     <SimpleForm>
       <DateInput source="date" validate={required()} />
       <TranslatableInputs locales={localesList}>
-        <TextInput source="name" validate={required()} />
+        <TextInput source="name" validate={required()} multiline maxRows={3} />
       </TranslatableInputs>
       <ReferenceInput
         source="university.id"

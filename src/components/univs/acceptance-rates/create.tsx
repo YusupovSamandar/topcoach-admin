@@ -19,7 +19,7 @@ export const AcceptanceRateCreate = () => (
         <NumberInput source="rate" max={100} min={0} validate={required()} />
       </Labeled>
       <TranslatableInputs locales={localesList}>
-        <TextInput source="notes" />
+        <TextInput source="notes" multiline maxRows={6} />
       </TranslatableInputs>
       <ReferenceInput
         source="university.id"

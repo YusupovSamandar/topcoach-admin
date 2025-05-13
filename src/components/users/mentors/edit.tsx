@@ -10,20 +10,20 @@ import {
 import { MentorLevelSelect, MentorStatusSelect } from "../constants";
 
 export const MentorEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="title" />
       <SelectInput source="status" choices={MentorStatusSelect} />
       <SelectInput source="level" choices={MentorLevelSelect} />
       <BooleanInput source="force" label={"Static Level"} />
-      <TextInput source="summary" />
+      <TextInput source="summary" multiline maxRows={4} />
       <TextInput source="university" />
       <TextInput source="major" />
       <TextInput source="initialSessions" />
       <TextArrayInput source="languages" />
-      <TextInput source="mentorshipValue" />
-      <TextInput source="mentoringExperience" />
-      <TextInput source="background" />
+      <TextInput source="mentorshipValue" multiline maxRows={4} />
+      <TextInput source="mentoringExperience" multiline maxRows={6} />
+      <TextInput source="background" multiline maxRows={4} />
       <DateInput source="universityStartDate" />
       <DateInput source="universityEndDate" />
     </SimpleForm>

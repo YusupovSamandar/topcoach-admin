@@ -1,15 +1,27 @@
-import { DateInput, Edit, SimpleForm, TextInput } from "react-admin";
+import {
+  AutocompleteInput,
+  Edit,
+  ReferenceInput,
+  SimpleForm,
+  TextInput,
+} from "react-admin";
+import { TABLE_NAMES } from "../../../api/Api";
 
 export const LinkEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
-      <TextInput source="id" />
-      <DateInput source="createdAt" />
-      <DateInput source="updatedAt" />
-      <DateInput source="deletedAt" />
       <TextInput source="name" />
       <TextInput source="url" />
-      <TextInput source="university.id" />
+      <ReferenceInput
+        source="university.id"
+        reference={TABLE_NAMES.Universities}
+      >
+        <AutocompleteInput
+          optionText="name.en"
+          optionValue="id"
+          filterToQuery={(searchText) => ({ name: searchText })}
+        />
+      </ReferenceInput>
     </SimpleForm>
   </Edit>
 );

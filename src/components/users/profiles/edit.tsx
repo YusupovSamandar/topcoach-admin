@@ -1,7 +1,7 @@
 import { BooleanInput, Edit, SimpleForm, TextInput } from "react-admin";
 
 export const ProfileEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="name" />
       <TextInput source="role" />

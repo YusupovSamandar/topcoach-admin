@@ -2,14 +2,17 @@ import {
   DateField,
   FunctionField,
   NumberField,
+  SelectField,
   Show,
   SimpleShowLayout,
   TextField,
+  UrlField,
   useGetOne,
   useGetRecordId,
 } from "react-admin";
 import { OneToOneField } from "../others/OneToOneField";
 import { TABLE_NAMES } from "../../api/Api";
+import { RoleEnumSelect } from "../users/constants";
 
 export const SessionShow = () => {
   const sessionId = useGetRecordId();
@@ -31,10 +34,9 @@ export const SessionShow = () => {
         <NumberField source="maxParticipants" />
         <FunctionField
           source="cancelStatus"
+          label="Session Status (Canceled/Active)"
           render={(record) => {
-            return record?.cancelStatus?.id
-              ? "Session Cancelled"
-              : "Session Active";
+            return record?.cancelStatus?.id ? "Cancelled" : "Active";
           }}
         />
         {session?.cancelStatus?.id && (
@@ -53,15 +55,16 @@ export const SessionShow = () => {
           resource={TABLE_NAMES.Calendars}
           data={session.calendarInfo}
         >
-          <TextField source="id" />
+          <UrlField source="meetingLink" />
+          <TextField source="status" />
         </OneToOneField>
         <OneToOneField
           label="Mentor"
           resource={TABLE_NAMES.Users}
           data={session.mentor}
         >
-          <TextField source="id" />
           <TextField source="email" />
+          <SelectField source="managementRole" choices={RoleEnumSelect} />
         </OneToOneField>
       </SimpleShowLayout>
     </Show>

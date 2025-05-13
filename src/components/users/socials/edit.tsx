@@ -1,7 +1,7 @@
 import { Edit, SimpleForm, TextInput } from "react-admin";
 
 export const SocialEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="instagram" />
       <TextInput source="facebook" />

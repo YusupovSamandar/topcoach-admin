@@ -17,7 +17,7 @@ import {
 } from "./utils";
 
 export const MajorEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
@@ -26,7 +26,7 @@ export const MajorEdit = () => (
       <SelectInput source="type" choices={MajorTypeSelect} />
       <TranslatableInputs locales={localesList}>
         <TextInput source="name" />
-        <TextInput source="description" />
+        <TextInput source="description" multiline maxRows={3} />
       </TranslatableInputs>
       <CustomMultiSelect
         source="universities"

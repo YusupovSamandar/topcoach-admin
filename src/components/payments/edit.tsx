@@ -7,7 +7,7 @@ import {
 } from "react-admin";
 
 export const PaymentEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />

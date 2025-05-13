@@ -15,7 +15,7 @@ import {
 } from "../majors/utils";
 
 export const DegreeEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
@@ -23,11 +23,11 @@ export const DegreeEdit = () => (
       <DateInput source="deletedAt" readOnly />
       <TranslatableInputs locales={localesList}>
         <TextInput source="name" />
-        <TextInput source="description" />
+        <TextInput source="description" multiline maxRows={3} />
       </TranslatableInputs>
       <CustomMultiSelect
         source="universities"
-        label="Select Universities (MUI)"
+        label="Select Universities"
         validate={validateSelection}
         fetchOptionsFunction={searchUniversities}
         fetchByIds={fetchUniversitiesByIds}

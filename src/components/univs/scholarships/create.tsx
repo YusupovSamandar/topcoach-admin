@@ -13,7 +13,7 @@ import { localesList } from "../../../constants";
 import { ScholarshipsSelect } from "../../users/constants";
 
 export const ScholarshipCreate = () => (
-  <Create>
+  <Create redirect="show">
     <SimpleForm>
       <SelectInput
         source="type"
@@ -21,7 +21,7 @@ export const ScholarshipCreate = () => (
         validate={required()}
       />
       <TranslatableInputs locales={localesList}>
-        <TextInput source="name" validate={required()} />
+        <TextInput source="name" validate={required()} multiline maxRows={6} />
       </TranslatableInputs>
       <TextInput source="url" />
       <ReferenceInput

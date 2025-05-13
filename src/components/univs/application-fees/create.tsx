@@ -16,7 +16,7 @@ export const ApplicationFeeCreate = () => (
     <SimpleForm>
       <NumberInput source="fee" validate={required()} />
       <TranslatableInputs locales={localesList}>
-        <TextInput source="notes" />
+        <TextInput source="notes" multiline maxRows={6} />
       </TranslatableInputs>
       <ReferenceInput
         source="university.id"

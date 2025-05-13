@@ -5,6 +5,7 @@ export * from "./currency/list";
 export * from "./links/show";
 export * from "./links/edit";
 export * from "./links/list";
+export * from "./links/create";
 
 export * from "./locations/show";
 export * from "./locations/edit";

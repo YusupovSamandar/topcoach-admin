@@ -10,14 +10,14 @@ import {
 import { TABLE_NAMES } from "../../../api/Api";
 
 export const TuitionFeeEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />
       <DateInput source="updatedAt" readOnly />
       <DateInput source="deletedAt" readOnly />
       <NumberInput source="fee" />
-      <TextInput source="notes" />
+      <TextInput source="notes" multiline maxRows={3} />
       <ReferenceInput source="currency.id" reference={TABLE_NAMES.Currencies}>
         <AutocompleteInput
           optionText="name"

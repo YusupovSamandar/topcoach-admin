@@ -1,7 +1,7 @@
 import { Edit, SimpleForm, TextInput } from "react-admin";
 
 export const TokenEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="refreshToken" />
       <TextInput source="googleAccess" />

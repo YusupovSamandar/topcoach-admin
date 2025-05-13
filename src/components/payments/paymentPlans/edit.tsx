@@ -9,7 +9,7 @@ import {
 import { PaymentPlanTypeSelect } from "../../users/constants";
 
 export const PaymentPlanEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />

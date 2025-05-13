@@ -19,7 +19,7 @@ export const UnivCreate = () => {
   // const recordId = useGetRecordId();
   // const [update, { isPending }] = useUpdate();
   return (
-    <Create>
+    <Create redirect="show">
       <TabbedForm syncWithLocation={false}>
         <TabbedForm.Tab label="Basics">
           <TranslatableInputs locales={localesList} groupKey="Info-fields">

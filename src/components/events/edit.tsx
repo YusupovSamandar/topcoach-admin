@@ -24,12 +24,12 @@ import {
 } from "../users/constants";
 
 export const EventEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <TabbedForm syncWithLocation={false}>
       <TabbedForm.Tab label="General">
         <TranslatableInputs locales={localesList}>
-          <TextInput source="title" />
-          <TextInput source="summary" multiline />
+          <TextInput source="title" multiline maxRows={3} />
+          <TextInput source="summary" multiline maxRows={3} />
         </TranslatableInputs>
         <DateInput source="startDate" validate={required()} fullWidth={false} />
         <DateInput source="endDate" validate={required()} fullWidth={false} />
@@ -85,12 +85,12 @@ export const EventEdit = () => (
             />
             <TranslatableInputs locales={localesList} groupKey="Forms-fields">
               <TextInput source="label" />
-              <TextInput source="notes" />
+              <TextInput source="notes" multiline maxRows={3} />
             </TranslatableInputs>
             <TextArrayInput source="options" />
           </OneToManyInput>
           <OneToManyInput label="Essay Questions" source="essays">
-            <TextInput source="title" />
+            <TextInput source="title" multiline maxRows={3} />
             <NumberInput source="maxWordLimit" />
           </OneToManyInput>
         </OneToManyInput>

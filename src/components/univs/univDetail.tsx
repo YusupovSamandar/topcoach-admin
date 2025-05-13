@@ -46,8 +46,14 @@ export const UnivShow = () => {
             resource={TABLE_NAMES.ApplicationFees}
           >
             <NumberField source="fee" />
-            <TextField source="currency.name" />
             <TextField source="notes.en" />
+          </ManyToOneList>
+          <ManyToOneList
+            source="tuitionFees"
+            resource={TABLE_NAMES.TuitionFees}
+          >
+            <NumberField source="fee" />
+            <TextField source="notes" />
           </ManyToOneList>
           <ManyToOneList
             source="acceptanceRates"

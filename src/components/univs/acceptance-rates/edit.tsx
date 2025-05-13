@@ -9,7 +9,7 @@ import {
 import { localesList } from "../../../constants";
 
 export const AcceptanceRateEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" />
       <DateInput source="createdAt" />
@@ -17,7 +17,7 @@ export const AcceptanceRateEdit = () => (
       <DateInput source="deletedAt" />
       <NumberInput source="rate" />
       <TranslatableInputs locales={localesList}>
-        <TextInput source="notes" />
+        <TextInput source="notes" multiline maxRows={6} />
       </TranslatableInputs>
     </SimpleForm>
   </Edit>

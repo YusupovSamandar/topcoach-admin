@@ -22,7 +22,7 @@ import {
 } from "../users/constants";
 
 export const EventCreate = () => (
-  <Create>
+  <Create redirect="show">
     <TabbedForm syncWithLocation={false}>
       <TabbedForm.Tab label="General">
         <TranslatableInputs locales={localesList}>

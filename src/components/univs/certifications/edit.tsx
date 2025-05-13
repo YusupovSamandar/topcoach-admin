@@ -7,7 +7,7 @@ import {
 } from "react-admin";
 
 export const CertificationEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" />
       <DateInput source="createdAt" />

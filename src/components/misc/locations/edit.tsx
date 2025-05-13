@@ -11,7 +11,7 @@ import { TABLE_NAMES } from "../../../api/Api";
 import { localesList } from "../../../constants";
 
 export const LocationEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TranslatableInputs locales={localesList} groupKey="Info-fields">
         <TextInput source="address" />

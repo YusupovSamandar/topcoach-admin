@@ -11,7 +11,7 @@ import { TABLE_NAMES } from "../../../api/Api";
 import { UnivRankSelect } from "../../users/constants";
 
 export const RankingCreate = () => (
-  <Create>
+  <Create redirect="show">
     <SimpleForm>
       <SelectInput
         source="type"

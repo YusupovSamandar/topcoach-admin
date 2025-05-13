@@ -72,6 +72,7 @@ import {
   ReviewEdit,
   MediaList,
   LocationCreate,
+  LinkCreate,
 } from "./misc";
 import { PaymentPlanShow } from "./payments/paymentPlans/detail";
 import { PaymentPlanEdit } from "./payments/paymentPlans/edit";
@@ -308,7 +309,12 @@ export const getPages = (resource: ResourceValue) => {
     case TABLE_NAMES.Currencies:
       return { list: CurrencyList, show: CurrencyShow, edit: CurrencyEdit };
     case TABLE_NAMES.Links:
-      return { list: LinkList, show: LinkShow, edit: LinkEdit };
+      return {
+        list: LinkList,
+        show: LinkShow,
+        edit: LinkEdit,
+        create: LinkCreate,
+      };
     case TABLE_NAMES.Locations:
       return {
         list: LocationList,

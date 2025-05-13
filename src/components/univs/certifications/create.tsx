@@ -7,7 +7,7 @@ import {
 } from "react-admin";
 
 export const CertificationCreate = () => (
-  <Create>
+  <Create redirect="show">
     <SimpleForm>
       <TextInput source="name" validate={required()} />
       <NumberInput source="max" label="Certification's Maximum" />

@@ -7,7 +7,7 @@ import {
 } from "react-admin";
 
 export const VerificationEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <BooleanInput source="emailVerified" />
       <BooleanInput source="phoneNumberVerified" />

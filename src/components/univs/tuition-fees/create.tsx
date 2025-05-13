@@ -10,10 +10,10 @@ import {
 import { TABLE_NAMES } from "../../../api/Api";
 
 export const TuitionFeeCreate = () => (
-  <Create>
+  <Create redirect="show">
     <SimpleForm>
       <NumberInput source="fee" validate={required()} />
-      <TextInput source="notes" />
+      <TextInput source="notes" multiline maxRows={3} />
       <ReferenceInput source="currency.id" reference={TABLE_NAMES.Currencies}>
         <AutocompleteInput
           optionText="name"

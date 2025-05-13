@@ -6,7 +6,7 @@ import {
   TextInput,
 } from "react-admin";
 export const ReviewEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     {" "}
     <SimpleForm>
       {" "}

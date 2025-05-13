@@ -156,7 +156,7 @@ export const EventEditWithRichText = () => {
   };
 
   return (
-    <Edit>
+    <Edit redirect="show">
       <SimpleForm>
         <TextInput source="id" readOnly />
         {/* Other Event fields */}

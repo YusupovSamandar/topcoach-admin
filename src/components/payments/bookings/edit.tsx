@@ -9,7 +9,7 @@ import {
 import { BookingStatusSelect } from "../../users/constants";
 
 export const BookingEdit = () => (
-  <Edit>
+  <Edit redirect="show">
     <SimpleForm>
       <TextInput source="id" readOnly />
       <DateInput source="createdAt" readOnly />

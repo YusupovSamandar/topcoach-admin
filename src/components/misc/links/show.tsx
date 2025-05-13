@@ -14,7 +14,7 @@ export const LinkShow = () => (
       <TextField source="id" />
       <DateField source="createdAt" />
       <DateField source="updatedAt" />
-      <TextField source="deletedAt" />
+      <DateField source="deletedAt" />
       <TextField source="name" />
       <UrlField source="url" />
       <RelationLink
