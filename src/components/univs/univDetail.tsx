@@ -42,6 +42,11 @@ export const UnivShow = () => {
           </TranslatableFields>
           <TextField source="establishedIn" />
           <ManyToOneList
+            create={{
+              referenceId: recordId as string,
+              referenceKey: "university",
+              source: TABLE_NAMES.ApplicationFees,
+            }}
             source="applicationFees"
             resource={TABLE_NAMES.ApplicationFees}
           >
@@ -49,6 +54,11 @@ export const UnivShow = () => {
             <TextField source="notes.en" />
           </ManyToOneList>
           <ManyToOneList
+            create={{
+              referenceId: recordId as string,
+              referenceKey: "university",
+              source: TABLE_NAMES.TuitionFees,
+            }}
             source="tuitionFees"
             resource={TABLE_NAMES.TuitionFees}
           >
@@ -56,20 +66,44 @@ export const UnivShow = () => {
             <TextField source="notes" />
           </ManyToOneList>
           <ManyToOneList
+            create={{
+              referenceId: recordId as string,
+              referenceKey: "university",
+              source: TABLE_NAMES.AcceptanceRates,
+            }}
             source="acceptanceRates"
             resource={TABLE_NAMES.AcceptanceRates}
           >
             <TextField source="rate" />
             <TextField source="notes.en" />
           </ManyToOneList>
-          <ManyToOneList source="rankings" resource={TABLE_NAMES.Rankings}>
+          <ManyToOneList
+            create={{
+              referenceId: recordId as string,
+              referenceKey: "university",
+              source: TABLE_NAMES.Rankings,
+            }}
+            source="rankings"
+            resource={TABLE_NAMES.Rankings}
+          >
             <TextField source="type" />
             <NumberField source="rank" />
           </ManyToOneList>
-          <ManyToOneList source="links" resource={TABLE_NAMES.Links}>
+          {/* <div> */}
+          <ManyToOneList
+            create={{
+              source: TABLE_NAMES.Links,
+              referenceKey: "university",
+              referenceId: recordId as string,
+            }}
+            source="links"
+            resource={TABLE_NAMES.Links}
+          >
             <TextField source="name" />
             <TextField source="url" />
           </ManyToOneList>
+
+          {/* </div> */}
           <OneToOneField
             resource={TABLE_NAMES.Locations}
             data={data.location}
@@ -111,7 +145,15 @@ export const UnivShow = () => {
             targetLabelField="name.en"
             queryKey="name"
           />
-          <ManyToOneList source="deadlines" resource={TABLE_NAMES.Deadlines}>
+          <ManyToOneList
+            create={{
+              source: TABLE_NAMES.Deadlines,
+              referenceKey: "university",
+              referenceId: recordId as string,
+            }}
+            source="deadlines"
+            resource={TABLE_NAMES.Deadlines}
+          >
             <DateField showTime source="date" />
             <TextField source="name.en" />
           </ManyToOneList>
@@ -228,6 +270,11 @@ export const UnivShow = () => {
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Exams">
           <ManyToOneList
+            create={{
+              referenceId: recordId as string,
+              referenceKey: "university",
+              source: TABLE_NAMES.RequiredExams,
+            }}
             source="requiredExams"
             resource={TABLE_NAMES.RequiredExams}
           >
@@ -238,6 +285,11 @@ export const UnivShow = () => {
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Scholarships">
           <ManyToOneList
+            create={{
+              referenceId: recordId as string,
+              referenceKey: "university",
+              source: TABLE_NAMES.Scholarships,
+            }}
             source="scholarships"
             resource={TABLE_NAMES.Scholarships}
           >

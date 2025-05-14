@@ -4,10 +4,12 @@ import {
   BulkActionsToolbar,
   Datagrid,
   EditButton,
+  Identifier,
   SelectAllButton,
   useRedirect,
 } from "react-admin";
 import { BulkActionButton, ColorType } from "./buttons/BulkActionButton";
+import CreateRedirectButton from "./buttons/createRedirectButton";
 
 interface Props {
   source: string;
@@ -24,6 +26,11 @@ interface Props {
     color?: ColorType;
     icon?: React.ReactElement;
   };
+  create?: {
+    source: string;
+    referenceKey: string;
+    referenceId: Identifier;
+  };
 }
 
 export const ManyToOneList = ({
@@ -33,6 +40,7 @@ export const ManyToOneList = ({
   emptyText = "No data",
   filter, // We'll keep this for now, though it's not used with Datagrid
   bulkRemoveOptions,
+  create,
 }: PropsWithChildren<Props>) => {
   const redirect = useRedirect();
 
@@ -48,24 +56,33 @@ export const ManyToOneList = ({
     </BulkActionsToolbar>
   ) : undefined;
   return (
-    <ArrayField
-      filter={filter}
-      source={source}
-      resource={resource}
-      emptyText={emptyText}
-    >
-      <Datagrid
+    <div>
+      <ArrayField
+        filter={filter}
+        source={source}
         resource={resource}
-        bulkActionsToolbar={ToolBar}
-        empty={<span>{emptyText}</span>}
-        rowClick={(_id, _resource: string, record) => {
-          redirect("show", resource, record.id, {}, { record });
-          return false;
-        }}
+        emptyText={emptyText}
       >
-        {children}
-        <EditButton resource={resource} />
-      </Datagrid>
-    </ArrayField>
+        <Datagrid
+          resource={resource}
+          bulkActionsToolbar={ToolBar}
+          empty={<span>{emptyText}</span>}
+          rowClick={(_id, _resource: string, record) => {
+            redirect("show", resource, record.id, {}, { record });
+            return false;
+          }}
+        >
+          {children}
+          <EditButton resource={resource} />
+        </Datagrid>
+      </ArrayField>
+      {create && (
+        <CreateRedirectButton
+          referenceId={create.referenceId}
+          referenceKey={create.referenceKey}
+          source={create.source}
+        />
+      )}
+    </div>
   );
 };

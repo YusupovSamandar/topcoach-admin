@@ -33,7 +33,6 @@ export const BulkActionButton = ({
   const { selectedIds, onSelect } = useListContext();
   const notify = useNotify();
   const refresh = useRefresh();
-  console.log("selectedIds", selectedIds);
   const handleClick = useCallback(async () => {
     if (selectedIds.length > 0) {
       if (window.confirm(`${confirmTitle}\n\n${confirmContent}`)) {
