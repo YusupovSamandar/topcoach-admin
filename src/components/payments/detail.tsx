@@ -1,6 +1,5 @@
 import { Paper, Typography } from "@mui/material";
 import {
-  DateField,
   FunctionField,
   NumberField,
   SelectField,
@@ -8,17 +7,18 @@ import {
   SimpleShowLayout,
   TextField,
 } from "react-admin";
-import { paymentStatusSelect } from "../users/constants";
-import { RelationLink } from "../others/RelationLink";
 import { TABLE_NAMES } from "../../api/Api";
+import { DateFieldFormatted } from "../others/fields/DateField";
+import { RelationLink } from "../others/RelationLink";
+import { paymentStatusSelect } from "../users/constants";
 
 export const PaymentShow = () => (
   <Show>
     <SimpleShowLayout>
       <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <DateField source="deletedAt" />
+      <DateFieldFormatted source="createdAt" />
+      <DateFieldFormatted source="updatedAt" />
+      <DateFieldFormatted source="deletedAt" />
       <NumberField source="amount" />
       <SelectField source="status" choices={paymentStatusSelect} />
       <TextField source="transactionId" />

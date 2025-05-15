@@ -1,13 +1,13 @@
 import {
-  DateField,
   Show,
   SimpleShowLayout,
   TextField,
   useGetOne,
   useGetRecordId,
 } from "react-admin";
-import { OneToOneField } from "../../others/OneToOneField";
 import { TABLE_NAMES } from "../../../api/Api";
+import { DateFieldFormatted } from "../../others/fields/DateField";
+import { OneToOneField } from "../../others/OneToOneField";
 
 export const UserEssayShow = () => {
   const userEssayid = useGetRecordId();
@@ -21,8 +21,8 @@ export const UserEssayShow = () => {
     <Show>
       <SimpleShowLayout>
         <TextField source="id" />
-        <DateField source="createdAt" />
-        <DateField source="updatedAt" />
+        <DateFieldFormatted source="createdAt" />
+        <DateFieldFormatted source="updatedAt" />
         <TextField source="deletedAt" />
         <TextField source="content" />
         <TextField source="aiReviewContent" />

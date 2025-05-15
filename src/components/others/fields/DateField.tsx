@@ -1,5 +1,14 @@
 import { DateField, DateFieldProps } from "react-admin";
 
-export const DateFieldFormatted = (props: DateFieldProps) => {
-  return <DateField {...props} options={{ dateStyle: "long" }} />;
-};
+export function DateFieldFormatted(props: DateFieldProps) {
+  return (
+    <DateField
+      options={{
+        dateStyle: "medium",
+        timeStyle: "short",
+      }}
+      showTime
+      {...props}
+    />
+  );
+}

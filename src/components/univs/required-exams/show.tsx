@@ -1,5 +1,4 @@
 import {
-  DateField,
   Show,
   SimpleShowLayout,
   TextField,
@@ -8,14 +7,15 @@ import {
 import { TABLE_NAMES } from "../../../api/Api";
 import { localesList } from "../../../constants";
 import { RelationLink } from "../../others/RelationLink";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 
 export const RequiredExamShow = () => {
   return (
     <Show>
       <SimpleShowLayout>
         <TextField source="id" />
-        <DateField source="createdAt" />
-        <DateField source="updatedAt" />
+        <DateFieldFormatted source="createdAt" />
+        <DateFieldFormatted source="updatedAt" />
         <TextField source="deletedAt" />
         <TextField source="name" />
         <TranslatableFields locales={localesList} groupKey="notes">

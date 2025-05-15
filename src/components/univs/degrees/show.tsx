@@ -1,5 +1,4 @@
 import {
-  DateField,
   Show,
   SimpleShowLayout,
   TextField,
@@ -8,13 +7,14 @@ import {
 import { TABLE_NAMES } from "../../../api/Api";
 import { localesList } from "../../../constants";
 import { ManyToOneList } from "../../others/ManyToOneList";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 
 export const DegreeShow = () => (
   <Show>
     <SimpleShowLayout>
       <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
+      <DateFieldFormatted source="createdAt" />
+      <DateFieldFormatted source="updatedAt" />
       <TextField source="deletedAt" />
       <TranslatableFields locales={localesList} groupKey="notes">
         <TextField source="name" />

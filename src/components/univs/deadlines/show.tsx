@@ -1,22 +1,22 @@
 import {
-  DateField,
   Show,
   SimpleShowLayout,
   TextField,
   TranslatableFields,
 } from "react-admin";
-import { localesList } from "../../../constants";
-import { RelationLink } from "../../others/RelationLink";
 import { TABLE_NAMES } from "../../../api/Api";
+import { localesList } from "../../../constants";
+import { DateFieldFormatted } from "../../others/fields/DateField";
+import { RelationLink } from "../../others/RelationLink";
 
 export const DeadlineShow = () => (
   <Show>
     <SimpleShowLayout>
       <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
+      <DateFieldFormatted source="createdAt" />
+      <DateFieldFormatted source="updatedAt" />
       <TextField source="deletedAt" />
-      <DateField showTime source="date" />
+      <DateFieldFormatted showTime source="date" />
       <TranslatableFields locales={localesList} groupKey="notes">
         <TextField source="name" />
       </TranslatableFields>

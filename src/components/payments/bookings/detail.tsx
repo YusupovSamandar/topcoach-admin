@@ -1,5 +1,4 @@
 import {
-  DateField,
   NumberField,
   SelectField,
   Show,
@@ -7,6 +6,7 @@ import {
   TextField,
 } from "react-admin";
 import { TABLE_NAMES } from "../../../api/Api";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 import { ManyToOneList } from "../../others/ManyToOneList";
 import { RelationLink } from "../../others/RelationLink";
 import { SessionTypeSelect } from "../../users/constants";
@@ -16,12 +16,12 @@ export const BookingShow = () => {
     <Show>
       <SimpleShowLayout>
         <TextField source="id" />
-        <DateField source="createdAt" />
-        <DateField source="updatedAt" />
+        <DateFieldFormatted source="createdAt" />
+        <DateFieldFormatted source="updatedAt" />
         <TextField source="deletedAt" />
         <TextField source="status" />
         <NumberField source="totalMinutes" />
-        <DateField source="usedMinutes" />
+        <NumberField source="usedMinutes" />
         <RelationLink
           source="mentor"
           sourceLabel="email"
@@ -44,7 +44,7 @@ export const BookingShow = () => {
         </ManyToOneList>
         <ManyToOneList source="sessions" resource={TABLE_NAMES.Sessions}>
           <SelectField source="type" choices={SessionTypeSelect} />
-          <DateField showTime source="date" />
+          <DateFieldFormatted showTime source="date" />
         </ManyToOneList>
       </SimpleShowLayout>
     </Show>

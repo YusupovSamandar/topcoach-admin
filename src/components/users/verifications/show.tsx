@@ -1,10 +1,5 @@
-import {
-  BooleanField,
-  DateField,
-  Show,
-  SimpleShowLayout,
-  TextField,
-} from "react-admin";
+import { BooleanField, Show, SimpleShowLayout, TextField } from "react-admin";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 
 export const VerificationShow = () => (
   <Show>
@@ -12,7 +7,7 @@ export const VerificationShow = () => (
       <BooleanField source="emailVerified" />
       <BooleanField source="phoneNumberVerified" />
       <TextField source="phoneVerificationCode" />
-      <DateField source="phoneCodeExpiresAt" />
+      <DateFieldFormatted source="phoneCodeExpiresAt" />
     </SimpleShowLayout>
   </Show>
 );

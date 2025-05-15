@@ -1,5 +1,4 @@
 import {
-  DateField,
   FunctionField,
   ImageField,
   SelectField,
@@ -10,6 +9,7 @@ import {
 } from "react-admin";
 import { MediaSchema } from "../../../api/Api";
 import { ResourceFilterType } from "../../../configs/types";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 import { ListWrapper } from "../../others/ListWrapper";
 import { MediaTagsSelect, MediaTypeSelect } from "../../users/constants";
 
@@ -39,8 +39,8 @@ export const MediaList = () => (
     <TextField source="tags" />
     <UrlField source="url" />
     <TextField source="id" />
-    <DateField source="createdAt" />
-    <DateField source="updatedAt" />
-    <DateField source="deletedAt" />
+    <DateFieldFormatted source="createdAt" />
+    <DateFieldFormatted source="updatedAt" />
+    <DateFieldFormatted source="deletedAt" />
   </ListWrapper>
 );

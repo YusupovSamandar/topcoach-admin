@@ -1,11 +1,12 @@
-import { BooleanField, DateField, TextField } from "react-admin";
+import { BooleanField, TextField } from "react-admin";
 import { ListWrapper } from "../../others/ListWrapper";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 
 export const VerificationList = () => (
   <ListWrapper>
     <BooleanField source="emailVerified" />
     <BooleanField source="phoneNumberVerified" />
     <TextField source="phoneVerificationCode" />
-    <DateField source="phoneCodeExpiresAt" />
+    <DateFieldFormatted source="phoneCodeExpiresAt" />
   </ListWrapper>
 );

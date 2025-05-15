@@ -1,9 +1,10 @@
-import { DateField, NumberField, SelectInput, TextField } from "react-admin";
-import { ListWrapper } from "../../others/ListWrapper";
-import { ResourceFilterType } from "../../../configs/types";
+import { NumberField, SelectInput, TextField } from "react-admin";
 import { BookingsSchema } from "../../../api/Api";
-import { BookingStatusSelect } from "../../users/constants";
+import { ResourceFilterType } from "../../../configs/types";
+import { DateFieldFormatted } from "../../others/fields/DateField";
+import { ListWrapper } from "../../others/ListWrapper";
 import { defaultSelectFilterStyles } from "../../styles";
+import { BookingStatusSelect } from "../../users/constants";
 
 const resourceFilters: ResourceFilterType<BookingsSchema> = {
   id: <TextField source="id" label="ID" />,
@@ -20,8 +21,8 @@ const resourceFilters: ResourceFilterType<BookingsSchema> = {
 export const BookingList = () => (
   <ListWrapper noCreate filters={resourceFilters}>
     <TextField source="id" />
-    <DateField source="createdAt" />
-    <DateField source="updatedAt" />
+    <DateFieldFormatted source="createdAt" />
+    <DateFieldFormatted source="updatedAt" />
     <TextField source="deletedAt" />
     <TextField source="status" />
     <NumberField source="totalMinutes" />

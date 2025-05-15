@@ -16,7 +16,7 @@ export const RichTextField = ({ data }: Props) => {
   const initialized = useRef(false);
 
   // Handle tab change
-  const handleTabChange = (event: React.SyntheticEvent, newValue: string) => {
+  const handleTabChange = (_event: React.SyntheticEvent, newValue: string) => {
     // Clean up current editor before switching
     if (ejInstance.current) {
       try {

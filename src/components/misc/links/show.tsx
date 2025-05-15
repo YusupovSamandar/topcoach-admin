@@ -1,20 +1,15 @@
-import {
-  DateField,
-  Show,
-  SimpleShowLayout,
-  TextField,
-  UrlField,
-} from "react-admin";
-import { RelationLink } from "../../others/RelationLink";
+import { Show, SimpleShowLayout, TextField, UrlField } from "react-admin";
 import { TABLE_NAMES } from "../../../api/Api";
+import { DateFieldFormatted } from "../../others/fields/DateField";
+import { RelationLink } from "../../others/RelationLink";
 
 export const LinkShow = () => (
   <Show>
     <SimpleShowLayout>
       <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <DateField source="deletedAt" />
+      <DateFieldFormatted source="createdAt" />
+      <DateFieldFormatted source="updatedAt" />
+      <DateFieldFormatted source="deletedAt" />
       <TextField source="name" />
       <UrlField source="url" />
       <RelationLink

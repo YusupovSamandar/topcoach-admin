@@ -1,5 +1,4 @@
 import {
-  DateField,
   FunctionField,
   ImageField,
   NumberField,
@@ -11,10 +10,11 @@ import {
   useGetOne,
   useGetRecordId,
 } from "react-admin";
-import { localesList } from "../../constants";
-import { ManyToOneList } from "../others/ManyToOneList";
 import { TABLE_NAMES } from "../../api/Api";
+import { localesList } from "../../constants";
+import { DateFieldFormatted } from "../others/fields/DateField";
 import { RichTextField } from "../others/fields/RichText";
+import { ManyToOneList } from "../others/ManyToOneList";
 import { EventFormTypeSelect } from "../users/constants";
 
 export const EventShow = () => {
@@ -29,8 +29,8 @@ export const EventShow = () => {
       <TabbedShowLayout syncWithLocation={false}>
         <TabbedShowLayout.Tab label="Basics">
           <TextField source="id" />
-          <DateField source="createdAt" />
-          <DateField source="updatedAt" />
+          <DateFieldFormatted source="createdAt" />
+          <DateFieldFormatted source="updatedAt" />
           <TextField source="deletedAt" />
           <TranslatableFields
             locales={localesList}
@@ -39,11 +39,11 @@ export const EventShow = () => {
             <TextField source="title" />
             <TextField source="summary" />
           </TranslatableFields>
-          <DateField source="startDate" />
-          <DateField source="endDate" />
-          <DateField source="deadline" />
+          <DateFieldFormatted source="startDate" />
+          <DateFieldFormatted source="endDate" />
+          <DateFieldFormatted source="deadline" />
           <NumberField source="price" />
-          <DateField source="applicationStartDate" />
+          <DateFieldFormatted source="applicationStartDate" />
           <ManyToOneList source="forms" resource={TABLE_NAMES.EventForms}>
             <SelectField source="type" choices={EventFormTypeSelect} />
           </ManyToOneList>

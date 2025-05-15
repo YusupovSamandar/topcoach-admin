@@ -1,5 +1,5 @@
+import { Box, Chip } from "@mui/material";
 import {
-  DateField,
   SelectField,
   Show,
   SimpleShowLayout,
@@ -7,10 +7,10 @@ import {
   useGetOne,
   useGetRecordId,
 } from "react-admin";
-import { MentorLevelSelect, MentorStatusSelect } from "../constants";
 import { TABLE_NAMES } from "../../../api/Api";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 import { OneToOneField } from "../../others/OneToOneField";
-import { Box, Chip } from "@mui/material";
+import { MentorLevelSelect, MentorStatusSelect } from "../constants";
 
 export const MentorShow = () => {
   const dataId = useGetRecordId();
@@ -46,8 +46,8 @@ export const MentorShow = () => {
         <TextField source="mentoringExperience" />
         <TextField source="background" />
         <SelectField source="status" choices={MentorStatusSelect} />
-        <DateField source="universityStartDate" />
-        <DateField source="universityEndDate" />
+        <DateFieldFormatted source="universityStartDate" />
+        <DateFieldFormatted source="universityEndDate" />
         <OneToOneField
           data={data.user}
           resource={TABLE_NAMES.Users}
