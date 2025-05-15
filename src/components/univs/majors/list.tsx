@@ -1,7 +1,8 @@
-import { DateField, SelectInput, TextField, TextInput } from "react-admin";
-import { ListWrapper } from "../../others/ListWrapper";
-import { ResourceFilterType } from "../../../configs/types";
+import { SelectInput, TextField, TextInput } from "react-admin";
 import { MajorsSchema } from "../../../api/Api";
+import { ResourceFilterType } from "../../../configs/types";
+import { DateFieldFormatted } from "../../others/fields/DateField";
+import { ListWrapper } from "../../others/ListWrapper";
 import { MajorTypeSelect } from "../../users/constants";
 
 const resourceFilters: ResourceFilterType<MajorsSchema> = {
@@ -13,8 +14,8 @@ const resourceFilters: ResourceFilterType<MajorsSchema> = {
 export const MajorList = () => (
   <ListWrapper filters={resourceFilters}>
     <TextField source="id" />
-    <DateField source="createdAt" />
-    <DateField source="updatedAt" />
+    <DateFieldFormatted source="createdAt" />
+    <DateFieldFormatted source="updatedAt" />
     <TextField source="deletedAt" />
     <TextField source="type" />
     <TextField source="name.en" />

@@ -1,5 +1,4 @@
 import {
-  DateField,
   Show,
   SimpleShowLayout,
   TextField,
@@ -7,10 +6,11 @@ import {
   useGetOne,
   useGetRecordId,
 } from "react-admin";
-import { localesList } from "../../../constants";
-import { OneToOneField } from "../../others/OneToOneField";
 import { TABLE_NAMES } from "../../../api/Api";
+import { localesList } from "../../../constants";
 import { ManyToOneList } from "../../others/ManyToOneList";
+import { OneToOneField } from "../../others/OneToOneField";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 
 export const ExtraFormShow = () => {
   const additionalFormId = useGetRecordId();
@@ -26,8 +26,8 @@ export const ExtraFormShow = () => {
     <Show>
       <SimpleShowLayout>
         <TextField source="id" />
-        <DateField source="createdAt" />
-        <DateField source="updatedAt" />
+        <DateFieldFormatted source="createdAt" />
+        <DateFieldFormatted source="updatedAt" />
         <TextField source="deletedAt" />
         <TranslatableFields locales={localesList} groupKey="translatableFields">
           <TextField source="label" />

@@ -14,6 +14,7 @@ import CreateRedirectButton from "./buttons/createRedirectButton";
 interface Props {
   source: string;
   resource: string;
+  record?: any;
   emptyText?: string;
   filter?: any; // This won't be used on Datagrid directly
   bulkRemoveOptions?: {
@@ -36,6 +37,7 @@ interface Props {
 export const ManyToOneList = ({
   source,
   resource,
+  record,
   children,
   emptyText = "No data",
   filter, // We'll keep this for now, though it's not used with Datagrid
@@ -55,6 +57,7 @@ export const ManyToOneList = ({
       />
     </BulkActionsToolbar>
   ) : undefined;
+
   return (
     <div>
       <ArrayField
@@ -62,6 +65,7 @@ export const ManyToOneList = ({
         source={source}
         resource={resource}
         emptyText={emptyText}
+        record={record}
       >
         <Datagrid
           resource={resource}

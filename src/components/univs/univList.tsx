@@ -1,8 +1,8 @@
 import { TextField, TextInput } from "react-admin";
-import { ListWrapper } from "../others/ListWrapper";
-import { DateFieldFormatted } from "../others/fields/DateField";
 import { UniversitiesSchema } from "../../api/Api";
 import { ResourceFilterType } from "../../configs/types";
+import { ListWrapper } from "../others/ListWrapper";
+import { DateFieldFormatted } from "../others/fields/DateField";
 
 const resourceFilters: ResourceFilterType<UniversitiesSchema> = {
   name: <TextInput label="Name" source="name" />,

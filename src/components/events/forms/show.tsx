@@ -1,5 +1,4 @@
 import {
-  DateField,
   SelectField,
   Show,
   SimpleShowLayout,
@@ -7,6 +6,7 @@ import {
   useShowController,
 } from "react-admin";
 import { TABLE_NAMES } from "../../../api/Api";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 import { ManyToOneList } from "../../others/ManyToOneList";
 import { RelationLink } from "../../others/RelationLink";
 import {
@@ -22,8 +22,9 @@ export const EventFormShow = () => {
   return (
     <Show>
       <SimpleShowLayout>
-        <TextField source="id" /> <DateField source="createdAt" />
-        <DateField source="updatedAt" /> <TextField source="deletedAt" />
+        <TextField source="id" /> <DateFieldFormatted source="createdAt" />
+        <DateFieldFormatted source="updatedAt" />{" "}
+        <TextField source="deletedAt" />
         <SelectField source="type" choices={EventFormTypeSelect} />
         <ManyToOneList
           source="additionalForms"

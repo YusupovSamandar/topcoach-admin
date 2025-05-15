@@ -1,19 +1,19 @@
 import {
-  DateField,
   Show,
   SimpleShowLayout,
   TextField,
   TranslatableFields,
   UrlField,
 } from "react-admin";
-import { localesList } from "../../../constants";
-import { RelationLink } from "../../others/RelationLink";
 import { TABLE_NAMES } from "../../../api/Api";
+import { localesList } from "../../../constants";
+import { DateFieldFormatted } from "../../others/fields/DateField";
+import { RelationLink } from "../../others/RelationLink";
 export const LocationShow = () => (
   <Show>
     <SimpleShowLayout>
-      <TextField source="id" /> <DateField source="createdAt" />
-      <DateField source="updatedAt" /> <TextField source="deletedAt" />
+      <TextField source="id" /> <DateFieldFormatted source="createdAt" />
+      <DateFieldFormatted source="updatedAt" /> <TextField source="deletedAt" />
       <TranslatableFields locales={localesList} groupKey="translatableFields">
         <TextField source="address" /> <TextField source="region" />
         <TextField source="country" />

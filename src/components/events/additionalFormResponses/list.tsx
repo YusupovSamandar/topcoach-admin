@@ -1,7 +1,8 @@
-import { DateField, TextField, TextInput } from "react-admin";
-import { ListWrapper } from "../../others/ListWrapper";
-import { ResourceFilterType } from "../../../configs/types";
+import { TextField, TextInput } from "react-admin";
 import { AdditionalEventFormsResponsesSchema } from "../../../api/Api";
+import { ResourceFilterType } from "../../../configs/types";
+import { DateFieldFormatted } from "../../others/fields/DateField";
+import { ListWrapper } from "../../others/ListWrapper";
 
 const resourceFilters: ResourceFilterType<AdditionalEventFormsResponsesSchema> =
   {
@@ -12,8 +13,8 @@ const resourceFilters: ResourceFilterType<AdditionalEventFormsResponsesSchema> =
 export const ExtraFormResponseList = () => (
   <ListWrapper noCreate filters={resourceFilters}>
     <TextField source="id" />
-    <DateField source="createdAt" />
-    <DateField source="updatedAt" />
+    <DateFieldFormatted source="createdAt" />
+    <DateFieldFormatted source="updatedAt" />
     <TextField source="deletedAt" />
     <TextField source="value" />
     <TextField source="multipleValues" />

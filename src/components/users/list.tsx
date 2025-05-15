@@ -1,6 +1,5 @@
 import {
   BooleanInput,
-  DateField,
   EmailField,
   SelectField,
   SelectInput,
@@ -15,6 +14,7 @@ import {
   ProfileRoleSelect,
   RoleEnumSelect,
 } from "./constants";
+import { DateFieldFormatted } from "../others/fields/DateField";
 
 // TODO: no need for keys, causing issues with nested fields
 const resourceFilters = {
@@ -66,9 +66,9 @@ export const UserList = () => {
   return (
     <ListWrapper filters={resourceFilters}>
       <TextField source="id" />
-      <DateField source="createdAt" />
-      <DateField source="updatedAt" />
-      <DateField source="deletedAt" />
+      <DateFieldFormatted source="createdAt" />
+      <DateFieldFormatted source="updatedAt" />
+      <DateFieldFormatted source="deletedAt" />
       <TextField source="profile.name" />
       <EmailField source="email" />
       <SelectField source="loginMethod" choices={LoginMethodSelect} />

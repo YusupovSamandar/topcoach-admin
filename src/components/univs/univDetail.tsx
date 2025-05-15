@@ -1,5 +1,4 @@
 import {
-  DateField,
   ImageField,
   NumberField,
   Show,
@@ -9,12 +8,13 @@ import {
   useGetOne,
   useGetRecordId,
 } from "react-admin";
-import { ManyToOneList } from "../others/ManyToOneList";
-import { OneToOneField } from "../others/OneToOneField";
-import { RichTextField } from "../others/fields/RichText";
 import { MajorTypeEnum, TABLE_NAMES } from "../../api/Api";
 import { ApiClient } from "../../api/client";
+import { ManyToOneList } from "../others/ManyToOneList";
+import { OneToOneField } from "../others/OneToOneField";
 import { AddItemButton } from "../others/buttons/AddItemButton";
+import { DateFieldFormatted } from "../others/fields/DateField";
+import { RichTextField } from "../others/fields/RichText";
 
 export const UnivShow = () => {
   const recordId = useGetRecordId();
@@ -28,8 +28,8 @@ export const UnivShow = () => {
       <TabbedShowLayout syncWithLocation={false}>
         <TabbedShowLayout.Tab label="Info">
           <TextField source="id" />
-          <DateField source="createdAt" />
-          <DateField source="updatedAt" />
+          <DateFieldFormatted source="createdAt" />
+          <DateFieldFormatted source="updatedAt" />
           <TextField source="deletedAt" />
           <TranslatableFields
             locales={["en", "ru", "uz", "kk"]}
@@ -132,7 +132,7 @@ export const UnivShow = () => {
             }}
           >
             <TextField source="name.en" />
-            <TextField source="notes" />
+            <TextField source="notes.en" />
           </ManyToOneList>
           <AddItemButton
             targetResource={TABLE_NAMES.UniversityTypes}
@@ -154,7 +154,7 @@ export const UnivShow = () => {
             source="deadlines"
             resource={TABLE_NAMES.Deadlines}
           >
-            <DateField showTime source="date" />
+            <DateFieldFormatted showTime source="date" />
             <TextField source="name.en" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>

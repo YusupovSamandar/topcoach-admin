@@ -1,6 +1,5 @@
 import {
   BooleanField,
-  DateField,
   EmailField,
   FunctionField,
   ImageField,
@@ -13,6 +12,7 @@ import {
   useGetRecordId,
 } from "react-admin";
 import { TABLE_NAMES } from "../../api/Api";
+import { DateFieldFormatted } from "../others/fields/DateField";
 import ManyToManyField from "../others/fields/ManyToManyField";
 import { ManyToOneList } from "../others/ManyToOneList";
 import { OneToOneField } from "../others/OneToOneField";
@@ -113,36 +113,41 @@ export const UserShow = () => {
             <TextField source="summary" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>
-        <TabbedShowLayout.Tab label="Sessions">
+        <TabbedShowLayout.Tab label="Created Sessions">
           <ManyToOneList source="sessions" resource={TABLE_NAMES.Sessions}>
             {/* <TextField source="id" /> */}
             <SelectField source="type" choices={SessionTypeSelect} />
-            <DateField showTime source="date" />
+            <DateFieldFormatted showTime source="date" />
             <NumberField source="maxParticipants" />
             <FunctionField
               label="Canceled"
-              render={(record) => (
-                <BooleanField
-                  source="canceled"
-                  record={{ canceled: !record.cancelSession }}
-                />
-              )}
+              render={(record) => {
+                console.log("record", record);
+                return (
+                  <BooleanField
+                    source="canceled"
+                    record={{ canceled: !!record.cancelStatus }}
+                  />
+                );
+              }}
             />
           </ManyToOneList>
+        </TabbedShowLayout.Tab>
+        <TabbedShowLayout.Tab label="Joined Sessions">
           <ManyToOneList
             source="joinedSessions"
             resource={TABLE_NAMES.Sessions}
           >
             {/* <TextField source="id" /> */}
             <SelectField source="type" choices={SessionTypeSelect} />
-            <DateField showTime source="date" />
+            <DateFieldFormatted showTime source="date" />
             <NumberField source="maxParticipants" />
             <FunctionField
               label="Canceled"
               render={(record) => (
                 <BooleanField
                   source="canceled"
-                  record={{ canceled: !record.cancelSession }}
+                  record={{ canceled: !!record.cancelStatus }}
                 />
               )}
             />
@@ -160,13 +165,13 @@ export const UserShow = () => {
             <EmailField source="email" />
             {/* <TextField source="primaryPhoneNumber" />
             <TextField source="secondaryPhoneNumber" />
-            <DateField source="birthDate" />
+            <DateFieldFormatted source="birthDate" />
             <TextField source="essays" /> */}
             {/* <ManyToOneList source="additionalFormResponses">
               <Datagrid>
                 <TextField source="id" />
-                <DateField source="createdAt" />
-                <DateField source="updatedAt" />
+                <DateFieldFormatted source="createdAt" />
+                <DateFieldFormatted source="updatedAt" />
                 <TextField source="deletedAt" />
                 <TextField source="value" />
                 <TextField source="multipleValues" />

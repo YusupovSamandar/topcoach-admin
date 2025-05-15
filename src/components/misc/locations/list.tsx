@@ -1,14 +1,14 @@
 import {
-  DateField,
   SelectField,
   SelectInput,
   TextField,
   TextInput,
   UrlField,
 } from "react-admin";
-import { ListWrapper } from "../../others/ListWrapper";
-import { ResourceFilterType } from "../../../configs/types";
 import { LocationsSchema } from "../../../api/Api";
+import { ResourceFilterType } from "../../../configs/types";
+import { DateFieldFormatted } from "../../others/fields/DateField";
+import { ListWrapper } from "../../others/ListWrapper";
 import { ContinentsSelect } from "../../users/constants";
 
 const resourceFilters: ResourceFilterType<LocationsSchema> = {
@@ -25,9 +25,9 @@ const resourceFilters: ResourceFilterType<LocationsSchema> = {
 export const LocationList = () => (
   <ListWrapper filters={resourceFilters}>
     <TextField source="id" />
-    <DateField source="createdAt" />
-    <DateField source="updatedAt" />
-    <DateField source="deletedAt" />
+    <DateFieldFormatted source="createdAt" />
+    <DateFieldFormatted source="updatedAt" />
+    <DateFieldFormatted source="deletedAt" />
     <TextField source="address.en" />
     <TextField source="zipcode" />
     <TextField source="region.en" />

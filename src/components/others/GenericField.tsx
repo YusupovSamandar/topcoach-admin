@@ -1,15 +1,15 @@
 import {
-  TextField,
-  DateField,
-  NumberField,
-  EmailField,
-  UrlField,
   ArrayField,
-  SingleFieldList,
   ChipField,
-  useRecordContext,
+  EmailField,
   Labeled,
+  NumberField,
+  SingleFieldList,
+  TextField,
+  UrlField,
+  useRecordContext,
 } from "react-admin";
+import { DateFieldFormatted } from "./fields/DateField";
 
 const GenericField = ({ source, record }: { source: string; record?: any }) => {
   if (!record) return null;
@@ -26,7 +26,7 @@ const GenericField = ({ source, record }: { source: string; record?: any }) => {
     if (value.startsWith("http"))
       return <UrlField source={source} record={record} />;
     if (value.match(/^\d{4}-\d{2}-\d{2}T/))
-      return <DateField source={source} record={record} />;
+      return <DateFieldFormatted source={source} record={record} />;
     return <TextField source={source} record={record} />;
   }
 

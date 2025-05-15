@@ -1,11 +1,6 @@
-import {
-  DateField,
-  SelectField,
-  Show,
-  TabbedShowLayout,
-  TextField,
-} from "react-admin";
+import { SelectField, Show, TabbedShowLayout, TextField } from "react-admin";
 import { TABLE_NAMES } from "../../../api/Api";
+import { DateFieldFormatted } from "../../others/fields/DateField";
 import { ManyToOneList } from "../../others/ManyToOneList";
 import { RelationLink } from "../../others/RelationLink";
 import {
@@ -18,14 +13,14 @@ export const ApplicationShow = () => {
       <TabbedShowLayout syncWithLocation={false}>
         <TabbedShowLayout.Tab label="Info">
           <TextField source="id" />
-          <DateField source="createdAt" />
-          <DateField source="updatedAt" />
-          <DateField source="deletedAt" />
+          <DateFieldFormatted source="createdAt" />
+          <DateFieldFormatted source="updatedAt" />
+          <DateFieldFormatted source="deletedAt" />
           <TextField source="fullName" />
           <TextField source="country" />
           <TextField source="email" />
           <TextField source="emergencyContact" />
-          <DateField source="birthDate" />
+          <DateFieldFormatted source="birthDate" />
           <TextField source="jshshir" />
           <TextField source="parentEmail" />
           <TextField source="parentFullName" />
