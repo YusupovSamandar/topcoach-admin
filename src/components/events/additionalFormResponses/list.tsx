@@ -1,4 +1,4 @@
-import { TextField, TextInput } from "react-admin";
+import { FunctionField, TextField, TextInput, UrlField } from "react-admin";
 import { AdditionalEventFormsResponsesSchema } from "../../../api/Api";
 import { ResourceFilterType } from "../../../configs/types";
 import { DateFieldFormatted } from "../../others/fields/DateField";
@@ -16,7 +16,23 @@ export const ExtraFormResponseList = () => (
     <DateFieldFormatted source="createdAt" />
     <DateFieldFormatted source="updatedAt" />
     <TextField source="deletedAt" />
-    <TextField source="value" />
+    <FunctionField
+      source="value"
+      label="Response"
+      render={(record) => {
+        if (!Array.isArray(record.value) && record.value?.includes("http")) {
+          return (
+            <UrlField
+              source="value"
+              label="Response"
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+          );
+        }
+        return <TextField source="value" label="Response" />;
+      }}
+    />
     <TextField source="multipleValues" />
   </ListWrapper>
 );
