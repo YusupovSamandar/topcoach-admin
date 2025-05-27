@@ -1,6 +1,7 @@
 import {
   ImageField,
   NumberField,
+  SelectField,
   Show,
   TabbedShowLayout,
   TextField,
@@ -15,6 +16,7 @@ import { OneToOneField } from "../others/OneToOneField";
 import { AddItemButton } from "../others/buttons/AddItemButton";
 import { DateFieldFormatted } from "../others/fields/DateField";
 import { RichTextField } from "../others/fields/RichText";
+import { UniversitySectorSelect } from "../users/constants";
 
 export const UnivShow = () => {
   const recordId = useGetRecordId();
@@ -30,7 +32,8 @@ export const UnivShow = () => {
           <TextField source="id" />
           <DateFieldFormatted source="createdAt" />
           <DateFieldFormatted source="updatedAt" />
-          <TextField source="deletedAt" />
+          <DateFieldFormatted source="deletedAt" />
+          <SelectField source="sector" choices={UniversitySectorSelect} />
           <TranslatableFields
             locales={["en", "ru", "uz", "kk"]}
             groupKey="Info-fields"

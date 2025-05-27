@@ -12,7 +12,7 @@ import {
 } from "react-admin";
 import { localesList } from "../../constants";
 import { RichTextInput } from "../others/fields/RichTextInput";
-import { MediaTypeSelect } from "../users/constants";
+import { MediaTypeSelect, UniversitySectorSelect } from "../users/constants";
 
 export const UnivEdit = () => {
   // const recordId = useGetRecordId();
@@ -21,6 +21,7 @@ export const UnivEdit = () => {
     <Edit redirect="show">
       <TabbedForm syncWithLocation={false}>
         <TabbedForm.Tab label="Basics">
+          <SelectInput source="sector" choices={UniversitySectorSelect} />
           <TranslatableInputs locales={localesList} groupKey="Info-fields">
             <TextInput source="name" />
             <TextInput source="description" />

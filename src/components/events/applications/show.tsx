@@ -1,4 +1,11 @@
-import { SelectField, Show, TabbedShowLayout, TextField } from "react-admin";
+import {
+  FunctionField,
+  SelectField,
+  Show,
+  TabbedShowLayout,
+  TextField,
+  UrlField,
+} from "react-admin";
 import { TABLE_NAMES } from "../../../api/Api";
 import { DateFieldFormatted } from "../../others/fields/DateField";
 import { ManyToOneList } from "../../others/ManyToOneList";
@@ -57,7 +64,26 @@ export const ApplicationShow = () => {
               label="Question Type"
               choices={EventInputTypeSelect}
             />
-            <TextField source="value" label="Response" />
+            <FunctionField
+              source="value"
+              label="Response"
+              render={(record) => {
+                if (
+                  !Array.isArray(record.value) &&
+                  record.value?.includes("http")
+                ) {
+                  return (
+                    <UrlField
+                      source="value"
+                      label="Response"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  );
+                }
+                return <TextField source="value" label="Response" />;
+              }}
+            />
             <TextField source="multipleValues" label="Select Values" />
           </ManyToOneList>
         </TabbedShowLayout.Tab>

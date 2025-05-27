@@ -278,6 +278,11 @@ export interface PaymentsSchema {
   method: PaymentMethodEnum;
 }
 
+export enum UniversitySectorEnum {
+  Public = "public",
+  Private = "private",
+}
+
 export interface CurrenciesSchema {
   id: string;
   /** @format date-time */
@@ -512,6 +517,7 @@ export interface UniversitiesSchema {
         version?: string;
       }
     | RichTextTranslationDto;
+  sector: UniversitySectorEnum;
   applicationFees: ApplicationFeesSchema[];
   tuitionFees: TuitionFeesSchema[];
   rankings: RankingsSchema[];
@@ -991,7 +997,6 @@ export interface ApplicationsSchema {
   parentEmail: string;
   emergencyContact: string;
   country: string;
-  email: string;
   /** @default "pending" */
   status: ApplicationStatusEnum;
   useressays: string[];
@@ -1243,6 +1248,7 @@ export interface UpdateUnivsDto {
         version?: string;
       }
     | RichTextTranslationDto;
+  sector?: UniversitySectorEnum;
   applicationFees?: ApplicationFeesSchema[];
   tuitionFees?: TuitionFeesSchema[];
   rankings?: RankingsSchema[];
@@ -1539,6 +1545,7 @@ export interface UniversitiesItemDto {
         version?: string;
       }
     | RichTextTranslationDto;
+  sector: UniversitySectorEnum;
   applicationFees: ApplicationFeesSchema[];
   tuitionFees: TuitionFeesSchema[];
   rankings: RankingsSchema[];
@@ -1585,6 +1592,7 @@ export interface FiltersDto {
   certifications: BaseDto[];
   scholarships: ScholarshipsTypesEnum[];
   continents: ContinentsEnum[];
+  sector: UniversitySectorEnum;
 }
 
 export interface UnivsListDto {
@@ -1666,6 +1674,7 @@ export interface AIUnivDTO {
         version?: string;
       }
     | RichTextTranslationDto;
+  sector: UniversitySectorEnum;
   applicationFees: ApplicationFeesSchema[];
   tuitionFees: TuitionFeesSchema[];
   rankings: RankingsSchema[];
@@ -1843,7 +1852,7 @@ export class HttpClient<SecurityDataType = unknown> {
   private format?: ResponseType;
 
   constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
-    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost:3000/api" });
+    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost/api" });
     this.secure = secure;
     this.format = format;
     this.securityWorker = securityWorker;
@@ -1935,7 +1944,7 @@ export class HttpClient<SecurityDataType = unknown> {
 /**
  * @title topcoach
  * @version 0.0.1
- * @baseUrl http://localhost:3000/api
+ * @baseUrl http://localhost/api
  * @contact
  *
  * TopCoach backend API
@@ -9707,6 +9716,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         /** Multilingual content (display value) */
         notes?: string | null | TranslationDto;
         establishedIn?: string;
+        sector?: UniversitySectorEnum;
         /** Ids */
         degrees?: string[] | null;
         majors?: string[] | null;
