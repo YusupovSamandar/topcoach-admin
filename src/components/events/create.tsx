@@ -11,15 +11,14 @@ import {
   TextInput,
   TranslatableInputs,
 } from "react-admin";
-import { TABLE_NAMES } from "../../api/Api";
 import { localesList } from "../../constants";
-import { RichTextInput } from "../others/fields/RichTextInput";
 import { OneToManyInput } from "../others/inputs/OneToManyInput";
 import {
   ContinentsSelect,
   EventFormTypeSelect,
   EventInputTypeSelect,
 } from "../users/constants";
+import { CreateRichTextInput } from "../others/fields/createRichText";
 
 export const EventCreate = () => (
   <Create redirect="show">
@@ -63,10 +62,10 @@ export const EventCreate = () => (
         </ImageInput>
       </TabbedForm.Tab>
       <TabbedForm.Tab label="Content">
-        <RichTextInput
+        <CreateRichTextInput
           source="content"
           label="Event Content"
-          resource={TABLE_NAMES.Events} // Add this line to specify the resource
+          // resource={TABLE_NAMES.Events} // Add this line to specify the resource
         />
       </TabbedForm.Tab>
       <TabbedForm.Tab label="Event Forms">

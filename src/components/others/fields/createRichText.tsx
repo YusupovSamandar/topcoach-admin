@@ -14,114 +14,137 @@ export const CreateRichTextInput = (props: Props) => {
   const { field, fieldState } = useInput({ ...props });
 
   const [currentLocale, setCurrentLocale] = useState("en");
-  const [allLocaleContent, setAllLocaleContent] = useState<any>(
+  const [allLocaleContent, setAllLocaleContent] = useState<Record<string, any>>(
     field.value || {},
   );
 
-  const editorId = `editorjs-${source.replace(/\./g, "-")}-${currentLocale}`;
+  // Reference to editor instance
   const ejInstance = useRef<any>(null);
-  const initialized = useRef(false); // Ref to track initialization for the current locale instance
 
-  // const notify = useNotify(); // notify is not used, can be removed if not needed elsewhere
-  // const record = useRecordContext(); // record is not used, can be removed if not needed elsewhere
+  // Previous locale for saving content during tab switches
+  const previousLocale = useRef<string>(currentLocale);
 
-  const updateStatesWithEditorData = useCallback(
-    (locale: string, editorData: any) => {
-      // Use functional update for setAllLocaleContent
-      setAllLocaleContent((prevAllLocaleContent: any) => {
-        const newAllLocaleContent = {
-          ...prevAllLocaleContent,
-          [locale]: editorData,
-        };
-        field.onChange(newAllLocaleContent); // Update the main form's state
-        return newAllLocaleContent; // Return the new state for setAllLocaleContent
-      });
-    },
-    [field], // Now only depends on field.onChange (which is stable from useInput)
-  );
+  // Track if content is currently being loaded to avoid overwriting
+  const isLoadingContent = useRef(false);
 
+  // Save the editor content for the current locale
+  const saveCurrentContent = useCallback(async () => {
+    if (ejInstance.current && !isLoadingContent.current) {
+      try {
+        const savedData = await ejInstance.current.save();
+
+        // Update content without losing other locales
+        setAllLocaleContent((prev) => {
+          const updated = { ...prev, [previousLocale.current]: savedData };
+          // Update the field value in the form
+          field.onChange(updated);
+          return updated;
+        });
+
+        return savedData;
+      } catch (err) {
+        console.error("Error saving editor content:", err);
+      }
+    }
+    return null;
+  }, [field]);
+
+  // Handle tab changes - save current content before switching
   const handleTabChange = async (
     _event: React.SyntheticEvent,
     newLocale: string,
   ) => {
-    const oldLocale = currentLocale;
-    const currentEditor = ejInstance.current;
+    if (newLocale === currentLocale) return;
 
-    if (currentEditor) {
-      try {
-        const outputData = await currentEditor.save();
-        updateStatesWithEditorData(oldLocale, outputData);
-        currentEditor.destroy();
-      } catch (error) {
-        console.error("Error processing old editor on tab change:", error);
-      }
-      ejInstance.current = null;
-    }
+    // Save the current content before switching
+    await saveCurrentContent();
+
+    // Update the previous locale ref for the next save
+    previousLocale.current = currentLocale;
+
+    // Switch to the new locale
     setCurrentLocale(newLocale);
   };
 
+  // This effect creates or updates the editor when the locale changes
   useEffect(() => {
-    // Initialize if no editor instance exists for the current holder AND
-    // this specific locale instance hasn't been marked as initialized yet.
-    if (!ejInstance.current && !initialized.current) {
-      initialized.current = true; // Mark that we are attempting to initialize this locale instance
+    let editor: any = null;
 
-      const editorDataForLocale = (allLocaleContent || {})[currentLocale] || {};
-      let editor: any = null;
-      try {
-        console.log(
-          `CreateRichText: Initializing editor for ${editorId} (initialized.current was false)`,
-        );
-        editor = getEditor(
-          editorId,
-          { ...editorDataForLocale },
-          false, // readOnly
-          () => {
-            // onReady
-            ejInstance.current = editor;
-          },
-        );
-        if (!editor) {
-          console.error(
-            "CreateRichText: getEditor returned null for locale:",
-            currentLocale,
-          );
-          initialized.current = false; // Reset if getEditor itself failed, to allow retry
-        }
-      } catch (error) {
-        console.error(
-          "CreateRichText: Error initializing editor for locale:",
-          currentLocale,
-          error,
-        );
-        initialized.current = false; // Reset on error to allow retry
-      }
-    }
-
-    return () => {
-      // Cleanup function
+    const initEditor = async () => {
+      // Clean up the existing editor if it exists
       if (ejInstance.current) {
-        // This cleanup runs when currentLocale changes (destroying old editor) or component unmounts
-        console.log(
-          `CreateRichText: Destroying editor for ${ejInstance.current.holder}`,
-        );
         try {
+          // We already saved content in handleTabChange, so just destroy
           ejInstance.current.destroy();
-        } catch (error) {
-          console.error("CreateRichText: Error destroying editor:", error);
+          ejInstance.current = null;
+        } catch (err) {
+          console.error("Error destroying editor:", err);
         }
-        ejInstance.current = null;
-        initialized.current = false; // Reset initialization state
+      }
+
+      // Create a new editor for the current locale
+      const editorId = `editorjs-${source.replace(/\./g, "-")}-${currentLocale}`;
+      const editorData = allLocaleContent[currentLocale] || {};
+
+      isLoadingContent.current = true;
+
+      try {
+        editor = getEditor(editorId, editorData, false, () => {
+          // Store the editor instance when it's ready
+          ejInstance.current = editor;
+          isLoadingContent.current = false;
+        });
+      } catch (error) {
+        console.error("Error initializing editor:", error);
+        isLoadingContent.current = false;
       }
     };
-  }, [editorId, currentLocale, allLocaleContent]); // Added allLocaleContent back here for initial data load
 
+    // Small timeout to ensure DOM elements are ready
+    const timeoutId = setTimeout(initEditor, 50);
+
+    // Cleanup function
+    return () => {
+      clearTimeout(timeoutId);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentLocale, allLocaleContent]);
+
+  // Save content when component unmounts
+  useEffect(() => {
+    return () => {
+      // Final save of content when component unmounts
+      if (ejInstance.current) {
+        ejInstance.current
+          .save()
+          .then((outputData: any) => {
+            const finalContent = {
+              ...allLocaleContent,
+              [currentLocale]: outputData,
+            };
+            field.onChange(finalContent);
+
+            // Clean up the editor instance
+            ejInstance.current.destroy();
+            ejInstance.current = null;
+          })
+          .catch((err: any) => {
+            console.error("Error saving on unmount:", err);
+          });
+      }
+    };
+  }, [field, allLocaleContent, currentLocale]);
+
+  // Handle external value changes
   useEffect(() => {
     const formValue = field.value || {};
+
+    // Only update if the form value is different from our state
     if (JSON.stringify(formValue) !== JSON.stringify(allLocaleContent)) {
       setAllLocaleContent(formValue);
     }
-  }, [field.value]); // Removed allLocaleContent from dependencies
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [field.value]);
 
   return (
     <div className="ra-input ra-input-rich-text" style={{ width: "100%" }}>
@@ -148,7 +171,7 @@ export const CreateRichTextInput = (props: Props) => {
       </Tabs>
 
       <div
-        id={editorId}
+        id={`editorjs-${source.replace(/\./g, "-")}-${currentLocale}`}
         className="ra-input-editor"
         style={{
           minHeight: "400px",
