@@ -24,7 +24,7 @@ export const EventCreate = () => (
   <Create redirect="show">
     <TabbedForm syncWithLocation={false}>
       <TabbedForm.Tab label="General">
-        <TranslatableInputs locales={localesList}>
+        <TranslatableInputs locales={localesList} groupKey="Event-fields">
           <TextInput source="title" />
           <TextInput source="summary" multiline />
         </TranslatableInputs>
@@ -62,11 +62,7 @@ export const EventCreate = () => (
         </ImageInput>
       </TabbedForm.Tab>
       <TabbedForm.Tab label="Content">
-        <CreateRichTextInput
-          source="content"
-          label="Event Content"
-          // resource={TABLE_NAMES.Events} // Add this line to specify the resource
-        />
+        <CreateRichTextInput source="content" label="Event Content" />
       </TabbedForm.Tab>
       <TabbedForm.Tab label="Event Forms">
         <OneToManyInput label="Forms" source="forms">

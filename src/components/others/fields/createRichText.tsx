@@ -12,139 +12,131 @@ interface Props {
 export const CreateRichTextInput = (props: Props) => {
   const { source, label, locales = ["en", "ru", "uz", "kk"] } = props;
   const { field, fieldState } = useInput({ ...props });
-
   const [currentLocale, setCurrentLocale] = useState("en");
-  const [allLocaleContent, setAllLocaleContent] = useState<Record<string, any>>(
+
+  // Keep track of all editor instances - one per locale
+  const editorsRef = useRef<Record<string, any>>({});
+
+  // Track which editors have been initialized
+  const initializedLocales = useRef<Set<string>>(new Set());
+
+  // Track initialization in progress to prevent duplicate initializations
+  const initializingLocales = useRef<Set<string>>(new Set());
+
+  // Keep track of content for each locale
+  const [contentByLocale, setContentByLocale] = useState<Record<string, any>>(
     field.value || {},
   );
 
-  // Reference to editor instance
-  const ejInstance = useRef<any>(null);
+  // Interval refs to properly clean up on unmount
+  const intervalRefs = useRef<Record<string, NodeJS.Timeout>>({});
 
-  // Previous locale for saving content during tab switches
-  const previousLocale = useRef<string>(currentLocale);
-
-  // Track if content is currently being loaded to avoid overwriting
-  const isLoadingContent = useRef(false);
-
-  // Save the editor content for the current locale
-  const saveCurrentContent = useCallback(async () => {
-    if (ejInstance.current && !isLoadingContent.current) {
-      try {
-        const savedData = await ejInstance.current.save();
-
-        // Update content without losing other locales
-        setAllLocaleContent((prev) => {
-          const updated = { ...prev, [previousLocale.current]: savedData };
-          // Update the field value in the form
-          field.onChange(updated);
-          return updated;
-        });
-
-        return savedData;
-      } catch (err) {
-        console.error("Error saving editor content:", err);
-      }
-    }
-    return null;
-  }, [field]);
-
-  // Handle tab changes - save current content before switching
-  const handleTabChange = async (
-    _event: React.SyntheticEvent,
-    newLocale: string,
-  ) => {
+  // Handle tab change - simply switch the visible editor
+  const handleTabChange = (_event: React.SyntheticEvent, newLocale: string) => {
     if (newLocale === currentLocale) return;
-
-    // Save the current content before switching
-    await saveCurrentContent();
-
-    // Update the previous locale ref for the next save
-    previousLocale.current = currentLocale;
-
-    // Switch to the new locale
     setCurrentLocale(newLocale);
   };
 
-  // This effect creates or updates the editor when the locale changes
-  useEffect(() => {
-    let editor: any = null;
-
-    const initEditor = async () => {
-      // Clean up the existing editor if it exists
-      if (ejInstance.current) {
-        try {
-          // We already saved content in handleTabChange, so just destroy
-          ejInstance.current.destroy();
-          ejInstance.current = null;
-        } catch (err) {
-          console.error("Error destroying editor:", err);
-        }
+  // Initialize editor function
+  const initializeEditor = useCallback(
+    (locale: string) => {
+      // Guard against duplicate initialization attempts
+      if (
+        initializedLocales.current.has(locale) ||
+        initializingLocales.current.has(locale)
+      ) {
+        return;
       }
 
-      // Create a new editor for the current locale
-      const editorId = `editorjs-${source.replace(/\./g, "-")}-${currentLocale}`;
-      const editorData = allLocaleContent[currentLocale] || {};
+      // Mark as initializing
+      initializingLocales.current.add(locale);
 
-      isLoadingContent.current = true;
+      const editorId = `editorjs-${locale}`;
+
+      // Get saved content for this locale
+      const content = contentByLocale[locale] || {};
 
       try {
-        editor = getEditor(editorId, editorData, false, () => {
-          // Store the editor instance when it's ready
-          ejInstance.current = editor;
-          isLoadingContent.current = false;
-        });
-      } catch (error) {
-        console.error("Error initializing editor:", error);
-        isLoadingContent.current = false;
-      }
-    };
+        console.log(`Starting initialization for ${locale} editor`);
+        const editor = getEditor(editorId, content, false, () => {
+          console.log(`Editor for ${locale} initialized successfully`);
 
-    // Small timeout to ensure DOM elements are ready
-    const timeoutId = setTimeout(initEditor, 50);
+          // Register save handler when editor changes content
+          editor.isReady.then(() => {
+            // Remove from initializing set once ready
+            initializingLocales.current.delete(locale);
 
-    // Cleanup function
-    return () => {
-      clearTimeout(timeoutId);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentLocale, allLocaleContent]);
+            // Mark as fully initialized
+            initializedLocales.current.add(locale);
 
-  // Save content when component unmounts
-  useEffect(() => {
-    return () => {
-      // Final save of content when component unmounts
-      if (ejInstance.current) {
-        ejInstance.current
-          .save()
-          .then((outputData: any) => {
-            const finalContent = {
-              ...allLocaleContent,
-              [currentLocale]: outputData,
-            };
-            field.onChange(finalContent);
+            // Add save handler - update our state when editor content changes
+            const updateInterval = setInterval(() => {
+              if (editor && !editor.readOnly.isEnabled) {
+                editor
+                  .save()
+                  .then((outputData) => {
+                    setContentByLocale((prev) => {
+                      const updated = {
+                        ...prev,
+                        [locale]: outputData,
+                      };
+                      field.onChange(updated);
+                      return updated;
+                    });
+                  })
+                  .catch((err) => {
+                    console.log(`Auto-save error for ${locale}:`, err);
+                  });
+              }
+            }, 2000); // Auto-save every 2 seconds
 
-            // Clean up the editor instance
-            ejInstance.current.destroy();
-            ejInstance.current = null;
-          })
-          .catch((err: any) => {
-            console.error("Error saving on unmount:", err);
+            // Store the interval for cleanup
+            intervalRefs.current[locale] = updateInterval;
           });
+        });
+
+        // Store editor reference
+        editorsRef.current[locale] = editor;
+      } catch (err) {
+        console.error(`Error initializing editor for ${locale}:`, err);
+        // Remove from initializing if there's an error
+        initializingLocales.current.delete(locale);
       }
-    };
-  }, [field, allLocaleContent, currentLocale]);
+    },
+    [contentByLocale, field],
+  );
 
-  // Handle external value changes
+  // Initialize current locale's editor (only once ever)
   useEffect(() => {
-    const formValue = field.value || {};
+    // Delay initialization to ensure DOM is ready and avoid React StrictMode double render issues
+    const timeoutId = setTimeout(() => {
+      if (!initializedLocales.current.has(currentLocale)) {
+        initializeEditor(currentLocale);
+      }
+    }, 200);
 
-    // Only update if the form value is different from our state
-    if (JSON.stringify(formValue) !== JSON.stringify(allLocaleContent)) {
-      setAllLocaleContent(formValue);
+    return () => clearTimeout(timeoutId);
+  }, [currentLocale, initializeEditor]);
+
+  // Clean up intervals on unmount
+  useEffect(() => {
+    return () => {
+      // Clear all intervals
+      Object.values(intervalRefs.current).forEach((interval) => {
+        clearInterval(interval);
+      });
+    };
+  }, []);
+
+  // Update our state if field value changes externally
+  useEffect(() => {
+    if (
+      field.value &&
+      JSON.stringify(field.value) !== JSON.stringify(contentByLocale)
+    ) {
+      setContentByLocale(field.value);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [field.value]);
+  }, [field.value, contentByLocale]);
 
   return (
     <div className="ra-input ra-input-rich-text" style={{ width: "100%" }}>
@@ -170,15 +162,20 @@ export const CreateRichTextInput = (props: Props) => {
         ))}
       </Tabs>
 
-      <div
-        id={`editorjs-${source.replace(/\./g, "-")}-${currentLocale}`}
-        className="ra-input-editor"
-        style={{
-          minHeight: "400px",
-          border: `1px solid ${fieldState.invalid ? "red" : "#ddd"}`,
-          borderRadius: "4px",
-        }}
-      ></div>
+      {/* Multiple editor containers - one for each locale */}
+      {locales.map((locale) => (
+        <div
+          key={locale}
+          id={`editorjs-${locale}`}
+          className="ra-input-editor"
+          style={{
+            minHeight: "400px",
+            border: `1px solid ${fieldState.invalid ? "red" : "#ddd"}`,
+            borderRadius: "4px",
+            display: locale === currentLocale ? "block" : "none",
+          }}
+        />
+      ))}
     </div>
   );
 };

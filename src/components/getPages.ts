@@ -147,6 +147,10 @@ import { PaymentEdit } from "./payments/edit";
 import { BookingEdit } from "./payments/bookings/edit";
 import { BookingList } from "./payments/bookings/list";
 import { BookingShow } from "./payments/bookings/detail";
+import { BlogShow } from "./misc/blogs/show";
+import { BlogList } from "./misc/blogs/list";
+import { BlogEdit } from "./misc/blogs/edit";
+import { BlogCreate } from "./misc/blogs/create";
 
 export const getPages = (resource: ResourceValue) => {
   switch (resource) {
@@ -352,10 +356,10 @@ export const getPages = (resource: ResourceValue) => {
       };
     case TABLE_NAMES.Blogs:
       return {
-        list: ListGuesser,
-        show: ShowGuesser,
-        edit: null,
-        create: null,
+        list: BlogList,
+        show: BlogShow,
+        edit: BlogEdit,
+        create: BlogCreate,
       };
     default:
       return { list: null, show: null, edit: null };

@@ -312,6 +312,63 @@ export const getDataProvider = () => {
       },
     },
     {
+      resource: TABLE_NAMES.Blogs,
+      beforeUpdate: async (params: any) => {
+        const newPictures = params.data.picture
+          ?.filter((p: any) => p.rawFile instanceof File)
+          .map((p: any) => p.rawFile);
+
+        // Send formdata to api and get image metadata
+        if (!newPictures || newPictures.length === 0) {
+          return params;
+        }
+
+        const res = await UploadImages(newPictures);
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            picture: undefined,
+            media: [
+              ...params.data.media,
+              ...res.map((f) => ({
+                type: getMediaEnumType(f.mimetype),
+                url: f.url,
+                tags: [MEDIA_TAGS.General],
+              })),
+            ],
+          },
+        };
+      },
+      beforeCreate: async (params: any) => {
+        const newPictures = params.data.pictures
+          ?.filter((p: any) => p.rawFile instanceof File)
+          .map((p: any) => p.rawFile);
+
+        // Send formdata to api and get image metadata
+        if (!newPictures || newPictures.length === 0) {
+          return params;
+        }
+
+        const res = await UploadImages(newPictures);
+        return {
+          ...params,
+          data: {
+            ...params.data,
+            picture: undefined,
+            media: [
+              ...(params.data.media ?? []),
+              ...res.map((f) => ({
+                type: getMediaEnumType(f.mimetype),
+                url: f.url,
+                tags: [MEDIA_TAGS.General],
+              })),
+            ],
+          },
+        };
+      },
+    },
+    {
       resource: TABLE_NAMES.Degrees,
       beforeUpdate: async (params) => {
         return {

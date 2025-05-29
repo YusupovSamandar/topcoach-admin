@@ -67,12 +67,7 @@ export const EventShow = () => {
           </ManyToOneList>
         </TabbedShowLayout.Tab>
         <TabbedShowLayout.Tab label="Content">
-          <TranslatableFields
-            locales={localesList}
-            groupKey="translatableFields"
-          >
-            <RichTextField data={data.content} />
-          </TranslatableFields>
+          <RichTextField data={data.content} />
         </TabbedShowLayout.Tab>
       </TabbedShowLayout>
     </Show>
