@@ -6,6 +6,7 @@ export const BlogList = () => (
     <TextField source="id" />
     <DateField source="createdAt" />
     <TextField source="title.en" />
+    <TextField source="author" />
     <TextField source="subtitle.en" />
     <DateField source="publishedDate" />
   </ListWrapper>

@@ -1,4 +1,5 @@
 import {
+  BooleanField,
   DateField,
   FunctionField,
   ImageField,
@@ -28,7 +29,9 @@ export const BlogShow = () => {
           <DateField source="updatedAt" />
           <TextField source="deletedAt" />
           <TextField source="title.en" />
+          <TextField source="author" />
           <TextField source="subtitle.en" />
+          <BooleanField source="showOnHomePage" />
           <DateField source="publishedDate" />
           <ManyToOneList source="media" resource={TABLE_NAMES.Media}>
             <FunctionField

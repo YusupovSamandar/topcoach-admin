@@ -1,5 +1,6 @@
 import {
   ArrayInput,
+  BooleanInput,
   DateInput,
   Edit,
   ImageField,
@@ -24,6 +25,7 @@ export const BlogEdit = () => {
           <TextInput source="id" readOnly />
           <DateInput source="createdAt" readOnly />
           <DateInput source="updatedAt" readOnly />
+          <TextInput source="author" />
           <TranslatableInputs
             locales={localesList}
             groupKey="translatableFields"
@@ -31,6 +33,8 @@ export const BlogEdit = () => {
             <TextInput source="title" />
             <TextInput source="subtitle" />
           </TranslatableInputs>
+          <BooleanInput source="showOnHomePage" />
+
           <DateInput source="publishedDate" />
         </TabbedForm.Tab>
         <TabbedForm.Tab label="Content">

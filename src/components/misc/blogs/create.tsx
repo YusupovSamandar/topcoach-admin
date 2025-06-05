@@ -1,5 +1,6 @@
 import {
   ArrayInput,
+  BooleanInput,
   Create,
   DateInput,
   ImageField,
@@ -28,6 +29,8 @@ export const BlogCreate = () => {
             <TextInput source="title" validate={required()} />
             <TextInput source="subtitle" />
           </TranslatableInputs>
+          <TextInput source="author" validate={required()} />
+          <BooleanInput source="showOnHomePage" />
           <DateInput source="publishedDate" />
         </TabbedForm.Tab>
         <TabbedForm.Tab label="Content">
