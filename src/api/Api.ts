@@ -49,36 +49,6 @@ export interface ContactsSchema {
   socials: SocialsSchema;
 }
 
-export enum ContinentsEnum {
-  Africa = "Africa",
-  Antarctica = "Antarctica",
-  Asia = "Asia",
-  Europe = "Europe",
-  NorthAmerica = "North America",
-  Oceania = "Oceania",
-  SouthAmerica = "South America",
-}
-
-export interface LocationsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  /** Multilingual content (display value) */
-  address: string | null | TranslationDto;
-  zipcode: string;
-  /** Multilingual content (display value) */
-  region: string | null | TranslationDto;
-  /** Multilingual content (display value) */
-  country: string | null | TranslationDto;
-  continent: ContinentsEnum;
-  coordinates: string[];
-  url: string;
-}
-
 export enum MediaEnum {
   Image = "image",
   Video = "video",
@@ -117,7 +87,7 @@ export interface ProfilesSchema {
    */
   overallRating: number;
   contacts: ContactsSchema;
-  location: LocationsSchema;
+  location: object;
   /** Mentor Profile Images/Videos */
   media: MediaSchema[];
   profileComplete: boolean;
@@ -260,6 +230,7 @@ export enum PaymentStatusEnum {
 export enum PaymentMethodEnum {
   Click = "click",
   Payme = "payme",
+  Atmos = "atmos",
 }
 
 export interface PaymentsSchema {
@@ -481,6 +452,36 @@ export interface DeadlinesSchema {
   name: string | null | TranslationDto;
 }
 
+export enum ContinentsEnum {
+  Africa = "Africa",
+  Antarctica = "Antarctica",
+  Asia = "Asia",
+  Europe = "Europe",
+  NorthAmerica = "North America",
+  Oceania = "Oceania",
+  SouthAmerica = "South America",
+}
+
+export interface LocationsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  /** Multilingual content (display value) */
+  address: string | null | TranslationDto;
+  zipcode: string;
+  /** Multilingual content (display value) */
+  region: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  country: string | null | TranslationDto;
+  continent: ContinentsEnum;
+  coordinates: string[];
+  url: string;
+}
+
 export interface UniversitiesSchema {
   id: string;
   /** @format date-time */
@@ -558,6 +559,197 @@ export interface BookingsSchema {
   paymentPlan: object;
 }
 
+export enum DiscountType {
+  PERCENTAGE = "PERCENTAGE",
+  FIXED_AMOUNT = "FIXED_AMOUNT",
+}
+
+export interface UserDiscountsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  discount: object;
+}
+
+export interface DiscountsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  code: string;
+  type: DiscountType;
+  value: number;
+  isActive: boolean;
+  /** @format date-time */
+  expiryDate: string;
+  maxUses: number;
+  usesCount: number;
+  userDiscounts: UserDiscountsSchema[];
+  eventBookings: EventBookingsSchema[];
+}
+
+export enum EventFormTypeEnum {
+  Undergraduate = "undergraduate",
+  Postgraduate = "postgraduate",
+}
+
+export interface EventsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  /** Multilingual content (display value) */
+  title: string | null | TranslationDto;
+  /** Multilingual content (display value) */
+  summary: string | null | TranslationDto;
+  /** @format date-time */
+  startDate: string;
+  /** @format date-time */
+  endDate: string;
+  /** @format date-time */
+  deadline: string;
+  price: number;
+  /** @format date-time */
+  applicationStartDate: string;
+  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
+  content:
+    | {
+        time?: string;
+        blocks?: {
+          id?: string;
+          type?: string;
+          data?: {
+            text?: string;
+            level?: number;
+            style?: string;
+            url?: string;
+            caption?: string;
+            alignment?: string;
+          };
+        };
+        version?: string;
+      }
+    | RichTextTranslationDto;
+  /** Locations list */
+  locations: LocationsSchema[];
+  forms: any[][];
+  media: MediaSchema[];
+}
+
+export enum EventInputTypeEnum {
+  Text = "Text",
+  LargeText = "LargeText",
+  File = "File",
+  Image = "Image",
+  Date = "Date",
+  MultipleChoice = "multipleChoice",
+  SingleChoice = "singleChoice",
+}
+
+export interface AdditionalEventFormsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  label: object;
+  notes: object;
+  inputType: EventInputTypeEnum;
+  options: string[];
+}
+
+export enum ApplicationStatusEnum {
+  Draft = "draft",
+  Pending = "pending",
+  Rejected = "rejected",
+  Successful = "successful",
+}
+
+export interface ApplicationsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  fullName: string;
+  /** @format date-time */
+  birthDate: string;
+  jshshir: string;
+  passportNumber: string;
+  passportIssuingAuthority: string;
+  region: string;
+  parentFullName: string;
+  parentPhoneNumber: string;
+  parentEmail: string;
+  emergencyContact: string;
+  country: string;
+  /** @default "pending" */
+  status: ApplicationStatusEnum;
+  useressays: string[];
+  additionalFormResponses: string[];
+}
+
+export interface EssaysSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  title: string;
+  maxWordLimit: number;
+}
+
+export interface EventFormsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  type: EventFormTypeEnum;
+  prices: {
+    residents?: number;
+    nonresidents?: number;
+  };
+  event: EventsSchema;
+  additionalForms: AdditionalEventFormsSchema[];
+  applications: ApplicationsSchema[];
+  essays: EssaysSchema[];
+  bookings: EventBookingsSchema[];
+}
+
+export interface EventBookingsSchema {
+  id: string;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  updatedAt: string;
+  /** @format date-time */
+  deletedAt: string;
+  status: BookingStatusEnum;
+  appliedDiscount: DiscountsSchema;
+  user: object;
+  payments: object;
+  eventForm: EventFormsSchema;
+}
+
 export interface BillingCardsSchema {
   id: string;
   /** @format date-time */
@@ -599,9 +791,11 @@ export interface UsersSchema {
   applications: string[];
   likedUniversities: UniversitiesSchema[];
   studentBookings: BookingsSchema[];
+  eventBookings: EventBookingsSchema[];
   mentorBookings: BookingsSchema[];
   billingCards: BillingCardsSchema[];
   selectedUniversities: UniversitiesSchema[];
+  userDiscounts: UserDiscountsSchema[];
 }
 
 export interface SessionStatsDto {
@@ -684,9 +878,11 @@ export interface GetMeResDto {
   applications: string[];
   likedUniversities: UniversitiesSchema[];
   studentBookings: BookingsSchema[];
+  eventBookings: EventBookingsSchema[];
   mentorBookings: BookingsSchema[];
   billingCards: BillingCardsSchema[];
   selectedUniversities: UniversitiesSchema[];
+  userDiscounts: UserDiscountsSchema[];
   hasGoogleCredentials: boolean;
 }
 
@@ -752,9 +948,12 @@ export enum TABLE_NAMES {
   SessionCancels = "session_cancels",
   Sessions = "sessions",
   Calendars = "calendars",
-  Bookings = "bookings",
   Payments = "payments",
   PaymentPlans = "payment_plans",
+  Discounts = "discounts",
+  UserDiscounts = "user_discounts",
+  Bookings = "bookings",
+  EventBookings = "event_bookings",
   Events = "events",
   Essays = "essays",
   Applications = "applications",
@@ -895,141 +1094,6 @@ export interface ResetPasswordConfirmDto {
   password: string;
 }
 
-export enum EventFormTypeEnum {
-  Undergraduate = "undergraduate",
-  Postgraduate = "postgraduate",
-}
-
-export interface EventsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  /** Multilingual content (display value) */
-  title: string | null | TranslationDto;
-  /** Multilingual content (display value) */
-  summary: string | null | TranslationDto;
-  /** @format date-time */
-  startDate: string;
-  /** @format date-time */
-  endDate: string;
-  /** @format date-time */
-  deadline: string;
-  price: number;
-  /** @format date-time */
-  applicationStartDate: string;
-  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
-  content:
-    | {
-        time?: string;
-        blocks?: {
-          id?: string;
-          type?: string;
-          data?: {
-            text?: string;
-            level?: number;
-            style?: string;
-            url?: string;
-            caption?: string;
-            alignment?: string;
-          };
-        };
-        version?: string;
-      }
-    | RichTextTranslationDto;
-  /** Locations list */
-  locations: any[][];
-  forms: EventFormsSchema[];
-  media: string[];
-}
-
-export enum EventInputTypeEnum {
-  Text = "Text",
-  LargeText = "LargeText",
-  File = "File",
-  Image = "Image",
-  Date = "Date",
-  MultipleChoice = "multipleChoice",
-  SingleChoice = "singleChoice",
-}
-
-export interface AdditionalEventFormsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  label: object;
-  notes: object;
-  inputType: EventInputTypeEnum;
-  options: string[];
-}
-
-export enum ApplicationStatusEnum {
-  Draft = "draft",
-  Pending = "pending",
-  Rejected = "rejected",
-  Successful = "successful",
-}
-
-export interface ApplicationsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  fullName: string;
-  /** @format date-time */
-  birthDate: string;
-  jshshir: string;
-  passportNumber: string;
-  passportIssuingAuthority: string;
-  region: string;
-  parentFullName: string;
-  parentPhoneNumber: string;
-  parentEmail: string;
-  emergencyContact: string;
-  country: string;
-  /** @default "pending" */
-  status: ApplicationStatusEnum;
-  useressays: string[];
-  additionalFormResponses: string[];
-}
-
-export interface EssaysSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  title: string;
-  maxWordLimit: number;
-}
-
-export interface EventFormsSchema {
-  id: string;
-  /** @format date-time */
-  createdAt: string;
-  /** @format date-time */
-  updatedAt: string;
-  /** @format date-time */
-  deletedAt: string;
-  type: EventFormTypeEnum;
-  event: EventsSchema;
-  additionalForms: AdditionalEventFormsSchema[];
-  applications: ApplicationsSchema[];
-  essays: EssaysSchema[];
-}
-
 export interface CreateApplicationDto {
   fullName: string;
   jshshir: string;
@@ -1080,32 +1144,11 @@ export interface PartialTypeClass {
   updatedAt?: string;
   /** @format date-time */
   deletedAt?: string;
-  /** Multilingual content (display value) */
-  title?: string | null | TranslationDto;
-  /** Multilingual content (display value) */
-  subtitle?: string | null | TranslationDto;
-  /** @format date-time */
-  publishedDate?: string;
-  /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
-  content?:
-    | {
-        time?: string;
-        blocks?: {
-          id?: string;
-          type?: string;
-          data?: {
-            text?: string;
-            level?: number;
-            style?: string;
-            url?: string;
-            caption?: string;
-            alignment?: string;
-          };
-        };
-        version?: string;
-      }
-    | RichTextTranslationDto;
-  media?: any[][];
+  status?: BookingStatusEnum;
+  appliedDiscount?: DiscountsSchema;
+  user?: object;
+  payments?: object;
+  eventForm?: EventFormsSchema;
 }
 
 export interface AdditionalEventFormsResponsesSchema {
@@ -1294,9 +1337,11 @@ export interface CreateUserDto {
   applications: string[];
   likedUniversities: UniversitiesSchema[];
   studentBookings: BookingsSchema[];
+  eventBookings: EventBookingsSchema[];
   mentorBookings: BookingsSchema[];
   billingCards: BillingCardsSchema[];
   selectedUniversities: UniversitiesSchema[];
+  userDiscounts: UserDiscountsSchema[];
 }
 
 export interface UpdateUsersDto {
@@ -1326,9 +1371,11 @@ export interface UpdateUsersDto {
   applications?: string[];
   likedUniversities?: UniversitiesSchema[];
   studentBookings?: BookingsSchema[];
+  eventBookings?: EventBookingsSchema[];
   mentorBookings?: BookingsSchema[];
   billingCards?: BillingCardsSchema[];
   selectedUniversities?: UniversitiesSchema[];
+  userDiscounts?: UserDiscountsSchema[];
 }
 
 export enum PaymentPlanTypeEnum {
@@ -1370,6 +1417,8 @@ export interface BlogsSchema {
   title: string | null | TranslationDto;
   /** Multilingual content (display value) */
   subtitle: string | null | TranslationDto;
+  author: string;
+  showOnHomePage: boolean;
   /** @format date-time */
   publishedDate: string;
   /** @example {"en":{"blocks":[{"type":"paragraph","data":{"text":"English content"}}]},"uz":{"blocks":[{"type":"paragraph","data":{"text":"Uzbek content"}}]},"ru":{"blocks":[{"type":"paragraph","data":{"text":"Russian content"}}]},"kk":{"blocks":[{"type":"paragraph","data":{"text":"Kazakh content"}}]}} */
@@ -1419,6 +1468,7 @@ export interface RateSessionDto {
 export enum CardTypeEnum {
   Uzcard = "uzcard",
   Humo = "humo",
+  Currency = "currency",
 }
 
 export interface BaseCreatePaymentDto {
@@ -1427,6 +1477,7 @@ export interface BaseCreatePaymentDto {
   userId: string;
   save: boolean;
   cardType: CardTypeEnum;
+  ipAddress: string;
 }
 
 export interface CreatePaymentDtoResponse {
@@ -1439,6 +1490,7 @@ export interface InitBookingDto {
   sessionId: string;
   mentorId: string;
   planId: string;
+  eventFormId: string;
 }
 
 export interface DefaultResponseDto {
@@ -1458,25 +1510,16 @@ export interface BuySubscriptionResponseDto {
   booking: BookingsSchema;
 }
 
-export interface GetRedirectUrlDto {
+export interface CancelPaymentDto {
+  paymentId: string;
+}
+
+export interface CreateInvoiceDto {
   sessionId: string;
   returnUrl: string;
   planId: string;
   mentorId: string;
-}
-
-export interface GetRedirectUrlResponseUrlDto {
-  provider: string;
-  url: string;
-}
-
-export interface GetRedirectUrlResponseDto {
-  urls: GetRedirectUrlResponseUrlDto[];
-  booking: BookingsSchema;
-}
-
-export interface CancelPaymentDto {
-  paymentId: string;
+  eventFormId: string;
 }
 
 export interface GetRedirectUrlSingleResponseDto {
@@ -1507,6 +1550,17 @@ export interface GetExchangeRateResponseDto {
   base: string;
   target: string;
   rate: GetExchangeRateResponseDetailDto;
+}
+
+export interface CreateInvoiceSingleDto {
+  email: string;
+  amount: number;
+  eventFormType: string;
+}
+
+export interface CreateInvoiceBatchDto {
+  invoices: CreateInvoiceSingleDto[];
+  eventId: string;
 }
 
 export interface UniversitiesItemDto {
@@ -1729,6 +1783,16 @@ export interface UploadMediaResponseDto {
   mimetype: string;
 }
 
+export interface AnswerDto {
+  questionId: string;
+  /** Answer score from -2 to 2 */
+  answer: number;
+}
+
+export interface SubmitAssessmentDto {
+  answers: AnswerDto[];
+}
+
 export interface TranslationDto {
   /** @example "Hello world" */
   en: string;
@@ -1852,7 +1916,7 @@ export class HttpClient<SecurityDataType = unknown> {
   private format?: ResponseType;
 
   constructor({ securityWorker, secure, format, ...axiosConfig }: ApiConfig<SecurityDataType> = {}) {
-    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost:3000/api" });
+    this.instance = axios.create({ ...axiosConfig, baseURL: axiosConfig.baseURL || "http://localhost/api" });
     this.secure = secure;
     this.format = format;
     this.securityWorker = securityWorker;
@@ -1944,7 +2008,7 @@ export class HttpClient<SecurityDataType = unknown> {
 /**
  * @title topcoach
  * @version 0.0.1
- * @baseUrl http://localhost:3000/api
+ * @baseUrl http://localhost/api
  * @contact
  *
  * TopCoach backend API
@@ -2068,6 +2132,23 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         method: "GET",
         secure: true,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Health
+     * @name SimpleHealth
+     * @request GET:/health/simple
+     * @secure
+     * @response `200` `void`
+     */
+    simpleHealth: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/health/simple`,
+        method: "GET",
+        secure: true,
         ...params,
       }),
   };
@@ -9194,6 +9275,308 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         secure: true,
         ...params,
       }),
+
+    /**
+     * No description
+     *
+     * @tags admin-discounts
+     * @name Discounts
+     * @request GET:/admin/discounts
+     * @secure
+     * @response `200` `void`
+     */
+    discounts: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/discounts`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-discounts
+     * @name DiscountsCreate
+     * @request POST:/admin/discounts
+     * @secure
+     * @response `default` `DiscountsSchema`
+     */
+    discountsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, DiscountsSchema>({
+        path: `/admin/discounts`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-discounts
+     * @name DiscountsBulkUpdate
+     * @request PUT:/admin/discounts
+     * @secure
+     * @response `200` `void`
+     */
+    discountsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/discounts`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-discounts
+     * @name DiscountsRemoveBatch
+     * @request DELETE:/admin/discounts
+     * @secure
+     * @response `200` `void`
+     */
+    discountsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/discounts`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-discounts
+     * @name DiscountsUpdate
+     * @request PUT:/admin/discounts/{id}
+     * @secure
+     * @response `default` `DiscountsSchema`
+     */
+    discountsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, DiscountsSchema>({
+        path: `/admin/discounts/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-discounts
+     * @name DiscountsFindOne
+     * @request GET:/admin/discounts/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    discountsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/discounts/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-discounts
+     * @name DiscountsRemove
+     * @request DELETE:/admin/discounts/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    discountsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/discounts/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-event-bookings
+     * @name Eventbookings
+     * @request GET:/admin/event-bookings
+     * @secure
+     * @response `200` `void`
+     */
+    eventbookings: (
+      query?: {
+        /** Sort field */
+        _sort?: string;
+        /** Sort order */
+        _order?: SortOrderEnum;
+        /** Pagination start index */
+        _start?: number;
+        /** Pagination end index */
+        _end?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/event-bookings`,
+        method: "GET",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-event-bookings
+     * @name EventBookingsCreate
+     * @request POST:/admin/event-bookings
+     * @secure
+     * @response `default` `EventBookingsSchema`
+     */
+    eventBookingsCreate: (data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EventBookingsSchema>({
+        path: `/admin/event-bookings`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-event-bookings
+     * @name EventbookingsBulkUpdate
+     * @request PUT:/admin/event-bookings
+     * @secure
+     * @response `200` `void`
+     */
+    eventbookingsBulkUpdate: (
+      query: {
+        ids: string;
+      },
+      data: string[],
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/event-bookings`,
+        method: "PUT",
+        query: query,
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-event-bookings
+     * @name EventbookingsRemoveBatch
+     * @request DELETE:/admin/event-bookings
+     * @secure
+     * @response `200` `void`
+     */
+    eventbookingsRemoveBatch: (
+      query: {
+        ids: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/admin/event-bookings`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-event-bookings
+     * @name EventBookingsUpdate
+     * @request PUT:/admin/event-bookings/{id}
+     * @secure
+     * @response `default` `EventBookingsSchema`
+     */
+    eventBookingsUpdate: (id: string, data: PartialTypeClass, params: RequestParams = {}) =>
+      this.request<any, EventBookingsSchema>({
+        path: `/admin/event-bookings/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-event-bookings
+     * @name EventbookingsFindOne
+     * @request GET:/admin/event-bookings/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    eventbookingsFindOne: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/event-bookings/${id}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags admin-event-bookings
+     * @name EventbookingsRemove
+     * @request DELETE:/admin/event-bookings/{id}
+     * @secure
+     * @response `200` `void`
+     */
+    eventbookingsRemove: (id: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/admin/event-bookings/${id}`,
+        method: "DELETE",
+        secure: true,
+        ...params,
+      }),
   };
   sessions = {
     /**
@@ -9515,25 +9898,6 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * No description
      *
      * @tags payments
-     * @name GetRedirectUrlForAll
-     * @request POST:/payments/redirect/all
-     * @secure
-     * @response `default` `GetRedirectUrlResponseDto`
-     */
-    getRedirectUrlForAll: (data: GetRedirectUrlDto, params: RequestParams = {}) =>
-      this.request<any, GetRedirectUrlResponseDto>({
-        path: `/payments/redirect/all`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: ContentType.Json,
-        ...params,
-      }),
-
-    /**
-     * No description
-     *
-     * @tags payments
      * @name CancelPayment
      * @request POST:/payments/cancel-test/{method}
      * @secure
@@ -9558,7 +9922,7 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
      * @secure
      * @response `default` `GetRedirectUrlSingleResponseDto`
      */
-    getRedirectUrl: (method: string, data: GetRedirectUrlDto, params: RequestParams = {}) =>
+    getRedirectUrl: (method: string, data: CreateInvoiceDto, params: RequestParams = {}) =>
       this.request<any, GetRedirectUrlSingleResponseDto>({
         path: `/payments/redirect/${method}`,
         method: "POST",
@@ -9597,6 +9961,23 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     paymeCallback: (params: RequestParams = {}) =>
       this.request<void, any>({
         path: `/payments/callback/payme`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name AtmosCallback
+     * @request POST:/payments/callback/atmos
+     * @secure
+     * @response `200` `void`
+     */
+    atmosCallback: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/callback/atmos`,
         method: "POST",
         secure: true,
         ...params,
@@ -9678,6 +10059,25 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         path: `/payments/rates/${base}/${target}`,
         method: "GET",
         secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags payments
+     * @name CreateInvoice
+     * @request POST:/payments/invoice/create/batch/{method}
+     * @secure
+     * @response `201` `void`
+     */
+    createInvoice: (method: string, data: CreateInvoiceBatchDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/payments/invoice/create/batch/${method}`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
         ...params,
       }),
   };
@@ -10114,6 +10514,22 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @name GetBlogsForHomePage
+     * @request GET:/blogs/home
+     * @secure
+     * @response `200` `void`
+     */
+    getBlogsForHomePage: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/blogs/home`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @name FindOne
      * @request GET:/blogs/{id}
      * @secure
@@ -10194,6 +10610,77 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         secure: true,
         type: ContentType.FormData,
+        ...params,
+      }),
+  };
+  aiAssessment = {
+    /**
+     * No description
+     *
+     * @tags AI Assessment
+     * @name GetQuestions
+     * @request GET:/ai-assessment/questions
+     * @secure
+     * @response `200` `void`
+     */
+    getQuestions: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/ai-assessment/questions`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags AI Assessment
+     * @name StartAssessment
+     * @request POST:/ai-assessment/start
+     * @secure
+     * @response `201` `void`
+     */
+    startAssessment: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/ai-assessment/start`,
+        method: "POST",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags AI Assessment
+     * @name SubmitAssessment
+     * @request POST:/ai-assessment/submit
+     * @secure
+     * @response `201` `void`
+     */
+    submitAssessment: (data: SubmitAssessmentDto, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/ai-assessment/submit`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags AI Assessment
+     * @name GetAssessmentResult
+     * @request GET:/ai-assessment/result/{sessionId}
+     * @secure
+     * @response `200` `void`
+     */
+    getAssessmentResult: (sessionId: string, params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/ai-assessment/result/${sessionId}`,
+        method: "GET",
+        secure: true,
         ...params,
       }),
   };
