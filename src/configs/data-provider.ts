@@ -525,6 +525,44 @@ export const getDataProvider = () => {
         };
       },
     },
+    // * Adding order of the each form item* //
+    // {
+    //   resource: TABLE_NAMES.Events,
+    //   beforeUpdate: async (params) => {
+    //     const data = { ...params.data };
+
+    //     // Add position to forms array
+    //     if (Array.isArray(data.forms)) {
+    //       data.forms = data.forms.map((form: any, index: number) => ({
+    //         ...form,
+    //         position: index,
+    //       }));
+
+    //       // Add position to nested arrays
+    //       data.forms.forEach((form: any) => {
+    //         if (Array.isArray(form.additionalForms)) {
+    //           form.additionalForms = form.additionalForms.map(
+    //             (addForm: any, index: number) => ({
+    //               ...addForm,
+    //               position: index,
+    //             }),
+    //           );
+    //         }
+    //         if (Array.isArray(form.essays)) {
+    //           form.essays = form.essays.map((essay: any, index: number) => ({
+    //             ...essay,
+    //             position: index,
+    //           }));
+    //         }
+    //       });
+    //     }
+
+    //     return {
+    //       ...params,
+    //       data,
+    //     };
+    //   },
+    // },
   ]);
 };
 
