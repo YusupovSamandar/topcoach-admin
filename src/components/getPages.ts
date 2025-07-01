@@ -1,4 +1,4 @@
-import { ListGuesser, ShowGuesser } from "react-admin";
+import { EditGuesser, ListGuesser, ShowGuesser } from "react-admin";
 import {
   ContactEdit,
   ContactList,
@@ -151,6 +151,9 @@ import { BlogShow } from "./misc/blogs/show";
 import { BlogList } from "./misc/blogs/list";
 import { BlogEdit } from "./misc/blogs/edit";
 import { BlogCreate } from "./misc/blogs/create";
+import { EventBookingShow } from "./payments/eventBooking/show";
+import { EventBookingList } from "./payments/eventBooking/list";
+import { EventBookingEdit } from "./payments/eventBooking/edit";
 
 export const getPages = (resource: ResourceValue) => {
   switch (resource) {
@@ -352,6 +355,20 @@ export const getPages = (resource: ResourceValue) => {
         list: BookingList,
         show: BookingShow,
         edit: BookingEdit,
+        create: null,
+      };
+    case TABLE_NAMES.EventBookings:
+      return {
+        list: EventBookingList,
+        show: EventBookingShow,
+        edit: EventBookingEdit,
+        create: null,
+      };
+    case TABLE_NAMES.Discounts:
+      return {
+        list: ListGuesser,
+        show: ShowGuesser,
+        edit: EditGuesser as any,
         create: null,
       };
     case TABLE_NAMES.Blogs:

@@ -156,6 +156,16 @@ export const PaymentGroupResources = [
     label: "Bookings",
     icon: AttachMoneyIcon,
   },
+  {
+    path: TABLE_NAMES.EventBookings,
+    label: "Event Bookings",
+    icon: AttachMoneyIcon,
+  },
+  {
+    path: TABLE_NAMES.Discounts,
+    label: "Discounts",
+    icon: AttachMoneyIcon,
+  },
 ];
 
 // Sessions
